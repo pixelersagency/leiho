@@ -683,7 +683,8 @@
 						toast( __( 'Your site is up to date.', 'leiho' ) );
 					} else {
 						setStatus( __( 'Publishing failed', 'leiho' ), 'error' );
-						toast( record.message || __( 'Publishing failed.', 'leiho' ), true );
+						// Mode simplifié : pas le message technique du service (build, Coolify…).
+						toast( cfg.simple ? __( 'Publishing failed. The site still shows the previous version; the person who manages it can see why.', 'leiho' ) : record.message || __( 'Publishing failed.', 'leiho' ), true );
 					}
 					refreshPublishState();
 				} )

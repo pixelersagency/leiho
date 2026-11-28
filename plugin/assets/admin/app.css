@@ -6757,3 +6757,35 @@ mark.leiho-ai-flag {
 .leiho-app .leiho-forms .leiho-mailog-head {
 	margin-bottom: 16px;
 }
+
+/* Accueil : cron en retard, avec la ligne à ajouter. */
+.leiho-cron-late__fix {
+	margin-top: 6px;
+	font-size: var(--leiho-text-sm, 13px);
+}
+
+.leiho-cron-late__fix summary {
+	cursor: pointer;
+	color: var(--leiho-muted);
+}
+
+.leiho-cron-late__fix[open] summary {
+	margin-bottom: 6px;
+}
+
+.leiho-cron-late__fix code {
+	display: block;
+	margin: 4px 0 8px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	background: var(--leiho-input);
+	color: var(--leiho-ink);
+	font-family: var(--leiho-mono);
+	font-size: var(--leiho-text-xs, 12px);
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.leiho-cron-late__fix a {
+	color: var(--leiho-muted);
+}

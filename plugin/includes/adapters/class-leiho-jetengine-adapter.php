@@ -365,6 +365,76 @@ class Leiho_JetEngine_Adapter extends Leiho_Field_Adapter {
 		return $out;
 	}
 
+	/**
+	 * Pages d'options JetEngine : valeurs prêtes pour le front, indexées par slug.
+	 *
+	 * @return array<string,array{title:string,source:string,fields:array}>
+	 */
+	public function get_options() {
+		$out = array();
+		foreach ( $this->options_pages() as $slug => $page ) {
+			$fields = array();
+			foreach ( $page['fields'] as $field ) {
+				$fields[ $field['name'] ] = $this->public_value( $field, $this->to_acf( $field, $page['object']->get( $field['name'], '' ) ) );
+			}
+			$out[ $slug ] = array(
+				'title'  => $page['title'],
+				'source' => 'jetengine',
+				'fields' => $fields,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * @return array<string,array{title:string,fields:array}>
+	 */
+	public function get_options_definitions() {
+		$out = array();
+		foreach ( $this->options_pages() as $slug => $page ) {
+			$out[ $slug ] = array(
+				'title'  => $page['title'],
+				'fields' => array_values( $page['fields'] ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Pages d'options enregistrées et leurs champs (vus comme des champs ACF).
+	 *
+	 * @return array<string,array{title:string,object:object,fields:array}>
+	 */
+	private function options_pages() {
+		$manager = isset( jet_engine()->options_pages ) ? jet_engine()->options_pages : null;
+		if ( ! is_object( $manager ) || empty( $manager->registered_pages ) || ! is_array( $manager->registered_pages ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $manager->registered_pages as $slug => $page ) {
+			if ( ! is_object( $page ) || ! method_exists( $page, 'get' ) ) {
+				continue;
+			}
+			$fields = array();
+			foreach ( isset( $page->meta_box ) && is_array( $page->meta_box ) ? $page->meta_box : array() as $jet ) {
+				$field = $this->map_definition( $jet );
+				if ( null !== $field ) {
+					$fields[ $field['name'] ] = $field;
+				}
+			}
+			if ( ! $fields ) {
+				continue;
+			}
+			$labels       = isset( $page->page['labels'] ) && is_array( $page->page['labels'] ) ? $page->page['labels'] : array();
+			$out[ $slug ] = array(
+				'title'  => html_entity_decode( (string) ( ! empty( $labels['name'] ) ? $labels['name'] : $slug ), ENT_QUOTES, 'UTF-8' ),
+				'object' => $page,
+				'fields' => $fields,
+			);
+		}
+		return $out;
+	}
+
 	public function get_definitions( $post_type ) {
 		$fields = array_values( $this->fields( $post_type ) );
 		if ( empty( $fields ) ) {

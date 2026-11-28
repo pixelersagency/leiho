@@ -156,6 +156,78 @@ class Leiho_ACF_Adapter extends Leiho_Field_Adapter {
 		return $out;
 	}
 
+	/**
+	 * Pages d'options (ACF PRO, Secure Custom Fields) : valeurs prêtes pour
+	 * le front, indexées par menu_slug.
+	 *
+	 * @return array<string,array{title:string,source:string,fields:array}>
+	 */
+	public function get_options() {
+		$out = array();
+		foreach ( $this->options_groups() as $slug => $page ) {
+			$fields = array();
+			foreach ( $page['fields'] as $field ) {
+				if ( '' === (string) $field['name'] || in_array( $field['type'], self::LAYOUT_TYPES, true ) ) {
+					continue;
+				}
+				$fields[ $field['name'] ] = $this->public_value( $field, get_field( $field['key'], $page['post_id'], false ) );
+			}
+			$out[ $slug ] = array(
+				'title'  => $page['title'],
+				'source' => 'acf',
+				'fields' => $fields,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Définitions des champs des pages d'options, pour générer des types.
+	 *
+	 * @return array<string,array{title:string,fields:array}>
+	 */
+	public function get_options_definitions() {
+		$out = array();
+		foreach ( $this->options_groups() as $slug => $page ) {
+			$out[ $slug ] = array(
+				'title'  => $page['title'],
+				'fields' => $page['fields'],
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Pages d'options et leurs champs racine.
+	 *
+	 * @return array<string,array{title:string,post_id:string,fields:array}>
+	 */
+	private function options_groups() {
+		$out = array();
+		foreach ( Leiho_Site_Data::acf_options_pages() as $page ) {
+			$slug = isset( $page['menu_slug'] ) ? (string) $page['menu_slug'] : '';
+			if ( '' === $slug ) {
+				continue;
+			}
+			$fields = array();
+			foreach ( acf_get_field_groups( array( 'options_page' => $slug ) ) as $group ) {
+				$group_fields = acf_get_fields( $group['key'] );
+				if ( ! empty( $group_fields ) ) {
+					$fields = array_merge( $fields, self::normalize_fields( $group_fields ) );
+				}
+			}
+			if ( ! $fields ) {
+				continue;
+			}
+			$out[ $slug ] = array(
+				'title'   => html_entity_decode( (string) ( isset( $page['page_title'] ) ? $page['page_title'] : $slug ), ENT_QUOTES, 'UTF-8' ),
+				'post_id' => isset( $page['post_id'] ) && '' !== (string) $page['post_id'] ? (string) $page['post_id'] : 'options',
+				'fields'  => $fields,
+			);
+		}
+		return $out;
+	}
+
 	public function get_definitions( $post_type ) {
 		$out = array();
 		if ( self::retired( $post_type ) ) {

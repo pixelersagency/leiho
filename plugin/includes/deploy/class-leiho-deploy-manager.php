@@ -11,6 +11,10 @@ class Leiho_Deploy_Manager {
 	const HISTORY_MAX     = 20;
 	const CRON_HOOK       = 'leiho_cleanup_deploys';
 	const AUTO_HOOK       = 'leiho_auto_deploy';
+	const CHECK_HOOK      = 'leiho_deploy_check';
+
+	/** Délai entre deux vérifications du statut d'un build, en arrière-plan. */
+	const CHECK_EVERY = 90;
 	const AUTO_ATTEMPTS   = 'leiho_auto_deploy_attempts';
 	const OPTION_PENDING  = 'leiho_auto_deploy_pending';
 	const OPTION_LOCK     = 'leiho_deploy_lock';
@@ -168,11 +172,13 @@ class Leiho_Deploy_Manager {
 			$record['status']  = 'error';
 			$record['message'] = $result->get_error_message();
 			self::push_history( $record );
+			self::failed( $record );
 			$result->add_data( array( 'status' => 502 ) );
 			return $result;
 		}
 
 		self::push_history( $result );
+		self::check_later( $result );
 		Leiho_Plugin::bump_usage( 'publish' );
 		self::clear_pending( $pending );
 		return $result;
@@ -344,6 +350,7 @@ class Leiho_Deploy_Manager {
 		delete_option( self::AUTO_ATTEMPTS );
 		// Le cron de secours n'a plus rien à faire.
 		wp_clear_scheduled_hook( self::AUTO_HOOK );
+		wp_clear_scheduled_hook( self::CHECK_HOOK );
 	}
 
 	/**
@@ -608,6 +615,9 @@ class Leiho_Deploy_Manager {
 			if ( $record !== $before ) {
 				$history[ $deploy_id ] = $record;
 				update_option( self::OPTION_HISTORY, $history, false );
+				if ( 'error' === $record['status'] ) {
+					self::failed( $record );
+				}
 			}
 		}
 
@@ -649,11 +659,58 @@ class Leiho_Deploy_Manager {
 			if ( $fresh !== $record ) {
 				$history[ $id ] = $fresh;
 				$changed        = true;
+				self::failed( $fresh );
 			}
 		}
 
 		if ( $changed ) {
 			update_option( self::OPTION_HISTORY, $history, false );
+		}
+	}
+
+	/**
+	 * Un déploiement a échoué : prévient qui écoute (alertes Slack, Telegram).
+	 *
+	 * @param array $record Record en erreur.
+	 * @return void
+	 */
+	private static function failed( array $record ) {
+		/**
+		 * Une publication du site a échoué (refusée par le service, build en
+		 * erreur, ou sans nouvelles après 30 minutes).
+		 *
+		 * @param array $record Record : id, driver, user_name, started, message…
+		 */
+		do_action( 'leiho_deploy_failed', $record );
+	}
+
+	/**
+	 * Suit le build en arrière-plan : sans onglet ouvert pour interroger le
+	 * service (publication automatique, onglet fermé), un échec ne se voyait
+	 * qu'à la prochaine visite de Leiho.
+	 *
+	 * @param array $record Record créé.
+	 * @return void
+	 */
+	private static function check_later( array $record ) {
+		$driver = self::driver();
+		if ( ! $driver || ! $driver->supports_status() || ! in_array( $record['status'], self::ACTIVE_STATUSES, true ) ) {
+			return;
+		}
+		wp_schedule_single_event( time() + self::CHECK_EVERY, self::CHECK_HOOK, array( (string) $record['id'] ) );
+	}
+
+	/**
+	 * Cron : statut d'un build ; encore en cours, on repasse plus tard
+	 * (au plus 30 minutes, ensuite il est déclaré perdu).
+	 *
+	 * @param string $deploy_id Identifiant Leiho.
+	 * @return void
+	 */
+	public static function check_status( $deploy_id ) {
+		$record = self::get_status( (string) $deploy_id );
+		if ( ! is_wp_error( $record ) ) {
+			self::check_later( $record );
 		}
 	}
 

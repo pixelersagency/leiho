@@ -125,6 +125,27 @@ Content-Security-Policy: frame-ancestors 'self' https://your-wordpress.example
 
 and must not send `X-Frame-Options: DENY` or `SAMEORIGIN`.
 
+## Content, menus, options and redirects
+
+```js
+import { loadLeihoContent, indexLeihoContent } from 'leiho/content';
+
+const { data } = await loadLeihoContent( { url: 'https://cms.example.com' } );
+const content = indexLeihoContent( data );
+content.byPath( '/services/audit' );
+content.menuTree( 'primary' );      // a WordPress menu by location, slug or name, links nested
+content.options( 'site-settings' ); // fields of an ACF PRO, SCF or JetEngine options page
+```
+
+After a build, write the redirects of moved pages for your host:
+
+```bash
+npx leiho redirects                                # public/_redirects (Netlify, Cloudflare Pages)
+npx leiho redirects --format nginx --out redirects.conf
+```
+
+Formats: `netlify`, `cloudflare`, `nginx`, `apache`, `vercel`.
+
 ## Search engines and AI assistants
 
 ```js

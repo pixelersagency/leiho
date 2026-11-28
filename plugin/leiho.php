@@ -3,7 +3,7 @@
  * Plugin Name:       Leiho
  * Plugin URI:        https://github.com/pixelersagency/leiho
  * Description:       Visual editor and content API for headless front ends (Astro, Next.js, …), right inside wp-admin. Define your content types in Leiho, or keep your existing ACF or JetEngine fields.
- * Version:           1.0.3
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Pixelers
@@ -25,7 +25,7 @@ if ( defined( 'LEIHO_VERSION' ) ) {
 	return;
 }
 
-define( 'LEIHO_VERSION', '1.0.3' );
+define( 'LEIHO_VERSION', '1.1.0' );
 define( 'LEIHO_FILE', __FILE__ );
 define( 'LEIHO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LEIHO_URL', plugin_dir_url( __FILE__ ) );
@@ -60,6 +60,8 @@ require_once LEIHO_DIR . 'includes/class-leiho-schema.php';
 require_once LEIHO_DIR . 'includes/class-leiho-roles.php';
 require_once LEIHO_DIR . 'includes/class-leiho-rest.php';
 require_once LEIHO_DIR . 'includes/class-leiho-content.php';
+require_once LEIHO_DIR . 'includes/class-leiho-site-data.php';
+require_once LEIHO_DIR . 'includes/class-leiho-cron-health.php';
 require_once LEIHO_DIR . 'includes/class-leiho-seo.php';
 require_once LEIHO_DIR . 'includes/class-leiho-llms.php';
 require_once LEIHO_DIR . 'includes/class-leiho-forms.php';
@@ -140,11 +142,14 @@ final class Leiho_Plugin {
 		add_action( 'rest_api_init', array( 'Leiho_Llms', 'register_routes' ) );
 		add_action( Leiho_Deploy_Manager::CRON_HOOK, array( 'Leiho_Deploy_Manager', 'cleanup_stale' ) );
 		add_action( Leiho_Deploy_Manager::AUTO_HOOK, array( 'Leiho_Deploy_Manager', 'run_auto' ) );
+		add_action( Leiho_Deploy_Manager::CHECK_HOOK, array( 'Leiho_Deploy_Manager', 'check_status' ) );
 		add_action( 'leiho_content_changed', array( 'Leiho_Deploy_Manager', 'queue_auto' ) );
 		add_action( 'transition_post_status', array( 'Leiho_Deploy_Manager', 'note_scheduled' ), 10, 3 );
 		add_filter( 'heartbeat_received', array( 'Leiho_Deploy_Manager', 'heartbeat' ) );
 		Leiho_Content::init();
 		Leiho_Date_Rebuild::init();
+		Leiho_Site_Data::init();
+		Leiho_Cron_Health::init();
 		Leiho_Forms::init();
 		Leiho_Mail::init();
 		Leiho_Cache::init();

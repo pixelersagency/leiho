@@ -155,13 +155,78 @@ export function indexLeihoContent( data ) {
 		byId.set( item.id, item );
 		byPath.set( normalizePath( item.path ), item );
 	}
+	const menus = ( data && data.menus ) || [];
+	const options = ( data && data.options ) || {};
+	const findMenu = ( key ) =>
+		menus.find( ( menu ) => menu.locations.includes( key ) ) ||
+		menus.find( ( menu ) => menu.slug === key || menu.name === key || menu.id === Number( key ) ) ||
+		null;
 	return {
 		items,
 		byId: ( id ) => byId.get( Number( id ) ) || null,
 		byPath: ( path ) => byPath.get( normalizePath( path ) ) || null,
 		byType: ( type ) => items.filter( ( item ) => item.type === type ),
 		bySlug: ( type, slug ) => items.find( ( item ) => item.type === type && item.slug === slug ) || null,
+		menus,
+		/** Un menu par emplacement du thème (primary, footer…), slug, nom ou id. */
+		menu: findMenu,
+		/** Les liens d'un menu en arbre : chaque lien a ses `children`. */
+		menuTree: ( key ) => menuTree( findMenu( key ) ),
+		/** Champs d'une page d'options (slug ACF ou JetEngine), ou null. */
+		options: ( slug ) => ( options[ slug ] ? options[ slug ].fields : null ),
+		redirects: ( data && data.redirects ) || [],
 	};
+}
+
+/**
+ * Liens d'un menu en arbre.
+ *
+ * @param {{items: Array<{id:number,parent:number}>}|null} menu
+ * @return {Array<object>}
+ */
+export function menuTree( menu ) {
+	if ( ! menu ) {
+		return [];
+	}
+	const nodes = new Map( menu.items.map( ( item ) => [ item.id, { ...item, children: [] } ] ) );
+	const roots = [];
+	for ( const node of nodes.values() ) {
+		const parent = node.parent ? nodes.get( node.parent ) : null;
+		( parent ? parent.children : roots ).push( node );
+	}
+	return roots;
+}
+
+/**
+ * Redirections de l'export (anciennes adresses des contenus déplacés), au
+ * format de l'hébergeur.
+ *
+ * @param {{redirects?: Array<{from:string,to:string,status:number}>}} data
+ * @param {'netlify'|'cloudflare'|'nginx'|'apache'|'vercel'} [format] netlify et
+ *        cloudflare : fichier _redirects ; vercel : JSON pour vercel.json.
+ * @return {string}
+ */
+export function leihoRedirects( data, format = 'netlify' ) {
+	const list = ( ( data && data.redirects ) || [] ).filter( ( r ) => safePath( r.from ) && safePath( r.to ) );
+	switch ( format ) {
+		case 'netlify':
+		case 'cloudflare':
+			return list.map( ( r ) => r.from + ' ' + r.to + ' ' + ( r.status || 301 ) ).join( '\n' ) + ( list.length ? '\n' : '' );
+		case 'nginx':
+			return list.map( ( r ) => 'location = ' + r.from + ' { return ' + ( r.status || 301 ) + ' ' + r.to + '; }' ).join( '\n' ) + ( list.length ? '\n' : '' );
+		case 'apache':
+			return list.map( ( r ) => 'Redirect ' + ( r.status || 301 ) + ' ' + r.from + ' ' + r.to ).join( '\n' ) + ( list.length ? '\n' : '' );
+		case 'vercel':
+			return JSON.stringify( { redirects: list.map( ( r ) => ( { source: r.from, destination: r.to, permanent: true } ) ) }, null, '\t' ) + '\n';
+		default:
+			throw new Error( 'Leiho: unknown redirects format "' + format + '" (netlify, cloudflare, nginx, apache, vercel).' );
+	}
+}
+
+// Un chemin du site : commence par /, sans espace ni caractère de contrôle
+// (une ligne de _redirects ou de configuration nginx ne doit pas être cassée).
+function safePath( path ) {
+	return typeof path === 'string' && /^\/[^\s;{}"'\\]*$/.test( path ) && ! path.startsWith( '//' );
 }
 
 function normalizePath( path ) {

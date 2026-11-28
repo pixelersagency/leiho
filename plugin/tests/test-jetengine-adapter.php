@@ -230,5 +230,34 @@ $defs = $adapter->describe_type( 'page' );
 assert_true( 'describe_type : champs décrits', count( $defs ) === count( $schema[0]['fields'] ), count( $defs ) );
 assert_true( 'aucun champ hors des types JetEngine', array() === $adapter->get_definitions( 'post_inconnu' ) );
 
+// Pages d'options JetEngine (réglages du site : téléphone, réseaux…).
+class Jet_Stub_Options_Page {
+	public $page;
+	public $meta_box;
+	private $values;
+	public function __construct( $labels, $fields, $values ) { $this->page = array( 'labels' => $labels ); $this->meta_box = $fields; $this->values = $values; }
+	public function get( $name, $default = false ) { return isset( $this->values[ $name ] ) ? $this->values[ $name ] : $default; }
+}
+assert_true( 'sans pages d’options : rien', array() === $adapter->get_options() );
+jet_engine()->options_pages = (object) array(
+	'registered_pages' => array(
+		'reglages' => new Jet_Stub_Options_Page(
+			array( 'name' => 'Réglages &amp; contact' ),
+			array(
+				array( 'title' => 'Onglet', 'name' => 'tab', 'object_type' => 'tab', 'type' => 'text' ),
+				array( 'title' => 'Téléphone', 'name' => 'phone', 'object_type' => 'field', 'type' => 'text' ),
+				array( 'title' => 'Actif', 'name' => 'open', 'object_type' => 'field', 'type' => 'switcher' ),
+			),
+			array( 'phone' => '01 02 03 04 05', 'open' => 'true' )
+		),
+		'vide'     => new Jet_Stub_Options_Page( array( 'name' => 'Vide' ), array(), array() ),
+	),
+);
+$options = $adapter->get_options();
+assert_true( 'page d’options : titre, source, valeurs', isset( $options['reglages'] ) && 'Réglages & contact' === $options['reglages']['title'] && 'jetengine' === $options['reglages']['source'] && '01 02 03 04 05' === $options['reglages']['fields']['phone'], $options );
+assert_true( 'interrupteur JetEngine lu comme un booléen', true === $options['reglages']['fields']['open'], $options['reglages']['fields'] );
+assert_true( 'onglet ignoré, page sans champ ignorée', ! isset( $options['reglages']['fields']['tab'] ) && ! isset( $options['vide'] ) );
+assert_true( 'définitions pour les types', 2 === count( $adapter->get_options_definitions()['reglages']['fields'] ) );
+
 echo empty( $GLOBALS['failed'] ) ? "\nTOUS LES TESTS PASSENT\n" : "\nÉCHECS\n";
 exit( empty( $GLOBALS['failed'] ) ? 0 : 1 );

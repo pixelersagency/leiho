@@ -4,6 +4,22 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-11-28
+
+### Added
+
+- **Menus in the content API.** The export carries the WordPress menus with their theme locations and links (front-end path for links to content). `content.menu()` and `content.menuTree()` in `leiho/content`.
+- **Options pages in the content API.** ACF PRO, Secure Custom Fields and JetEngine options pages, by slug, with their fields shaped like any other field and typed by `npx leiho types`. `content.options()` in `leiho/content`.
+- **Redirects.** When a published page moves (slug, parent or custom path), Leiho keeps the old path and the export lists `redirects`, old WordPress slugs included. `npx leiho redirects` writes them for Netlify, Cloudflare Pages, nginx, Apache or Vercel.
+- **Cron health.** wp-admin and the Leiho home page warn when the WordPress cron has stopped running or a scheduled post missed its time, with the line to add to the host's cron.
+- **Coolify build status.** Leiho reads the deployment status from Coolify (the token needs the read right) and shows Building, Live or Failed instead of an estimated time.
+- **Alert when publishing fails.** Builds are followed in the background, even with no tab open. A failed or lost build sends a Slack or Telegram alert (setting on by default once a channel is set). New action `leiho_deploy_failed`.
+
+### Changed
+
+- **Simplified mode hides deployment errors.** Clients see that publishing failed and that the site still shows the previous version, not the service's technical message or build link.
+- **More changes publish the site.** A category or tag in use renamed or deleted, the alt text, caption or title of an image in use, a menu or its locations, an options page, and the site name, tagline, icon or home page now publish the site like a content change. Before, a static front kept the old version.
+
 ## [1.0.3] — 2026-11-28
 
 ### Added
@@ -429,6 +445,7 @@ First public release.
 - Managed regions (`data-okno-managed`) explain where to edit content Okno doesn't own.
 - Explicit sections (`data-okno-section`, `data-okno-layout`) take precedence over auto-detected ones.
 
+[1.1.0]: https://github.com/pixelersagency/leiho/releases/tag/v1.1.0
 [1.0.3]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.3
 [1.0.2]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.2
 [1.0.1]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.1

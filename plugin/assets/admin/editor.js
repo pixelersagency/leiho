@@ -4709,7 +4709,10 @@
 				setTimeout( hideBanner, 15000 );
 				break;
 			case 'error':
-				text = record.message
+				// Mode simplifié : pas le message technique du service (build, Coolify…).
+				text = cfg.simple
+					? __( 'Publishing failed. The site still shows the previous version; the person who manages it can see why.', 'leiho' )
+					: record.message
 					? /* translators: %s: error message from the deployment service. */
 					  sprintf( __( 'Deployment failed — %s', 'leiho' ), record.message )
 					: __( 'Deployment failed', 'leiho' );
@@ -4720,7 +4723,7 @@
 
 		banner.textContent = text;
 
-		if ( record.run_url && ( 'error' === record.status || 'building' === record.status ) ) {
+		if ( record.run_url && ! cfg.simple && ( 'error' === record.status || 'building' === record.status ) ) {
 			var link = document.createElement( 'a' );
 			link.href = record.run_url;
 			link.target = '_blank';

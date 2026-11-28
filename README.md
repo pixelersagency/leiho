@@ -540,6 +540,12 @@ If the host has WP-CLI, prefer running the events directly. There is no HTTP req
 
 A free uptime monitor pinging the `wp-cron.php` URL works too.
 
+**What else publishes the site.** Besides content, Leiho publishes when something the front end shows changes elsewhere: a category or tag in use renamed or deleted, the alt text, caption or title of an image in use (featured image, image, file or gallery field, image in the content, Leiho Collections included), a menu or its locations, an options page, and the site name, tagline, icon or home page.
+
+**When the cron does not run.** Leiho notes each run of the WordPress cron. If tasks are more than an hour late and the cron has been silent for as long, or a scheduled post missed its time, wp-admin and the Leiho home page say so, with the line to add to your host's cron.
+
+**When publishing fails.** Leiho follows each build in the background (GitHub Actions, and Coolify when its token has the read right), even with no tab open. A build refused by the service, in error, or without news after 30 minutes sends an alert to Slack or Telegram, with the error and a link (Forms → E-mail sending → *Alert when something fails*, on by default once a channel is set; at most one every 15 minutes). Other plugins can hook `leiho_deploy_failed`.
+
 **Dates in fields.** An event that ends or an offer that expires changes no post status, so nothing would trigger a build and a static front would keep showing it. Leiho reads the date and date-time fields of each published entry (ACF, ACF PRO, Secure Custom Fields, JetEngine, Leiho Collections, inside groups, repeaters and flexible content too) and publishes the site a minute after each upcoming date, in the same way as a scheduled post. A date without a time counts as passed at midnight at the end of that day, in the site's timezone. Up to 20 dates per entry, two years ahead; changed or removed dates are unscheduled. Turn it off with `add_filter( 'leiho_rebuild_on_dates', '__return_false' );`, or change the dates of an entry with the `leiho_rebuild_dates` filter. This also relies on the real cron above.
 
 ## Content API
@@ -565,6 +571,12 @@ home.fields.hero_title; // typed
 | `GET /wp-json/leiho/v1/types` | TypeScript declarations of exactly that JSON, generated from your ACF field groups. |
 
 Each item carries `id`, `type`, `slug`, `path` (the front-end path from your URL settings), `title`, dates, `excerpt`, rendered `content`, `featured_image`, `terms` and `fields`. Fields are keyed by name and already shaped for a front end: an image is `{ id, url, alt, width, height, sizes }`, a relation is `{ id, type, slug, title, path }`, a WYSIWYG is rendered HTML, a flexible content row has a `_layout`.
+
+Next to `items`, the export carries what a site needs beyond its pages:
+
+- **`menus`**: the WordPress menus (Appearance → Menus), each with its theme `locations` and its links. A link to a page or an entry has its front-end `path` (and disappears when that content is unpublished); a custom link keeps its `url`. `content.menu( 'primary' )` finds a menu by location, slug or name, `content.menuTree( 'primary' )` nests the links under their parents.
+- **`options`**: the options pages of ACF PRO, Secure Custom Fields and JetEngine (phone number, social links, footer…), by slug, with their fields shaped like any other field. `content.options( 'site-settings' )` returns the fields, typed by `npx leiho types`. Password fields are never served; the `leiho_export_options` filter removes a whole page from the export.
+- **`redirects`**: `{ from, to, status: 301 }` for each content that moved (slug, parent or custom path changed, plus the old slugs WordPress remembers). `npx leiho redirects` writes them for your host: `_redirects` for Netlify and Cloudflare Pages (default), `--format nginx`, `apache` or `vercel`. An old path now used by another page is never redirected.
 
 - **One request per build** instead of one per page: no more "Error establishing a database connection" on shared hosting.
 - **Snapshot fallback**: every successful load is written to `.leiho/content.json`. If WordPress doesn't answer, the build carries on with the last known content and says so (`fallback: 'error'` to fail instead).
@@ -688,7 +700,7 @@ Spam and abuse:
 
 **Messages received.** Every message, with its form, its fields and whether the notification left. Nothing is lost when an e-mail ends up in spam or fails. Tools → Export / Erase Personal Data covers them.
 
-**E-mail sending.** Send all WordPress e-mail (forms, password resets, other plugins) through an SMTP server: host, port, encryption, login, password (stored encrypted, or `LEIHO_SMTP_PASSWORD` in wp-config.php), sender name and address. A log keeps the date, recipient, subject and result of each e-mail (never its content), with counts and a 14-day chart; you choose how many lines to show (10 to 100) and how long the log is kept (1, 3, 6 or 12 months, or until you clear it; 3 months by default), and a test button checks the setup. When an e-mail fails, wp-admin shows a warning and Leiho can alert a Slack channel or a Telegram chat: at most once an hour, failures grouped, no visitor data, just the error and a link. Leiho warns you if another SMTP plugin is active.
+**E-mail sending.** Send all WordPress e-mail (forms, password resets, other plugins) through an SMTP server: host, port, encryption, login, password (stored encrypted, or `LEIHO_SMTP_PASSWORD` in wp-config.php), sender name and address. A log keeps the date, recipient, subject and result of each e-mail (never its content), with counts and a 14-day chart; you choose how many lines to show (10 to 100) and how long the log is kept (1, 3, 6 or 12 months, or until you clear it; 3 months by default), and a test button checks the setup. When an e-mail fails, wp-admin shows a warning and Leiho can alert a Slack channel or a Telegram chat: at most once an hour, failures grouped, no visitor data, just the error and a link. The same channels can also warn you when publishing the site fails. Leiho warns you if another SMTP plugin is active.
 
 **Who sees what.** In Roles, each profile can see received messages, delete them, set up forms and their e-mails, and read the e-mail log. The SMTP server, failure alerts and spam protection stay with administrators.
 

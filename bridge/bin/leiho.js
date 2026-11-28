@@ -5,12 +5,13 @@
  *   npx leiho types [--url https://cms.example.com] [--out src/leiho.d.ts]
  *   npx leiho pull  [--url https://cms.example.com] [--out .leiho/content.json]
  *   npx leiho ai-ready --site https://example.com [--dir dist] [--locales en,fr]
+ *   npx leiho redirects [--format netlify|cloudflare|nginx|apache|vercel] [--out public/_redirects]
  *
  * L'adresse du CMS et le jeton se lisent aussi dans LEIHO_URL et LEIHO_TOKEN.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { exportUrl, loadLeihoContent } from '../src/content.js';
+import { exportUrl, leihoRedirects, loadLeihoContent } from '../src/content.js';
 import { buildAiFiles } from '../src/ai-ready.js';
 
 const [ command, ...rest ] = process.argv.slice( 2 );
@@ -57,10 +58,20 @@ async function aiReady() {
 	} );
 }
 
-const commands = { types, pull, 'ai-ready': aiReady };
+// Anciennes adresses des contenus déplacés : fichier de redirections de l'hébergeur.
+async function redirects() {
+	const format = args.format || 'netlify';
+	const out = args.out || ( 'vercel' === format ? 'leiho-redirects.json' : 'nginx' === format ? 'leiho-redirects.conf' : 'apache' === format ? '.htaccess-leiho' : 'public/_redirects' );
+	const { data } = await loadLeihoContent( { url, token, snapshot: args.snapshot || '.leiho/content.json' } );
+	await fs.mkdir( path.dirname( out ), { recursive: true } );
+	await fs.writeFile( out, leihoRedirects( data, format ) );
+	console.log( 'leiho: ' + ( data.redirects || [] ).length + ' redirects (' + format + ') in ' + out );
+}
+
+const commands = { types, pull, 'ai-ready': aiReady, redirects };
 
 if ( ! commands[ command ] ) {
-	console.log( 'Usage: leiho <types|pull> [--url https://cms.example.com] [--out file] [--token …]\n       leiho ai-ready --site https://example.com [--dir dist] [--locales en,fr] [--exclude /drafts] [--sitemap false]' );
+	console.log( 'Usage: leiho <types|pull> [--url https://cms.example.com] [--out file] [--token …]\n       leiho redirects [--format netlify|cloudflare|nginx|apache|vercel] [--out public/_redirects]\n       leiho ai-ready --site https://example.com [--dir dist] [--locales en,fr] [--exclude /drafts] [--sitemap false]' );
 	process.exit( command ? 1 : 0 );
 }
 

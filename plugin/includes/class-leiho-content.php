@@ -31,7 +31,7 @@ class Leiho_Content {
 	const MAX_PER_PAGE = 100;
 
 	/** Métas dont l'écriture ne change pas le contenu publié. */
-	const IGNORED_META = array( '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_encloseme', '_pingme', '_leiho_l10n_pending', '_leiho_date_events' ); // Leiho_Date_Rebuild::META.
+	const IGNORED_META = array( '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_old_date', '_encloseme', '_pingme', '_leiho_l10n_pending', '_leiho_date_events', '_leiho_old_paths' ); // Leiho_Date_Rebuild::META, Leiho_Site_Data::META_OLD_PATHS.
 
 	/** @var Leiho_Plugin */
 	private $plugin;
@@ -289,12 +289,17 @@ class Leiho_Content {
 				'icon'        => (string) get_site_icon_url( 512 ),
 			),
 			'items'     => $items,
+			// Menus WordPress, pages d'options (ACF PRO, SCF, JetEngine) et
+			// redirections des anciennes adresses : cf. Leiho_Site_Data.
+			'menus'     => Leiho_Site_Data::menus(),
+			'options'   => (object) Leiho_Site_Data::options( $this->plugin ),
+			'redirects' => Leiho_Site_Data::redirects( $items ),
 		);
 
 		// L'empreinte ne dépend que du contenu, pas de la date de génération :
 		// un cache recalculé sans changement garde le même ETag.
 		self::$invalidated = false;
-		$etag            = substr( md5( wp_json_encode( $items ) . wp_json_encode( $data['site'] ) ), 0, 20 );
+		$etag            = substr( md5( wp_json_encode( $items ) . wp_json_encode( $data['site'] ) . wp_json_encode( array( $data['menus'], $data['options'], $data['redirects'] ) ) ), 0, 20 );
 		$data['version'] = $etag;
 
 		return array(

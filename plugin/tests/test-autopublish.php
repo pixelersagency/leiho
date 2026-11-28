@@ -47,6 +47,7 @@ function wp_next_scheduled( $h ) { return isset( $GLOBALS['cron'][ $h ] ) ? $GLO
 function wp_schedule_single_event( $t, $h ) { $GLOBALS['cron'][ $h ] = $t; }
 function wp_clear_scheduled_hook( $h ) { unset( $GLOBALS['cron'][ $h ] ); }
 function wp_doing_cron() { return ! empty( $GLOBALS['doing_cron'] ); }
+function do_action( $hook, ...$args ) { $GLOBALS['did'][ $hook ][] = $args; }
 function apply_filters( $tag, $value, ...$args ) {
 	if ( 'leiho_deploy_driver' === $tag && 'fake' === $args[0] ) {
 		return $GLOBALS['driver'];
@@ -102,7 +103,10 @@ class Fake_Driver {
 	public $during = null; // Callback exécuté pendant l'appel au service.
 	public function get_id() { return 'fake'; }
 	public function check_config() { return true; }
-	public function supports_status() { return false; }
+	public $tracks = false; // Le service donne le statut du build.
+	public $next   = 'building'; // Statut renvoyé par get_status().
+	public function supports_status() { return $this->tracks; }
+	public function get_status( array $record ) { $record['status'] = $this->next; $record['message'] = 'error' === $this->next ? 'Build failed' : ''; return $record; }
 	public function trigger( array $record ) {
 		$this->calls++;
 		if ( $this->during ) {
@@ -111,7 +115,7 @@ class Fake_Driver {
 		if ( $this->result ) {
 			return $this->result;
 		}
-		$record['status'] = 'triggered';
+		$record['status'] = $this->tracks ? 'building' : 'triggered';
 		return $record;
 	}
 }
@@ -357,6 +361,26 @@ foreach ( $GLOBALS['shutdown'] as $cb ) {
 check( 'date passée : publié dans le même cron', 1 === $GLOBALS['driver']->calls && 0 === $M::pending_since() );
 $GLOBALS['doing_cron'] = false;
 set_scheduled_live( false );
+
+// Échec d'une publication : signalé (alertes), même sans onglet ouvert.
+reset_state();
+$GLOBALS['did']            = array();
+$GLOBALS['driver']->result = new WP_Error( 'leiho_deploy_failed', 'HTTP 500' );
+$M::trigger();
+check( 'service en erreur : échec signalé', 1 === count( $GLOBALS['did']['leiho_deploy_failed'] ?? array() ) && 'HTTP 500' === $GLOBALS['did']['leiho_deploy_failed'][0][0]['message'] );
+
+reset_state();
+$GLOBALS['did']            = array();
+$GLOBALS['driver']->tracks = true;
+$record = $M::trigger();
+check( 'build suivi : vérification programmée en arrière-plan', isset( $GLOBALS['cron'][ $M::CHECK_HOOK ] ) );
+$M::check_status( $record['id'] );
+check( 'encore en cours : pas d’échec signalé', empty( $GLOBALS['did']['leiho_deploy_failed'] ) );
+$GLOBALS['driver']->next = 'error';
+$M::check_status( $record['id'] );
+check( 'build en erreur vu par le cron : échec signalé une fois', 1 === count( $GLOBALS['did']['leiho_deploy_failed'] ?? array() ) );
+$M::check_status( $record['id'] );
+check( 'revu ensuite : pas de second signalement', 1 === count( $GLOBALS['did']['leiho_deploy_failed'] ) );
 
 echo empty( $GLOBALS['failed'] ) ? "\nTout est vert.\n" : "\nÉCHECS.\n";
 exit( empty( $GLOBALS['failed'] ) ? 0 : 1 );

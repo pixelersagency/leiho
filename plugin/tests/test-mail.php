@@ -28,7 +28,7 @@ class Leiho_Plugin {
 	public static function remote( $method, $url, $args ) { $GLOBALS['remote'][] = array( 'url' => $url, 'body' => json_decode( $args['body'], true ) ); return array( 'code' => $GLOBALS['remote_code'] ); }
 }
 class Leiho_App {
-	public static function url( $view, $args = array() ) { return 'https://wp.test/wp-admin/admin.php?page=leiho&view=' . $view . '&tab=' . $args['tab']; }
+	public static function url( $view, $args = array() ) { return 'https://wp.test/wp-admin/admin.php?page=leiho&view=' . $view . ( isset( $args['tab'] ) ? '&tab=' . $args['tab'] : '' ); }
 }
 class FakeMailer {
 	public $smtp = false;
@@ -151,6 +151,25 @@ Leiho_Mail::flush_alert();
 check( 'rien en attente : pas d\'alerte vide', ! $GLOBALS['remote'] );
 Leiho_Mail::mark_seen();
 check( 'vu : l\'avertissement disparaît', 0 === Leiho_Mail::failures()['unseen'] );
+
+// Publication du site en échec : alerte, au plus une par quart d'heure.
+$GLOBALS['remote'] = array();
+check( 'alerte de publication : active par défaut', true === Leiho_Mail::settings()['alert_deploy'] );
+Leiho_Mail::deploy_failed( array( 'id' => 'dep_1', 'message' => 'Build failed for leo@example.com' ) );
+check( 'publication échouée : Slack et Telegram prévenus', 2 === count( $GLOBALS['remote'] ), $GLOBALS['remote'] );
+$text = $GLOBALS['remote'][0]['body']['text'];
+check( 'texte : échec, erreur, lien vers les publications', false !== strpos( $text, 'publishing the site failed' ) && false !== strpos( $text, 'Build failed' ) && false !== strpos( $text, 'view=deploys' ), $text );
+check( 'aucune adresse e-mail dans l\'alerte', false === strpos( $text, 'leo@example.com' ), $text );
+$GLOBALS['remote'] = array();
+Leiho_Mail::deploy_failed( array( 'id' => 'dep_2', 'message' => 'again' ) );
+check( 'second échec dans le quart d\'heure : pas de nouvelle alerte', ! $GLOBALS['remote'] );
+$GLOBALS['options'][ Leiho_Mail::OPTION_DEPLOY_ALERT ] = time() - 1000;
+$saved = $GLOBALS['options'][ Leiho_Mail::OPTION ];
+$GLOBALS['options'][ Leiho_Mail::OPTION ]['alert_deploy'] = false;
+Leiho_Mail::deploy_failed( array( 'id' => 'dep_3', 'message' => 'x' ) );
+check( 'case décochée : pas d\'alerte de publication', ! $GLOBALS['remote'] );
+$GLOBALS['options'][ Leiho_Mail::OPTION ] = $saved;
+check( 'case absente du formulaire = décochée', false === Leiho_Mail::sanitize( array() )['alert_deploy'] );
 
 // Erreur du service.
 $GLOBALS['remote_code'] = 404;

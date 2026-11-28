@@ -163,5 +163,21 @@ assert_true( 'texte : balises retirées, espaces autour gardés', 'a x b' === $G
 $adapter->save_values( 1, array( 'reglages.lien' => array( 'url' => 'https://a.fr', 'title' => '< Retour ' ) ) );
 assert_true( 'lien : libellé tel que saisi', '< Retour ' === $GLOBALS['store']['field_reglages']['field_lien']['title'], $GLOBALS['store']['field_reglages'] );
 
+/* --- pages d'options (ACF PRO, SCF) --- */
+require_once __DIR__ . '/../includes/class-leiho-site-data.php';
+function acf_get_options_pages() { return $GLOBALS['options_pages']; }
+$GLOBALS['options_pages']           = array(
+	'reglages' => array( 'menu_slug' => 'reglages', 'page_title' => 'Réglages du site', 'post_id' => 'options' ),
+	'vide'     => array( 'menu_slug' => 'vide', 'page_title' => 'Vide', 'post_id' => 'vide' ),
+);
+$GLOBALS['groups_meta']             = array( array( 'key' => 'group_opts', 'title' => 'Coordonnées' ) );
+$GLOBALS['group_fields']['group_opts'] = array( field( 'telephone', 'text' ), field( 'onglet', 'tab' ) );
+$GLOBALS['store']['field_telephone'] = '01 02 03 04 05';
+$options = ( new Leiho_ACF_Adapter() )->get_options();
+assert_true( 'page d’options : titre, source, valeur', isset( $options['reglages'] ) && 'Réglages du site' === $options['reglages']['title'] && 'acf' === $options['reglages']['source'] && '01 02 03 04 05' === $options['reglages']['fields']['telephone'], $options );
+assert_true( 'onglet absent des options', ! isset( $options['reglages']['fields']['onglet'] ) );
+$GLOBALS['options_pages'] = array();
+assert_true( 'sans pages d’options : rien', array() === ( new Leiho_ACF_Adapter() )->get_options() );
+
 echo empty( $GLOBALS['failed'] ) ? "\nTOUS LES TESTS PASSENT\n" : "\nÉCHECS\n";
 exit( empty( $GLOBALS['failed'] ) ? 0 : 1 );

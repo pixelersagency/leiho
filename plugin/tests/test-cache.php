@@ -78,6 +78,11 @@ final class Leiho_Plugin {
 	public static function settings() { return $GLOBALS['settings']; }
 }
 class Leiho_Rest { const NS = 'leiho/v1'; }
+class Leiho_Site_Data {
+	public static function menus() { return array(); }
+	public static function options( $plugin ) { return array(); }
+	public static function redirects( $items ) { return array(); }
+}
 
 require __DIR__ . '/../includes/class-leiho-i18n.php';
 require __DIR__ . '/../includes/class-leiho-content.php';

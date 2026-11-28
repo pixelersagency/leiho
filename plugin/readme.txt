@@ -4,7 +4,7 @@ Tags: headless, acf, jetengine, visual editor, nextjs
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,15 @@ Parts of the Leiho app's layout and styles (three-pane Collections view, list ro
 The login page uses the Geist font (https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1. The license ships in licenses/geist-OFL.txt.
 
 == Changelog ==
+
+= 1.1.0 =
+* Menus: the content API serves the WordPress menus with their locations and links.
+* Options pages: ACF PRO, Secure Custom Fields and JetEngine options pages are served and typed.
+* Redirects: moved pages keep their old address; npx leiho redirects writes them for Netlify, Cloudflare, nginx, Apache or Vercel.
+* More changes publish the site: a category renamed, the alt text of an image in use, a menu, an options page, the site name or icon.
+* Cron health: wp-admin and the Leiho home page warn when the WordPress cron stops running.
+* Alert when publishing fails, by Slack or Telegram, with builds followed in the background. Coolify builds now report their status.
+* Simplified mode no longer shows technical deployment errors.
 
 = 1.0.3 =
 * Dates in fields publish the site: when a date or date-time field of a published entry passes (an event that ends, an offer that expires), the site is published in that cron run, like a scheduled post. ACF, SCF, JetEngine and Leiho Collections, groups and repeaters included.

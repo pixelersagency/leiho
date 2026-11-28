@@ -24,6 +24,10 @@ class Leiho_Mail {
 	/** Durées de conservation du journal, en jours (0 : jusqu'à ce qu'on le vide). */
 	const LOG_DAYS = array( 30, 90, 180, 365, 0 );
 
+	/** Alertes de publication échouée : une au plus sur cette durée. */
+	const DEPLOY_ALERT_WINDOW = 900;
+	const OPTION_DEPLOY_ALERT = 'leiho_deploy_alerted_at';
+
 	/** Une alerte Slack / Telegram au plus sur cette durée ; les échecs suivants sont regroupés. */
 	const ALERT_WINDOW = 3600;
 
@@ -60,6 +64,7 @@ class Leiho_Mail {
 		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
 		add_action( self::ALERT_HOOK, array( __CLASS__, 'flush_alert' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'admin_notice' ) );
+		add_action( 'leiho_deploy_failed', array( __CLASS__, 'deploy_failed' ) );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -84,6 +89,7 @@ class Leiho_Mail {
 			'log_days'   => 90, // Durée de conservation du journal (0 : toujours).
 			'alert_slack'    => false,
 			'alert_telegram' => false,
+			'alert_deploy'   => true, // Prévenir aussi quand une publication du site échoue.
 			'telegram_chat'  => '',
 		);
 		$saved    = get_option( self::OPTION, array() );
@@ -114,6 +120,7 @@ class Leiho_Mail {
 			'log_days'   => isset( $input['log_days'] ) && in_array( (int) $input['log_days'], self::LOG_DAYS, true ) ? (int) $input['log_days'] : 90,
 			'alert_slack'    => ! empty( $input['alert_slack'] ),
 			'alert_telegram' => ! empty( $input['alert_telegram'] ),
+			'alert_deploy'   => ! empty( $input['alert_deploy'] ),
 			'telegram_chat'  => preg_match( '/^(-?\d{1,20}|@[A-Za-z0-9_]{4,64})$/', trim( (string) ( isset( $input['telegram_chat'] ) ? $input['telegram_chat'] : '' ) ) ) ? trim( (string) $input['telegram_chat'] ) : '',
 		);
 	}
@@ -593,6 +600,43 @@ class Leiho_Mail {
 			$text .= "\n" . sprintf( __( 'Last error: %s', 'leiho' ), $error );
 		}
 		$text .= "\n" . __( 'Form messages are kept in WordPress. Details:', 'leiho' ) . ' ' . Leiho_App::url( 'forms', array( 'tab' => 'mail' ) );
+		return $text;
+	}
+
+	/**
+	 * Une publication du site a échoué : alerte Slack / Telegram (réglage
+	 * « Quand la publication du site échoue »), au plus une par quart d'heure.
+	 *
+	 * @param array $record Déploiement en erreur.
+	 * @return void
+	 */
+	public static function deploy_failed( $record ) {
+		$s = self::settings();
+		if ( ! $s['alert_deploy'] || ! self::alerts_on() ) {
+			return;
+		}
+		$last = (int) get_option( self::OPTION_DEPLOY_ALERT, 0 );
+		if ( $last > time() - self::DEPLOY_ALERT_WINDOW ) {
+			return;
+		}
+		update_option( self::OPTION_DEPLOY_ALERT, time(), false );
+		self::send_alert( self::deploy_alert_text( is_array( $record ) && isset( $record['message'] ) ? (string) $record['message'] : '' ) );
+	}
+
+	/**
+	 * @param string $error Message du service.
+	 * @return string
+	 */
+	public static function deploy_alert_text( $error ) {
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		/* translators: %s: site name. */
+		$text = sprintf( __( '%s: publishing the site failed. The site online still shows the previous version.', 'leiho' ), $site );
+		$error = self::scrub( $error );
+		if ( '' !== $error ) {
+			/* translators: %s: error message. */
+			$text .= "\n" . sprintf( __( 'Error: %s', 'leiho' ), $error );
+		}
+		$text .= "\n" . __( 'Details:', 'leiho' ) . ' ' . Leiho_App::url( 'deploys' );
 		return $text;
 	}
 

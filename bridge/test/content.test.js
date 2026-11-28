@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { exportUrl, indexLeihoContent, loadLeihoContent } from '../src/content.js';
+import { exportUrl, indexLeihoContent, leihoRedirects, loadLeihoContent, menuTree } from '../src/content.js';
 
 const sample = {
 	format: 1,
@@ -147,6 +147,59 @@ test( 'index : par chemin, id, type et slug', () => {
 	assert.equal( content.byType( 'service' ).length, 1 );
 	assert.equal( content.bySlug( 'page', 'accueil' ).id, 2 );
 	assert.equal( content.byPath( '/inconnu' ), null );
+} );
+
+const site = {
+	...sample,
+	menus: [
+		{
+			id: 4,
+			slug: 'principal',
+			name: 'Principal',
+			locations: [ 'primary' ],
+			items: [
+				{ id: 10, parent: 0, title: 'Services', url: 'https://cms.example.com/services', path: '/services', type: 'post_type' },
+				{ id: 11, parent: 10, title: 'Audit', url: 'https://cms.example.com/services/audit', path: '/services/audit', type: 'post_type' },
+				{ id: 12, parent: 0, title: 'GitHub', url: 'https://github.com/x', path: null, type: 'custom' },
+			],
+		},
+		{ id: 5, slug: 'pied', name: 'Pied de page', locations: [], items: [] },
+	],
+	options: { reglages: { title: 'Réglages', source: 'acf', fields: { telephone: '01 02 03 04 05' } } },
+	redirects: [
+		{ from: '/services/ancien-audit', to: '/services/audit', status: 301 },
+		{ from: '/x y', to: '/', status: 301 },
+		{ from: '//evil.example', to: '/', status: 301 },
+	],
+};
+
+test( 'menus : par emplacement, slug ou id, et en arbre', () => {
+	const content = indexLeihoContent( site );
+	assert.equal( content.menu( 'primary' ).slug, 'principal' );
+	assert.equal( content.menu( 'pied' ).id, 5 );
+	assert.equal( content.menu( '5' ).slug, 'pied' );
+	assert.equal( content.menu( 'absent' ), null );
+	const tree = content.menuTree( 'primary' );
+	assert.equal( tree.length, 2 );
+	assert.equal( tree[ 0 ].children[ 0 ].title, 'Audit' );
+	assert.deepEqual( menuTree( null ), [] );
+	assert.deepEqual( indexLeihoContent( sample ).menuTree( 'primary' ), [] );
+} );
+
+test( 'options : champs d’une page d’options', () => {
+	const content = indexLeihoContent( site );
+	assert.equal( content.options( 'reglages' ).telephone, '01 02 03 04 05' );
+	assert.equal( content.options( 'absente' ), null );
+	assert.equal( indexLeihoContent( sample ).options( 'reglages' ), null );
+} );
+
+test( 'redirections : formats d’hébergeur, chemins douteux écartés', () => {
+	assert.equal( leihoRedirects( site ), '/services/ancien-audit /services/audit 301\n' );
+	assert.equal( leihoRedirects( site, 'nginx' ), 'location = /services/ancien-audit { return 301 /services/audit; }\n' );
+	assert.equal( leihoRedirects( site, 'apache' ), 'Redirect 301 /services/ancien-audit /services/audit\n' );
+	assert.deepEqual( JSON.parse( leihoRedirects( site, 'vercel' ) ).redirects, [ { source: '/services/ancien-audit', destination: '/services/audit', permanent: true } ] );
+	assert.equal( leihoRedirects( sample ), '' );
+	assert.throws( () => leihoRedirects( site, 'iis' ) );
 } );
 
 test( 'field, block, entry : attributs d’annotation', async () => {

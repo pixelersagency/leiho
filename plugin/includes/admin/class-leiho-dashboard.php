@@ -177,6 +177,37 @@ class Leiho_Dashboard {
 							</span>
 						</li>
 						<?php endif; ?>
+						<?php
+						// Cron : en retard, les articles programmés et les dates de fin attendent.
+						$cron = current_user_can( 'manage_options' ) ? Leiho_Cron_Health::status() : null;
+						?>
+						<?php if ( $cron && $cron['late'] ) : ?>
+						<li class="leiho-cron-late">
+							<span class="leiho-dot leiho-dot--warn"></span>
+							<span class="leiho-status-list__text">
+								<strong><?php esc_html_e( 'Scheduled tasks', 'leiho' ); ?></strong>
+								<span><?php echo esc_html( Leiho_Cron_Health::message( $cron ) ); ?></span>
+								<details class="leiho-cron-late__fix">
+									<summary><?php esc_html_e( 'Line to add to your host\'s cron', 'leiho' ); ?></summary>
+									<?php $cron_lines = Leiho_Cron_Health::cron_lines(); ?>
+									<span><?php esc_html_e( 'With WP-CLI (works behind a password or a firewall):', 'leiho' ); ?></span>
+									<code><?php echo esc_html( $cron_lines[0] ); ?></code>
+									<span><?php esc_html_e( 'Without WP-CLI:', 'leiho' ); ?></span>
+									<code><?php echo esc_html( $cron_lines[1] ); ?></code>
+									<a href="<?php echo esc_url( Leiho_Cron_Health::DOCS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'How to set up a real cron', 'leiho' ); ?></a>
+								</details>
+							</span>
+						</li>
+						<?php elseif ( $cron && $cron['seen'] ) : ?>
+						<li>
+							<span class="leiho-dot leiho-dot--ok"></span>
+							<span class="leiho-status-list__text">
+								<strong><?php esc_html_e( 'Scheduled tasks', 'leiho' ); ?></strong>
+								<?php /* translators: %s: relative time (e.g. 5 mins). */ ?>
+								<span><?php echo esc_html( sprintf( __( 'Last run %s ago', 'leiho' ), human_time_diff( $cron['seen'] ) ) ); ?></span>
+							</span>
+						</li>
+						<?php endif; ?>
 						<li>
 							<span class="leiho-dot leiho-dot--accent"></span>
 							<span class="leiho-status-list__text"><strong><?php echo esc_html( number_format_i18n( $week_count ) ); ?></strong><span><?php esc_html_e( 'Changes this week', 'leiho' ); ?></span></span>
@@ -1638,7 +1669,7 @@ CODE;
 							<label for="leiho_coolify_url"><?php esc_html_e( 'Coolify webhook URL', 'leiho' ); ?></label>
 							<div><input dir="ltr" type="url" id="leiho_coolify_url" name="leiho_settings[coolify_url]" value="<?php echo esc_attr( $settings['coolify_url'] ); ?>"></div>
 						</div>
-						<?php self::secret_row( 'coolify_token', __( 'Coolify token', 'leiho' ) ); ?>
+						<?php self::secret_row( 'coolify_token', __( 'Coolify token', 'leiho' ), __( 'Keys & Tokens → API tokens, with the deploy and read rights. With read, Leiho follows the build and knows when it fails; with deploy alone, it shows the build time below.', 'leiho' ) ); ?>
 					</div>
 
 					<div class="leiho-driver-fields" data-leiho-driver-fields="build_hook coolify github_commit">
@@ -3034,7 +3065,7 @@ CODE;
 
 			<details class="leiho-acc">
 				<summary>
-					<span class="leiho-acc__title"><strong><?php esc_html_e( 'Alert when an e-mail fails', 'leiho' ); ?></strong></span>
+					<span class="leiho-acc__title"><strong><?php esc_html_e( 'Alert when something fails', 'leiho' ); ?></strong></span>
 					<span class="leiho-acc__meta">
 						<?php
 						$alerts = array_filter( array( $s['alert_slack'] ? 'Slack' : '', $s['alert_telegram'] ? 'Telegram' : '' ) );
@@ -3043,7 +3074,14 @@ CODE;
 					</span>
 				</summary>
 				<div class="leiho-acc__body">
-					<p class="leiho-help"><?php esc_html_e( 'If the SMTP server is down, an alert by e-mail would fail too. These alerts go through Slack or Telegram: at most one an hour, grouping the failures in between. They hold no visitor data, only the error and a link to this page.', 'leiho' ); ?></p>
+					<p class="leiho-help"><?php esc_html_e( 'If the SMTP server is down, an alert by e-mail would fail too. These alerts go through Slack or Telegram. For e-mails: at most one an hour, grouping the failures in between. They hold no visitor data, only the error and a link to Leiho.', 'leiho' ); ?></p>
+					<div class="leiho-row">
+						<span class="leiho-row__label"><?php esc_html_e( 'Also', 'leiho' ); ?></span>
+						<div class="leiho-checks">
+							<label class="leiho-inline-check"><input type="checkbox" name="leiho_mail[alert_deploy]" value="1" <?php checked( $s['alert_deploy'] ); ?>> <?php esc_html_e( 'When publishing the site fails', 'leiho' ); ?></label>
+							<span class="leiho-help"><?php esc_html_e( 'A build refused by the service, in error, or without news after 30 minutes. One alert per failure, at most one every 15 minutes.', 'leiho' ); ?></span>
+						</div>
+					</div>
 					<div class="leiho-row">
 						<span class="leiho-row__label">Slack</span>
 						<div class="leiho-checks">
@@ -3484,7 +3522,7 @@ CODE;
 									<?php endif; ?>
 									<td>
 										<span class="leiho-pill leiho-pill--<?php echo esc_attr( self::status_level( $record['status'] ) ); ?>"><?php echo esc_html( self::status_label( $record['status'] ) ); ?></span>
-										<?php if ( $record['message'] ) : ?>
+										<?php if ( $record['message'] && ! $simple ) : ?>
 											<div class="leiho-table__message"><?php echo esc_html( $record['message'] ); ?></div>
 										<?php endif; ?>
 										<?php if ( ! $simple && ! empty( $record['meta']['run_url'] ) ) : ?>
