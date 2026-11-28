@@ -4,6 +4,8 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.0.3] — 2026-11-28
+
 ### Added
 
 - **Dates in fields publish the site.** When a date or date-time field of a published entry passes (an event that ends, an offer that expires), Leiho publishes the site in that cron run, like a scheduled post. Works with ACF, ACF PRO, SCF, JetEngine and Leiho Collections, inside groups, repeaters and flexible content. A date without a time passes at midnight at the end of that day. Filters `leiho_rebuild_on_dates` and `leiho_rebuild_dates`.
@@ -427,6 +429,7 @@ First public release.
 - Managed regions (`data-okno-managed`) explain where to edit content Okno doesn't own.
 - Explicit sections (`data-okno-section`, `data-okno-layout`) take precedence over auto-detected ones.
 
+[1.0.3]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.3
 [1.0.2]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.2
 [1.0.1]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.1
 [1.0.0]: https://github.com/pixelersagency/leiho/releases/tag/v1.0.0
