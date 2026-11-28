@@ -287,6 +287,17 @@ class Leiho_Deploy_Manager {
 	}
 
 	/**
+	 * Une date d'un champ est passée (Leiho_Date_Rebuild) : publié comme un
+	 * contenu programmé, dans ce même passage du cron.
+	 *
+	 * @return void
+	 */
+	public static function date_passed() {
+		self::$scheduled_live = true;
+		self::queue_auto();
+	}
+
+	/**
 	 * Note l'heure du dernier changement non publié.
 	 *
 	 * Option non autoloadée : lue seulement quand on en a besoin.

@@ -50,6 +50,7 @@ require_once LEIHO_DIR . 'includes/deploy/class-leiho-github-preflight.php';
 require_once LEIHO_DIR . 'includes/deploy/class-leiho-github-actions-driver.php';
 require_once LEIHO_DIR . 'includes/deploy/class-leiho-github-commit-driver.php';
 require_once LEIHO_DIR . 'includes/deploy/class-leiho-deploy-manager.php';
+require_once LEIHO_DIR . 'includes/deploy/class-leiho-date-rebuild.php';
 require_once LEIHO_DIR . 'includes/class-leiho-secrets.php';
 require_once LEIHO_DIR . 'includes/class-leiho-url-mapper.php';
 require_once LEIHO_DIR . 'includes/class-leiho-activity.php';
@@ -143,6 +144,7 @@ final class Leiho_Plugin {
 		add_action( 'transition_post_status', array( 'Leiho_Deploy_Manager', 'note_scheduled' ), 10, 3 );
 		add_filter( 'heartbeat_received', array( 'Leiho_Deploy_Manager', 'heartbeat' ) );
 		Leiho_Content::init();
+		Leiho_Date_Rebuild::init();
 		Leiho_Forms::init();
 		Leiho_Mail::init();
 		Leiho_Cache::init();

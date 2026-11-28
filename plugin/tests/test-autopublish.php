@@ -343,5 +343,20 @@ $GLOBALS['doing_cron']              = false;
 $GLOBALS['settings']['auto_deploy'] = true;
 set_scheduled_live( false );
 
+// Une date d'un champ est passée (fin d'événement) : publié dans ce cron.
+reset_state();
+$GLOBALS['doing_cron'] = true;
+$GLOBALS['shutdown']   = array();
+$flag = new ReflectionProperty( 'Leiho_Deploy_Manager', 'auto_queued' );
+$flag->setAccessible( true );
+$flag->setValue( null, false );
+$M::date_passed();
+foreach ( $GLOBALS['shutdown'] as $cb ) {
+	call_user_func( $cb );
+}
+check( 'date passée : publié dans le même cron', 1 === $GLOBALS['driver']->calls && 0 === $M::pending_since() );
+$GLOBALS['doing_cron'] = false;
+set_scheduled_live( false );
+
 echo empty( $GLOBALS['failed'] ) ? "\nTout est vert.\n" : "\nÉCHECS.\n";
 exit( empty( $GLOBALS['failed'] ) ? 0 : 1 );

@@ -7120,11 +7120,11 @@ msgstr "Aucune méthode de déploiement configurée dans les réglages Leiho."
 msgid "A deployment is already in progress."
 msgstr "Un déploiement est déjà en cours."
 
-#: includes/deploy/class-leiho-deploy-manager.php:582
+#: includes/deploy/class-leiho-deploy-manager.php:593
 msgid "Unknown deployment."
 msgstr "Déploiement inconnu."
 
-#: includes/deploy/class-leiho-deploy-manager.php:622
+#: includes/deploy/class-leiho-deploy-manager.php:633
 msgid "No status after 30 minutes: deployment marked as lost."
 msgstr "Statut introuvable après 30 minutes : déploiement considéré comme perdu."
 

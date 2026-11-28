@@ -4,6 +4,14 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+### Added
+
+- **Dates in fields publish the site.** When a date or date-time field of a published entry passes (an event that ends, an offer that expires), Leiho publishes the site in that cron run, like a scheduled post. Works with ACF, ACF PRO, SCF, JetEngine and Leiho Collections, inside groups, repeaters and flexible content. A date without a time passes at midnight at the end of that day. Filters `leiho_rebuild_on_dates` and `leiho_rebuild_dates`.
+
+### Changed
+
+- **Real cron with WP-CLI.** The README now gives the `wp cron event run --due-now` crontab line, which needs no HTTP request and keeps working behind basic auth or a firewall.
+
 ## [1.0.2] — 2026-11-27
 
 ### Added

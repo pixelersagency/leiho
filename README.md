@@ -532,7 +532,15 @@ Publishing can also be automatic: tick **Publish on its own after each change** 
 */5 * * * * curl -s https://cms.example.com/wp-cron.php?doing_wp_cron > /dev/null
 ```
 
-Or `wp cron event run --due-now` if you have WP-CLI. A free uptime monitor pinging that URL works too.
+If the host has WP-CLI, prefer running the events directly. There is no HTTP request, so it keeps working when WordPress sits behind basic auth or a firewall that blocks loopback calls, which is common for a back office nobody visits:
+
+```bash
+*/5 * * * * cd /path/to/wordpress && wp cron event run --due-now --quiet
+```
+
+A free uptime monitor pinging the `wp-cron.php` URL works too.
+
+**Dates in fields.** An event that ends or an offer that expires changes no post status, so nothing would trigger a build and a static front would keep showing it. Leiho reads the date and date-time fields of each published entry (ACF, ACF PRO, Secure Custom Fields, JetEngine, Leiho Collections, inside groups, repeaters and flexible content too) and publishes the site a minute after each upcoming date, in the same way as a scheduled post. A date without a time counts as passed at midnight at the end of that day, in the site's timezone. Up to 20 dates per entry, two years ahead; changed or removed dates are unscheduled. Turn it off with `add_filter( 'leiho_rebuild_on_dates', '__return_false' );`, or change the dates of an entry with the `leiho_rebuild_dates` filter. This also relies on the real cron above.
 
 ## Content API
 
