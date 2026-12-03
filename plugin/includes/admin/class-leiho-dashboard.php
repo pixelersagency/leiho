@@ -2346,6 +2346,9 @@ CODE;
 		if ( Leiho_Roles::can( 'manage_forms' ) ) {
 			$tabs['setup'] = __( 'Forms', 'leiho' );
 		}
+		if ( Leiho_Roles::can_view( 'forms' ) ) {
+			$tabs['newsletter'] = __( 'Newsletter', 'leiho' );
+		}
 		if ( Leiho_Roles::can( 'view_mail_log' ) ) {
 			$tabs['mail'] = __( 'E-mail sending', 'leiho' );
 		}
@@ -2399,6 +2402,8 @@ CODE;
 				self::render_forms_setup();
 			} elseif ( 'mail' === $tab ) {
 				self::render_mail_tab();
+			} elseif ( 'newsletter' === $tab ) {
+				Leiho_Newsletter::render_admin();
 			} else {
 				self::render_forms_entries();
 			}

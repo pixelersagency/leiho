@@ -23,6 +23,7 @@ class Leiho_Native_Fields {
 	const PATH_PARENT  = '_parent';
 	const PATH_ORDER   = '_menu_order';
 	const TAX_PREFIX   = '_tax_';
+	const PATH_NEWSLETTER = '_newsletter';
 
 	/** Au-delà, les listes (parents, auteurs) ne sont pas proposées en entier. */
 	const MAX_CHOICES = 300;
@@ -221,6 +222,30 @@ class Leiho_Native_Fields {
 			);
 		}
 
+		// Newsletter : envoi de l'entrée aux inscrits quand elle est en ligne.
+		if ( Leiho_Newsletter::covers( $post ) ) {
+			$state = Leiho_Newsletter::state( $post->ID );
+			$field = self::field( self::PATH_NEWSLETTER, 'true_false', __( 'Send to newsletter subscribers', 'leiho' ), $state['notify'] || 'sent' === $state['status'] );
+			if ( 'sent' === $state['status'] ) {
+				$field['readonly'] = true;
+				/* translators: %s: date. */
+				$field['help'] = sprintf( __( 'Sent to subscribers on %s.', 'leiho' ), wp_date( 'j F Y, G:i', $state['at'] ) );
+			} elseif ( 'queued' === $state['status'] ) {
+				/* translators: %s: time. */
+				$field['help'] = sprintf( __( 'Leaves at %s, once the site is updated. Turn off to cancel.', 'leiho' ), wp_date( 'G:i', $state['at'] ) );
+			} else {
+				$count         = Leiho_Newsletter::count();
+				/* translators: %d: number of subscribers. */
+				$field['help'] = sprintf( _n( 'When the entry is online, its %d subscriber receives it by e-mail.', 'When the entry is online, its %d subscribers receive it by e-mail.', $count, 'leiho' ), $count );
+			}
+			$groups[] = array(
+				'key'    => 'leiho_native_newsletter',
+				'title'  => __( 'Newsletter', 'leiho' ),
+				'source' => 'native',
+				'fields' => array( $field ),
+			);
+		}
+
 		return $groups;
 	}
 
@@ -350,7 +375,7 @@ class Leiho_Native_Fields {
 	 * @return bool
 	 */
 	public static function owns( $path ) {
-		return in_array( $path, array( self::PATH_CONTENT, self::PATH_EXCERPT, self::PATH_SLUG, self::PATH_DATE, self::PATH_AUTHOR, self::PATH_PARENT, self::PATH_ORDER ), true )
+		return in_array( $path, array( self::PATH_CONTENT, self::PATH_EXCERPT, self::PATH_SLUG, self::PATH_DATE, self::PATH_AUTHOR, self::PATH_PARENT, self::PATH_ORDER, self::PATH_NEWSLETTER ), true )
 			|| 0 === strpos( (string) $path, self::TAX_PREFIX );
 	}
 
@@ -453,6 +478,16 @@ class Leiho_Native_Fields {
 						$error = 'invalid';
 					} else {
 						$postarr['menu_order'] = (int) $value;
+					}
+					break;
+
+				case self::PATH_NEWSLETTER:
+					if ( ! Leiho_Newsletter::covers( $post ) ) {
+						$error = 'unknown_field';
+					} elseif ( ! $object || ! current_user_can( $object->cap->publish_posts ) ) {
+						$error = 'forbidden';
+					} else {
+						Leiho_Newsletter::set_notify( (int) $post->ID, ! empty( $value ) && 'false' !== $value && '0' !== $value );
 					}
 					break;
 

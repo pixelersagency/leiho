@@ -2767,6 +2767,7 @@
 				input.type = 'checkbox';
 				input.id = options.id || uid( 'check' );
 				input.checked = !! value;
+				input.disabled = !! def.readonly;
 				input.addEventListener( 'change', function () {
 					commit( input.checked );
 				} );

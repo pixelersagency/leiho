@@ -3,7 +3,7 @@
  * Plugin Name:       Leiho
  * Plugin URI:        https://github.com/pixelersagency/leiho
  * Description:       Visual editor and content API for headless front ends (Astro, Next.js, …), right inside wp-admin. Define your content types in Leiho, or keep your existing ACF or JetEngine fields.
- * Version:           1.1.1
+ * Version:           1.1.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Pixelers
@@ -25,7 +25,7 @@ if ( defined( 'LEIHO_VERSION' ) ) {
 	return;
 }
 
-define( 'LEIHO_VERSION', '1.1.1' );
+define( 'LEIHO_VERSION', '1.1.5' );
 define( 'LEIHO_FILE', __FILE__ );
 define( 'LEIHO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LEIHO_URL', plugin_dir_url( __FILE__ ) );
@@ -66,6 +66,7 @@ require_once LEIHO_DIR . 'includes/class-leiho-seo.php';
 require_once LEIHO_DIR . 'includes/class-leiho-llms.php';
 require_once LEIHO_DIR . 'includes/class-leiho-forms.php';
 require_once LEIHO_DIR . 'includes/class-leiho-mail.php';
+require_once LEIHO_DIR . 'includes/class-leiho-newsletter.php';
 require_once LEIHO_DIR . 'includes/class-leiho-cache.php';
 require_once LEIHO_DIR . 'includes/class-leiho-types.php';
 require_once LEIHO_DIR . 'includes/class-leiho-headless.php';
@@ -152,6 +153,7 @@ final class Leiho_Plugin {
 		Leiho_Cron_Health::init();
 		Leiho_Forms::init();
 		Leiho_Mail::init();
+		Leiho_Newsletter::init();
 		Leiho_Cache::init();
 		Leiho_Collections::init();
 		Leiho_ACF_Import::init();

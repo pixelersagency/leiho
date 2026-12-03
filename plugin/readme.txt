@@ -4,7 +4,7 @@ Tags: headless, acf, jetengine, visual editor, nextjs
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,12 @@ Parts of the Leiho app's layout and styles (three-pane Collections view, list ro
 The login page uses the Geist font (https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1. The license ships in licenses/geist-OFL.txt.
 
 == Changelog ==
+
+= 1.1.5 =
+* Newsletter: a Leiho form collects the subscribers, an article can be sent to them when it goes online (a switch in the editor), and a recap of the week leaves on a set day and time with the new articles, the upcoming events and an optional "what is new".
+* Double opt-in: new subscribers confirm their address by e-mail, then receive a welcome e-mail.
+* Sending through the site's own e-mail setup, in small batches, each e-mail with a personal unsubscribe link and one-click unsubscribe for mail apps.
+* Subscribers: list, removal, CSV import (with consent) and export, WordPress personal data export and erasure.
 
 = 1.1.1 =
 * Emojis pasted from an email (Gmail, Outlook) are kept in the text editor. Before, they disappeared because the email shows them as images.

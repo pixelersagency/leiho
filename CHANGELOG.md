@@ -4,6 +4,15 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.5] — 2026-12-03
+
+### Added
+
+- **Newsletter.** Forms › Newsletter. A Leiho form feeds the subscriber list (each message adds its address). Entries of the chosen content types get a "Send to newsletter subscribers" switch in the editor: once the entry is online, the e-mail leaves after a delay that lets the site rebuild. A recap of the week leaves on a set day and hour with the articles of the last 7 days, the upcoming events (filter `leiho_newsletter_events`) and an optional one-time "what is new"; an empty recap is not sent.
+- **Double opt-in.** On by default: a new address waits for its owner to click the link of a confirmation e-mail (requests limited to one per 10 minutes per address), then receives a welcome e-mail. Unconfirmed addresses never receive the newsletter and are deleted after 7 days. Imported addresses (with consent) are confirmed.
+- **Sending.** Through `wp_mail()` (the site's SMTP or mail plugin), one e-mail per subscriber in batches of 40 a minute, HTML with a plain-text part, `List-Unsubscribe` and one-click unsubscribe (RFC 8058). The unsubscribe page asks for a confirmation, so link scanners don't unsubscribe anyone.
+- **Subscribers.** List, removal, CSV import (any column, consent required) and export, previews and test sends, WordPress personal data export and erasure. Look of the e-mails (logo, colours, fonts, footer) in the settings; filter `leiho_newsletter_item` for per-article colours.
+
 ## [1.1.1] — 2026-12-03
 
 ### Fixed

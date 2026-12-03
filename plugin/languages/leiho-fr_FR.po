@@ -27,7 +27,7 @@ msgstr "Formulation interdite : %s"
 msgid "Changes"
 msgstr "Modifications"
 
-#: assets/admin/ai.js:420 assets/admin/editor.js:4633
+#: assets/admin/ai.js:420 assets/admin/editor.js:4634
 #: includes/admin/class-leiho-app.php:100 includes/class-leiho-activity.php:248
 msgid "AI"
 msgstr "IA"
@@ -185,7 +185,7 @@ msgstr "Le contexte de marque et les autres champs de cette entrée sont envoyé
 #: assets/admin/app-collections.js:1909 assets/admin/app-collections.js:1988
 #: assets/admin/app-collections.js:2047 assets/admin/app-content.js:639
 #: assets/admin/app-content.js:739 assets/admin/app-content.js:1320
-#: assets/admin/app.js:344 assets/admin/editor.js:4035
+#: assets/admin/app.js:344 assets/admin/editor.js:4036
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -204,7 +204,7 @@ msgstr "Proposition"
 
 #. translators: %d: number of characters typed.
 #. translators: %d: number of characters.
-#: assets/admin/ai.js:803 assets/admin/editor.js:2870
+#: assets/admin/ai.js:803 assets/admin/editor.js:2871
 msgid "%d character"
 msgid_plural "%d characters"
 msgstr[0] "%d caractère"
@@ -349,12 +349,12 @@ msgstr "« %s » créée en brouillon."
 msgid "Couldn’t create the draft."
 msgstr "Impossible de créer le brouillon."
 
-#: assets/admin/ai.js:1161 assets/admin/editor.js:4660
+#: assets/admin/ai.js:1161 assets/admin/editor.js:4661
 #: includes/admin/class-leiho-dashboard.php:326
 msgid "No"
 msgstr "Non"
 
-#: assets/admin/ai.js:1161 assets/admin/editor.js:4660
+#: assets/admin/ai.js:1161 assets/admin/editor.js:4661
 #: includes/admin/class-leiho-dashboard.php:326
 msgid "Yes"
 msgstr "Oui"
@@ -376,7 +376,7 @@ msgid "Save the AI context"
 msgstr "Enregistrer le contexte d’IA"
 
 #: assets/admin/ai.js:1244 assets/admin/editor.js:260
-#: assets/admin/editor.js:4425
+#: assets/admin/editor.js:4426
 msgid "Saving…"
 msgstr "Enregistrement…"
 
@@ -462,9 +462,9 @@ msgid "A day."
 msgstr "Un jour."
 
 #: assets/admin/app-collections.js:43 assets/admin/app-content.js:416
-#: includes/admin/class-leiho-dashboard.php:2908
-#: includes/admin/class-leiho-dashboard.php:3507
-#: includes/class-leiho-forms.php:978
+#: includes/admin/class-leiho-dashboard.php:2913
+#: includes/admin/class-leiho-dashboard.php:3512
+#: includes/class-leiho-forms.php:978 includes/class-leiho-newsletter.php:1904
 msgid "Date"
 msgstr "Date"
 
@@ -586,7 +586,7 @@ msgid "Main text (WordPress editor)"
 msgstr "Texte principal (éditeur WordPress)"
 
 #: assets/admin/app-collections.js:66
-#: includes/class-leiho-native-fields.php:121
+#: includes/class-leiho-native-fields.php:122
 msgid "Excerpt"
 msgstr "Extrait"
 
@@ -672,7 +672,7 @@ msgstr "Elle disparaît de Leiho et de l’API de contenu. Ses entrées et leurs
 #: assets/admin/app-collections.js:400 assets/admin/app-collections.js:771
 #: assets/admin/app-collections.js:1055 assets/admin/app-collections.js:1465
 #: assets/admin/app-collections.js:1473 assets/admin/app-collections.js:1859
-#: assets/admin/editor.js:3690
+#: assets/admin/editor.js:3691 includes/class-leiho-newsletter.php:1857
 msgid "Remove"
 msgstr "Retirer"
 
@@ -732,7 +732,7 @@ msgid "This content type is declared by the theme or a plugin. Leiho manages its
 msgstr "Ce type de contenu est déclaré par le thème ou une extension. Leiho gère ses champs."
 
 #: assets/admin/app-collections.js:543 assets/admin/app-collections.js:557
-#: includes/admin/class-leiho-dashboard.php:2648
+#: includes/admin/class-leiho-dashboard.php:2653
 msgid "Identifier"
 msgstr "Identifiant"
 
@@ -772,7 +772,7 @@ msgstr "L’adresse d’une entrée sur le site, avec {slug} ou {id}. Laissez vi
 msgid "Page (default)"
 msgstr "Page (par défaut)"
 
-#: assets/admin/app-collections.js:577
+#: assets/admin/app-collections.js:577 includes/class-leiho-newsletter.php:1720
 msgid "Article"
 msgstr "Article"
 
@@ -899,7 +899,7 @@ msgid "A list with “question” and “answer” fields, published as an FAQ t
 msgstr "Une liste avec des champs « question » et « answer », publiée comme une FAQ que les assistants IA peuvent citer."
 
 #: assets/admin/app-collections.js:672
-#: includes/admin/class-leiho-dashboard.php:2989
+#: includes/admin/class-leiho-dashboard.php:2994
 msgid "None"
 msgstr "Aucun"
 
@@ -926,7 +926,7 @@ msgid "Move “%s” up"
 msgstr "Monter « %s »"
 
 #: assets/admin/app-collections.js:748 assets/admin/app-collections.js:1451
-#: assets/admin/editor.js:3252
+#: assets/admin/editor.js:3253
 msgid "Move up"
 msgstr "Monter"
 
@@ -937,7 +937,7 @@ msgid "Move “%s” down"
 msgstr "Descendre « %s »"
 
 #: assets/admin/app-collections.js:760 assets/admin/app-collections.js:1458
-#: assets/admin/editor.js:3260
+#: assets/admin/editor.js:3261
 msgid "Move down"
 msgstr "Descendre"
 
@@ -996,7 +996,7 @@ msgid "Changing the type of a saved field moves its values to a new column; valu
 msgstr "Changer le type d’un champ enregistré déplace ses valeurs dans une nouvelle colonne ; celles qui ne se convertissent pas restent dans la colonne archivée."
 
 #: assets/admin/app-collections.js:1187 assets/admin/app-collections.js:1489
-#: assets/admin/editor.js:4208
+#: assets/admin/editor.js:4209
 msgid "Label"
 msgstr "Libellé"
 
@@ -1330,13 +1330,14 @@ msgid "Separated by commas. The first one is the default language: its content s
 msgstr "Séparés par des virgules. La première est la langue par défaut : son contenu reste où il est. Laissez vide pour un site en une seule langue ; les traductions déjà écrites sont gardées."
 
 #: assets/admin/app-collections.js:1911 assets/admin/app-media.js:218
-#: assets/admin/editor.js:4563 includes/admin/class-leiho-admin.php:554
+#: assets/admin/editor.js:4564 includes/admin/class-leiho-admin.php:554
 #: includes/admin/class-leiho-dashboard.php:1749
 #: includes/admin/class-leiho-dashboard.php:1915
 #: includes/admin/class-leiho-dashboard.php:2323
-#: includes/admin/class-leiho-dashboard.php:2588
-#: includes/admin/class-leiho-dashboard.php:3112
-#: includes/admin/class-leiho-dashboard.php:3280
+#: includes/admin/class-leiho-dashboard.php:2593
+#: includes/admin/class-leiho-dashboard.php:3117
+#: includes/admin/class-leiho-dashboard.php:3285
+#: includes/class-leiho-newsletter.php:1804
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -1368,6 +1369,7 @@ msgid "The file replaces the whole schema with: %s."
 msgstr "Le fichier remplace tout le schéma par : %s."
 
 #: assets/admin/app-collections.js:1990
+#: includes/class-leiho-newsletter.php:1834
 msgid "Import"
 msgstr "Importer"
 
@@ -1738,7 +1740,7 @@ msgstr "Import terminé avec des échecs ou des écarts : en attente d’examen.
 
 #: assets/admin/app-content.js:655 assets/admin/app-content.js:708
 #: assets/admin/app-content.js:714 assets/admin/app.js:218
-#: includes/admin/class-leiho-dashboard.php:3310
+#: includes/admin/class-leiho-dashboard.php:3315
 msgid "Close"
 msgstr "Fermer"
 
@@ -1887,7 +1889,7 @@ msgstr "Mettre en ligne"
 msgid "Submit for review"
 msgstr "Soumettre à relecture"
 
-#: assets/admin/app-content.js:1056 assets/admin/editor.js:3268
+#: assets/admin/app-content.js:1056 assets/admin/editor.js:3269
 msgid "Duplicate"
 msgstr "Dupliquer"
 
@@ -1908,8 +1910,8 @@ msgstr "%1$s — %2$s, %3$s"
 #. translators: 1: file name, 2: error message.
 #: assets/admin/app-content.js:1124 assets/admin/app-content.js:1130
 #: assets/admin/app-media.js:326 assets/admin/editor.js:2139
-#: assets/admin/editor.js:3295 assets/admin/editor.js:3954
-#: assets/admin/editor.js:4385
+#: assets/admin/editor.js:3296 assets/admin/editor.js:3955
+#: assets/admin/editor.js:4386
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
@@ -2049,7 +2051,7 @@ msgstr "Impossible de charger la médiathèque."
 
 #. translators: %d: number of items.
 #. translators: %d: number of media items.
-#: assets/admin/app-media.js:141 assets/admin/editor.js:4667
+#: assets/admin/app-media.js:141 assets/admin/editor.js:4668
 #: includes/admin/class-leiho-dashboard.php:344
 msgid "%d item"
 msgid_plural "%d items"
@@ -2087,8 +2089,8 @@ msgstr "URL du fichier"
 #: assets/admin/app-media.js:268 includes/admin/class-leiho-admin.php:274
 #: includes/admin/class-leiho-dashboard.php:1488
 #: includes/admin/class-leiho-dashboard.php:2148
-#: includes/admin/class-leiho-dashboard.php:2637
-#: includes/admin/class-leiho-dashboard.php:3316
+#: includes/admin/class-leiho-dashboard.php:2642
+#: includes/admin/class-leiho-dashboard.php:3321
 msgid "Copy"
 msgstr "Copier"
 
@@ -2097,7 +2099,7 @@ msgid "Open"
 msgstr "Ouvrir"
 
 #: assets/admin/app-media.js:275 assets/admin/app-media.js:286
-#: assets/admin/editor.js:3279 includes/admin/class-leiho-dashboard.php:2493
+#: assets/admin/editor.js:3280 includes/admin/class-leiho-dashboard.php:2498
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -2135,19 +2137,19 @@ msgstr "Tapez %s pour confirmer"
 msgid "Confirm"
 msgstr "Confirmer"
 
-#: assets/admin/app.js:397 assets/admin/editor.js:4696
+#: assets/admin/app.js:397 assets/admin/editor.js:4697
 msgid "just now"
 msgstr "à l’instant"
 
 #. translators: %d: number of minutes.
-#: assets/admin/app.js:401 assets/admin/editor.js:4700
+#: assets/admin/app.js:401 assets/admin/editor.js:4701
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] "il y a %d min"
 msgstr[1] "il y a %d min"
 
 #. translators: %d: number of hours.
-#: assets/admin/app.js:405 assets/admin/editor.js:4705
+#: assets/admin/app.js:405 assets/admin/editor.js:4706
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "il y a %d h"
@@ -2157,13 +2159,13 @@ msgstr[1] "il y a %d h"
 msgid "Something went wrong."
 msgstr "Un problème est survenu."
 
-#: assets/admin/app.js:451 assets/admin/editor.js:5095
+#: assets/admin/app.js:451 assets/admin/editor.js:5096
 #: includes/admin/class-leiho-admin.php:551
 #: includes/admin/class-leiho-app.php:591
 msgid "Switch to dark theme"
 msgstr "Passer au thème sombre"
 
-#: assets/admin/app.js:451 assets/admin/editor.js:5095
+#: assets/admin/app.js:451 assets/admin/editor.js:5096
 msgid "Switch to light theme"
 msgstr "Passer au thème clair"
 
@@ -2206,7 +2208,7 @@ msgid "Publish (unpublished changes)"
 msgstr "Publier (modifications non publiées)"
 
 #: assets/admin/app.js:647 assets/admin/app.js:673 assets/admin/app.js:709
-#: assets/admin/editor.js:4870
+#: assets/admin/editor.js:4871
 msgid "Publishing…"
 msgstr "Mise en ligne…"
 
@@ -2222,7 +2224,7 @@ msgstr "Échec de la publication"
 msgid "Publishing failed."
 msgstr "La publication a échoué."
 
-#: assets/admin/app.js:687 assets/admin/editor.js:4788
+#: assets/admin/app.js:687 assets/admin/editor.js:4789
 msgid "Publishing failed. The site still shows the previous version; the person who manages it can see why."
 msgstr "La publication a échoué. Le site montre toujours la version précédente ; la personne qui gère le site peut voir pourquoi."
 
@@ -2312,7 +2314,7 @@ msgstr "Vos modifications de la page précédente sont conservées en brouillon 
 msgid "Header"
 msgstr "En-tête"
 
-#: assets/admin/editor.js:700
+#: assets/admin/editor.js:700 includes/class-leiho-newsletter.php:1798
 msgid "Footer"
 msgstr "Pied de page"
 
@@ -2591,7 +2593,7 @@ msgid "This field can’t be edited here."
 msgstr "Ce champ ne se modifie pas ici."
 
 #. translators: %s: ACF field type (e.g. google_map).
-#: assets/admin/editor.js:2616 assets/admin/editor.js:2959
+#: assets/admin/editor.js:2616 assets/admin/editor.js:2960
 msgid "The “%s” field type can’t be edited here."
 msgstr "Type « %s » non éditable ici."
 
@@ -2599,422 +2601,422 @@ msgstr "Type « %s » non éditable ici."
 msgid "Edit in WordPress"
 msgstr "Éditer dans WordPress"
 
-#: assets/admin/editor.js:2774
+#: assets/admin/editor.js:2775
 msgid "Enabled"
 msgstr "Activé"
 
 #. translators: %d: total number of rows.
-#: assets/admin/editor.js:3130
+#: assets/admin/editor.js:3131
 msgid "Show all rows (%d)"
 msgstr "Afficher toutes les lignes (%d)"
 
-#: assets/admin/editor.js:3160
+#: assets/admin/editor.js:3161
 msgid "+ Add a row"
 msgstr "+ Ajouter une ligne"
 
-#: assets/admin/editor.js:3175
+#: assets/admin/editor.js:3176
 msgid "Type of block to add"
 msgstr "Type de bloc à ajouter"
 
-#: assets/admin/editor.js:3187
+#: assets/admin/editor.js:3188
 msgid "+ Add a block"
 msgstr "+ Ajouter un bloc"
 
 #. translators: %s: block type name.
-#: assets/admin/editor.js:3200
+#: assets/admin/editor.js:3201
 msgid "“%s” block added."
 msgstr "Bloc « %s » ajouté."
 
 #. translators: %d: row number.
-#: assets/admin/editor.js:3210
+#: assets/admin/editor.js:3211
 msgid "Row %d"
 msgstr "Ligne %d"
 
 #. translators: 1: block type name, 2: block number.
-#: assets/admin/editor.js:3214
+#: assets/admin/editor.js:3215
 msgid "%1$s — %2$d"
 msgstr "%1$s — %2$d"
 
-#: assets/admin/editor.js:3357
+#: assets/admin/editor.js:3358
 msgid "Photo gallery — click to change the photos"
 msgstr "Galerie de photos — cliquer pour changer les photos"
 
-#: assets/admin/editor.js:3474
+#: assets/admin/editor.js:3475
 msgid "Heading 2"
 msgstr "Titre 2"
 
-#: assets/admin/editor.js:3474
+#: assets/admin/editor.js:3475
 msgid "Heading 3"
 msgstr "Titre 3"
 
-#: assets/admin/editor.js:3474
+#: assets/admin/editor.js:3475
 msgid "Heading 4"
 msgstr "Titre 4"
 
-#: assets/admin/editor.js:3474
+#: assets/admin/editor.js:3475
 msgid "Paragraph"
 msgstr "Paragraphe"
 
-#: assets/admin/editor.js:3535
+#: assets/admin/editor.js:3536
 msgid "This content was written with the WordPress block editor. To keep its blocks intact, edit it in WordPress."
 msgstr "Ce contenu a été écrit avec l’éditeur de blocs de WordPress. Pour garder ses blocs intacts, modifiez-le dans WordPress."
 
-#: assets/admin/editor.js:3547
+#: assets/admin/editor.js:3548
 msgid "Open in the WordPress editor"
 msgstr "Ouvrir dans l’éditeur WordPress"
 
-#: assets/admin/editor.js:3630
+#: assets/admin/editor.js:3631
 msgid "The media library isn’t available."
 msgstr "La médiathèque n’est pas disponible."
 
-#: assets/admin/editor.js:3682 assets/admin/editor.js:3704
+#: assets/admin/editor.js:3683 assets/admin/editor.js:3705
 msgid "Replace"
 msgstr "Remplacer"
 
-#: assets/admin/editor.js:3684 assets/admin/editor.js:3706
-#: assets/admin/editor.js:3717
+#: assets/admin/editor.js:3685 assets/admin/editor.js:3707
+#: assets/admin/editor.js:3718
 msgid "Choose an image"
 msgstr "Choisir une image"
 
-#: assets/admin/editor.js:3685 assets/admin/editor.js:3707
-#: assets/admin/editor.js:3717
+#: assets/admin/editor.js:3686 assets/admin/editor.js:3708
+#: assets/admin/editor.js:3718
 msgid "Choose a file"
 msgstr "Choisir un fichier"
 
 #. translators: 1: shape of the image slot (e.g. “wide (1.78:1)”), 2: shape of the chosen image.
-#: assets/admin/editor.js:3745
+#: assets/admin/editor.js:3746
 msgid "This image will be cropped: the slot is %1$s, the image is %2$s. Check the framing in the preview."
 msgstr "Cette image sera recadrée : l’emplacement est %1$s, l’image est %2$s. Vérifiez le cadrage dans l’aperçu."
 
-#: assets/admin/editor.js:3770
+#: assets/admin/editor.js:3771
 msgid "Alternative text saved on the image."
 msgstr "Texte alternatif enregistré sur l’image."
 
 #. translators: %s: aspect ratio, e.g. 1.78 (as in 1.78:1).
-#: assets/admin/editor.js:3796
+#: assets/admin/editor.js:3797
 msgid "wide (%s:1)"
 msgstr "en largeur (%s:1)"
 
 #. translators: %s: aspect ratio, e.g. 1.50 (as in 1:1.50).
-#: assets/admin/editor.js:3800
+#: assets/admin/editor.js:3801
 msgid "tall (1:%s)"
 msgstr "en hauteur (1:%s)"
 
-#: assets/admin/editor.js:3802
+#: assets/admin/editor.js:3803
 msgid "almost square"
 msgstr "presque carré"
 
-#: assets/admin/editor.js:3864
+#: assets/admin/editor.js:3865
 msgid "No photos yet."
 msgstr "Pas encore de photo."
 
 #. translators: %d: image position in the gallery.
-#: assets/admin/editor.js:3931
+#: assets/admin/editor.js:3932
 msgid "image %d"
 msgstr "image %d"
 
-#: assets/admin/editor.js:3935
+#: assets/admin/editor.js:3936
 msgid "Move earlier"
 msgstr "Déplacer avant"
 
-#: assets/admin/editor.js:3938
+#: assets/admin/editor.js:3939
 msgid "Move later"
 msgstr "Déplacer après"
 
-#: assets/admin/editor.js:3941
+#: assets/admin/editor.js:3942
 msgid "Remove from gallery"
 msgstr "Retirer de la galerie"
 
-#: assets/admin/editor.js:3974
+#: assets/admin/editor.js:3975
 msgid "+ Add photos"
 msgstr "+ Ajouter des photos"
 
-#: assets/admin/editor.js:3977 assets/admin/editor.js:4114
+#: assets/admin/editor.js:3978 assets/admin/editor.js:4115
 msgid "Add photos"
 msgstr "Ajouter des photos"
 
-#: assets/admin/editor.js:3978
+#: assets/admin/editor.js:3979
 msgid "Add to gallery"
 msgstr "Ajouter à la galerie"
 
-#: assets/admin/editor.js:4017
+#: assets/admin/editor.js:4018
 msgid "Add several photos at once, drag them to change the order. The site lays them out on its own."
 msgstr "Ajoutez plusieurs photos d’un coup, faites-les glisser pour changer l’ordre. Le site les met en page tout seul."
 
-#: assets/admin/editor.js:4022
+#: assets/admin/editor.js:4023
 msgid "Photo gallery"
 msgstr "Galerie de photos"
 
-#: assets/admin/editor.js:4028
+#: assets/admin/editor.js:4029
 msgid "Delete the gallery"
 msgstr "Supprimer la galerie"
 
-#: assets/admin/editor.js:4037 assets/admin/ui.js:1442
+#: assets/admin/editor.js:4038 assets/admin/ui.js:1442
 msgid "Done"
 msgstr "OK"
 
-#: assets/admin/editor.js:4115
+#: assets/admin/editor.js:4116
 msgid "Create the gallery"
 msgstr "Créer la galerie"
 
-#: assets/admin/editor.js:4145
+#: assets/admin/editor.js:4146
 msgid "Add a gallery"
 msgstr "Ajouter une galerie"
 
-#: assets/admin/editor.js:4192
+#: assets/admin/editor.js:4193
 msgid "https://… or /contact"
 msgstr "https://… ou /contact"
 
-#: assets/admin/editor.js:4225
+#: assets/admin/editor.js:4226
 msgid "Open in a new tab"
 msgstr "Ouvrir dans un nouvel onglet"
 
-#: assets/admin/editor.js:4249
+#: assets/admin/editor.js:4250
 msgid "Search or add…"
 msgstr "Rechercher ou ajouter…"
 
-#: assets/admin/editor.js:4249 assets/admin/ui.js:732
+#: assets/admin/editor.js:4250 assets/admin/ui.js:732
 msgid "Search…"
 msgstr "Rechercher…"
 
-#: assets/admin/editor.js:4274 assets/admin/editor.js:4317
+#: assets/admin/editor.js:4275 assets/admin/editor.js:4318
 msgid "No items available."
 msgstr "Aucun élément disponible."
 
-#: assets/admin/editor.js:4329
+#: assets/admin/editor.js:4330
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
 
-#: assets/admin/editor.js:4330
+#: assets/admin/editor.js:4331
 msgid "Text is too long for this field."
 msgstr "Texte trop long pour ce champ."
 
-#: assets/admin/editor.js:4331
+#: assets/admin/editor.js:4332
 msgid "WordPress refused to save (content is locked or a plugin is blocking it)."
 msgstr "WordPress a refusé l’écriture (contenu verrouillé ou extension qui bloque)."
 
-#: assets/admin/editor.js:4332
+#: assets/admin/editor.js:4333
 msgid "Invalid email address."
 msgstr "Adresse e-mail invalide."
 
-#: assets/admin/editor.js:4333 assets/admin/editor.js:4334
+#: assets/admin/editor.js:4334 assets/admin/editor.js:4335
 msgid "Invalid or out-of-range number."
 msgstr "Nombre invalide ou hors limites."
 
-#: assets/admin/editor.js:4335
+#: assets/admin/editor.js:4336
 msgid "This choice isn’t allowed."
 msgstr "Choix non autorisé."
 
-#: assets/admin/editor.js:4336
+#: assets/admin/editor.js:4337
 msgid "File not found or not allowed."
 msgstr "Fichier introuvable ou non autorisé."
 
-#: assets/admin/editor.js:4337
+#: assets/admin/editor.js:4338
 msgid "Linked content not found."
 msgstr "Contenu lié introuvable."
 
-#: assets/admin/editor.js:4338
+#: assets/admin/editor.js:4339
 msgid "Category not found."
 msgstr "Catégorie introuvable."
 
-#: assets/admin/editor.js:4339
+#: assets/admin/editor.js:4340
 msgid "Invalid color."
 msgstr "Couleur invalide."
 
-#: assets/admin/editor.js:4340
+#: assets/admin/editor.js:4341
 msgid "Invalid link."
 msgstr "Lien invalide."
 
-#: assets/admin/editor.js:4341
+#: assets/admin/editor.js:4342
 msgid "Invalid date."
 msgstr "Date invalide."
 
-#: assets/admin/editor.js:4342
+#: assets/admin/editor.js:4343
 msgid "This person can’t write this type of content."
 msgstr "Cette personne ne peut pas écrire ce type de contenu."
 
-#: assets/admin/editor.js:4343
+#: assets/admin/editor.js:4344
 msgid "Only an administrator or an editor can put HTML tags in a code field."
 msgstr "Seul un administrateur ou un éditeur peut mettre des balises HTML dans un champ code."
 
-#: assets/admin/editor.js:4344
+#: assets/admin/editor.js:4345
 msgid "This parent isn’t allowed (same type only, and not one of its own sub-entries)."
 msgstr "Ce parent n’est pas possible (même type uniquement, et pas l’une de ses propres sous-entrées)."
 
-#: assets/admin/editor.js:4345
+#: assets/admin/editor.js:4346
 msgid "This content uses blocks: edit it in the WordPress editor."
 msgstr "Ce contenu utilise des blocs : modifiez-le dans l’éditeur WordPress."
 
-#: assets/admin/editor.js:4346
+#: assets/admin/editor.js:4347
 msgid "You aren’t allowed to change this field."
 msgstr "Vous n’avez pas le droit de modifier ce champ."
 
-#: assets/admin/editor.js:4347
+#: assets/admin/editor.js:4348
 msgid "Invalid value."
 msgstr "Valeur invalide."
 
-#: assets/admin/editor.js:4348
+#: assets/admin/editor.js:4349
 msgid "Linked item not found."
 msgstr "Élément lié introuvable."
 
-#: assets/admin/editor.js:4349
+#: assets/admin/editor.js:4350
 msgid "Malformed field group: reload the page."
 msgstr "Groupe de champs mal formé : rechargez la page."
 
-#: assets/admin/editor.js:4350
+#: assets/admin/editor.js:4351
 msgid "Malformed rows: reload the page."
 msgstr "Lignes mal formées : rechargez la page."
 
-#: assets/admin/editor.js:4351
+#: assets/admin/editor.js:4352
 msgid "Not enough rows for this field."
 msgstr "Pas assez de lignes pour ce champ."
 
-#: assets/admin/editor.js:4352
+#: assets/admin/editor.js:4353
 msgid "Too many rows for this field."
 msgstr "Trop de lignes pour ce champ."
 
-#: assets/admin/editor.js:4353
+#: assets/admin/editor.js:4354
 msgid "Too many items selected."
 msgstr "Trop d’éléments sélectionnés."
 
-#: assets/admin/editor.js:4354
+#: assets/admin/editor.js:4355
 msgid "Unknown block type: reload the page."
 msgstr "Type de bloc inconnu : rechargez la page."
 
-#: assets/admin/editor.js:4355
+#: assets/admin/editor.js:4356
 msgid "This row no longer exists: reload the page."
 msgstr "Cette ligne n’existe plus : rechargez la page."
 
-#: assets/admin/editor.js:4356
+#: assets/admin/editor.js:4357
 msgid "WordPress doesn’t know this field: reload the page."
 msgstr "Champ inconnu de WordPress : rechargez la page."
 
-#: assets/admin/editor.js:4357
+#: assets/admin/editor.js:4358
 msgid "Leiho doesn’t support this field type."
 msgstr "Type de champ non géré par Leiho."
 
 #. translators: %s: technical error code.
-#: assets/admin/editor.js:4362
+#: assets/admin/editor.js:4363
 msgid "Value rejected (%s)."
 msgstr "Valeur refusée (%s)."
 
-#: assets/admin/editor.js:4398
+#: assets/admin/editor.js:4399
 msgid "This content was changed elsewhere: your changes were not saved."
 msgstr "Ce contenu a changé ailleurs : vos modifications n’ont pas été écrites."
 
-#: assets/admin/editor.js:4399
+#: assets/admin/editor.js:4400
 msgid "This content was changed elsewhere since you opened it.\n\nLoad the latest version? Your unsaved changes will be lost."
 msgstr "Ce contenu a été modifié ailleurs depuis son ouverture.\n\nRecharger la version à jour ? Vos modifications non enregistrées seront perdues."
 
 #. translators: 1: field name, 2: error message.
-#: assets/admin/editor.js:4474
+#: assets/admin/editor.js:4475
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
 #. translators: 1: number of fields not saved, 2: list of the fields and their errors.
-#: assets/admin/editor.js:4534
+#: assets/admin/editor.js:4535
 msgid "%1$d field wasn’t saved: %2$s."
 msgid_plural "%1$d fields weren’t saved: %2$s."
 msgstr[0] "%1$d champ n’a pas été enregistré : %2$s."
 msgstr[1] "%1$d champs n’ont pas été enregistrés : %2$s."
 
-#: assets/admin/editor.js:4541
+#: assets/admin/editor.js:4542
 msgid "Saved: it’s live."
 msgstr "Enregistré : c’est en ligne."
 
-#: assets/admin/editor.js:4543
+#: assets/admin/editor.js:4544
 msgid "Saved. It will be published automatically."
 msgstr "Enregistré. La mise en ligne se fera automatiquement."
 
-#: assets/admin/editor.js:4545
+#: assets/admin/editor.js:4546
 msgid "Saved. Click “Publish” to put it live."
 msgstr "Enregistré. Cliquez sur « Publier » pour mettre en ligne."
 
-#: assets/admin/editor.js:4558
+#: assets/admin/editor.js:4559
 msgid "Saving failed."
 msgstr "Échec de l’enregistrement."
 
-#: assets/admin/editor.js:4580 includes/admin/class-leiho-app.php:637
+#: assets/admin/editor.js:4581 includes/admin/class-leiho-app.php:637
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: assets/admin/editor.js:4592
+#: assets/admin/editor.js:4593
 msgid "No changes saved on this page yet."
 msgstr "Aucune modification enregistrée sur cette page pour l’instant."
 
-#: assets/admin/editor.js:4604
+#: assets/admin/editor.js:4605
 msgid "Couldn’t load the history."
 msgstr "Impossible de charger l’historique."
 
-#: assets/admin/editor.js:4616
+#: assets/admin/editor.js:4617
 msgid "Show this field"
 msgstr "Afficher ce champ"
 
-#: assets/admin/editor.js:4625 includes/admin/class-leiho-dashboard.php:265
+#: assets/admin/editor.js:4626 includes/admin/class-leiho-dashboard.php:265
 msgid "Unknown user"
 msgstr "Utilisateur inconnu"
 
-#: assets/admin/editor.js:4641 assets/admin/editor.js:4643
+#: assets/admin/editor.js:4642 assets/admin/editor.js:4644
 #: includes/admin/class-leiho-dashboard.php:306
 msgid "empty"
 msgstr "vide"
 
 #. translators: %s: media library ID of the image or file.
-#: assets/admin/editor.js:4657
+#: assets/admin/editor.js:4658
 msgid "Image #%s"
 msgstr "Image n°%s"
 
-#: assets/admin/editor.js:4709
+#: assets/admin/editor.js:4710
 msgid "yesterday"
 msgstr "hier"
 
 #. translators: %d: number of days.
-#: assets/admin/editor.js:4712
+#: assets/admin/editor.js:4713
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "il y a %d jour"
 msgstr[1] "il y a %d jours"
 
-#: assets/admin/editor.js:4745 assets/admin/editor.js:4900
+#: assets/admin/editor.js:4746 assets/admin/editor.js:4901
 msgid "Couldn’t start the deployment."
 msgstr "Échec du déclenchement du déploiement."
 
-#: assets/admin/editor.js:4769
+#: assets/admin/editor.js:4770
 msgid "Building…"
 msgstr "Build en cours…"
 
 #. translators: %d: estimated number of minutes before the site is live.
-#: assets/admin/editor.js:4773
+#: assets/admin/editor.js:4774
 msgid "Deployment triggered — live in ~%d min"
 msgstr "Déploiement déclenché — en ligne dans ~%d min"
 
-#: assets/admin/editor.js:4776
+#: assets/admin/editor.js:4777
 msgid "The site should be live now."
 msgstr "Le site devrait être en ligne."
 
-#: assets/admin/editor.js:4782
+#: assets/admin/editor.js:4783
 msgid "Live ✓"
 msgstr "En ligne ✓"
 
 #. translators: %s: error message from the deployment service.
-#: assets/admin/editor.js:4791
+#: assets/admin/editor.js:4792
 msgid "Deployment failed — %s"
 msgstr "Échec du déploiement — %s"
 
-#: assets/admin/editor.js:4792
+#: assets/admin/editor.js:4793
 msgid "Deployment failed"
 msgstr "Échec du déploiement"
 
-#: assets/admin/editor.js:4805
+#: assets/admin/editor.js:4806
 msgid "Logs"
 msgstr "Logs"
 
 #. translators: %d: number of seconds before automatic publishing.
-#: assets/admin/editor.js:4869
+#: assets/admin/editor.js:4870
 msgid "Publishing in %d s"
 msgstr "Mise en ligne dans %d s"
 
-#: assets/admin/editor.js:4871
+#: assets/admin/editor.js:4872
 msgid "Your saved changes go live automatically. Click “Publish” to do it now."
 msgstr "Vos modifications enregistrées seront mises en ligne automatiquement. Cliquez sur « Publier » pour le faire tout de suite."
 
@@ -3361,7 +3363,14 @@ msgstr "Tester la connexion"
 #: includes/admin/class-leiho-admin.php:820
 #: includes/admin/class-leiho-admin.php:830
 #: includes/admin/class-leiho-admin.php:974 includes/class-leiho-cache.php:553
-#: includes/class-leiho-rest.php:559 includes/class-leiho-zero.php:206
+#: includes/class-leiho-newsletter.php:1405
+#: includes/class-leiho-newsletter.php:1464
+#: includes/class-leiho-newsletter.php:1503
+#: includes/class-leiho-newsletter.php:1524
+#: includes/class-leiho-newsletter.php:1539
+#: includes/class-leiho-newsletter.php:1588
+#: includes/class-leiho-newsletter.php:1620 includes/class-leiho-rest.php:559
+#: includes/class-leiho-zero.php:206
 msgid "Access denied."
 msgstr "Accès refusé."
 
@@ -3411,12 +3420,13 @@ msgstr "Rôles"
 #: includes/admin/class-leiho-app.php:116
 #: includes/admin/class-leiho-dashboard.php:2291
 #: includes/admin/class-leiho-dashboard.php:2347
-#: includes/admin/class-leiho-dashboard.php:2373
+#: includes/admin/class-leiho-dashboard.php:2376
 msgid "Forms"
 msgstr "Formulaires"
 
 #: includes/admin/class-leiho-app.php:122
-#: includes/admin/class-leiho-dashboard.php:2820
+#: includes/admin/class-leiho-dashboard.php:2825
+#: includes/class-leiho-newsletter.php:1744
 msgid "Settings"
 msgstr "Réglages"
 
@@ -3507,7 +3517,7 @@ msgstr "Chaque enregistrement fait depuis l’éditeur apparaîtra ici : qui a m
 
 #: includes/admin/class-leiho-dashboard.php:143
 #: includes/admin/class-leiho-dashboard.php:1645
-#: includes/class-leiho-native-fields.php:218
+#: includes/class-leiho-native-fields.php:219
 msgid "Publishing"
 msgstr "Mise en ligne"
 
@@ -3759,7 +3769,7 @@ msgid "Read the content from these URLs, at build time or on each request."
 msgstr "Lisez le contenu à ces adresses, au build ou à chaque requête."
 
 #: includes/admin/class-leiho-dashboard.php:716
-#: includes/admin/class-leiho-dashboard.php:3403
+#: includes/admin/class-leiho-dashboard.php:3408
 msgid "Content API"
 msgstr "API de contenu"
 
@@ -4008,8 +4018,8 @@ msgid "Copy prompt"
 msgstr "Copier le prompt"
 
 #: includes/admin/class-leiho-dashboard.php:1550
-#: includes/admin/class-leiho-dashboard.php:2393
-#: includes/admin/class-leiho-dashboard.php:3162
+#: includes/admin/class-leiho-dashboard.php:2396
+#: includes/admin/class-leiho-dashboard.php:3167
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 
@@ -4026,7 +4036,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: includes/admin/class-leiho-dashboard.php:1574
-#: includes/admin/class-leiho-dashboard.php:2891
+#: includes/admin/class-leiho-dashboard.php:2896
 msgid "OK"
 msgstr "OK"
 
@@ -4506,7 +4516,7 @@ msgstr "Ouvrez une nouvelle conversation et vérifiez la connexion avec « Liste
 
 #: includes/admin/class-leiho-dashboard.php:2168
 #: includes/admin/class-leiho-dashboard.php:2301
-#: includes/class-leiho-native-fields.php:104
+#: includes/class-leiho-native-fields.php:105
 msgid "Content"
 msgstr "Contenu"
 
@@ -4613,986 +4623,994 @@ msgid "Messages received"
 msgstr "Messages reçus"
 
 #: includes/admin/class-leiho-dashboard.php:2350
+#: includes/class-leiho-native-fields.php:243
+#: includes/class-leiho-newsletter.php:1126
+#: includes/class-leiho-newsletter.php:1177
+#: includes/class-leiho-newsletter.php:1762
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: includes/admin/class-leiho-dashboard.php:2353
 msgid "E-mail sending"
 msgstr "Envoi des e-mails"
 
-#: includes/admin/class-leiho-dashboard.php:2384
-#: includes/admin/class-leiho-dashboard.php:2958
+#: includes/admin/class-leiho-dashboard.php:2387
+#: includes/admin/class-leiho-dashboard.php:2963
 msgid "E-mail sending settings"
 msgstr "Réglages d’envoi des e-mails"
 
-#: includes/admin/class-leiho-dashboard.php:2393
+#: includes/admin/class-leiho-dashboard.php:2396
 msgid "Message deleted."
 msgstr "Message supprimé."
 
-#: includes/admin/class-leiho-dashboard.php:2425
+#: includes/admin/class-leiho-dashboard.php:2430
 msgid "No messages yet"
 msgstr "Aucun message pour l’instant"
 
-#: includes/admin/class-leiho-dashboard.php:2426
+#: includes/admin/class-leiho-dashboard.php:2431
 msgid "Messages sent with your site’s forms show up here, even when an e-mail gets lost."
 msgstr "Les messages envoyés avec les formulaires de votre site s’affichent ici, même quand un e-mail se perd."
 
-#: includes/admin/class-leiho-dashboard.php:2448
+#: includes/admin/class-leiho-dashboard.php:2453
 msgid "Anonymous"
 msgstr "Anonyme"
 
-#: includes/admin/class-leiho-dashboard.php:2450
+#: includes/admin/class-leiho-dashboard.php:2455
 msgid "Probable spam"
 msgstr "Spam probable"
 
-#: includes/admin/class-leiho-dashboard.php:2452
+#: includes/admin/class-leiho-dashboard.php:2457
 msgid "Notification not sent"
 msgstr "Notification non envoyée"
 
-#: includes/admin/class-leiho-dashboard.php:2474
+#: includes/admin/class-leiho-dashboard.php:2479
 msgid "Kept as probable spam (too many links). No e-mail was sent."
 msgstr "Gardé comme spam probable (trop de liens). Aucun e-mail n’a été envoyé."
 
-#: includes/admin/class-leiho-dashboard.php:2474
+#: includes/admin/class-leiho-dashboard.php:2479
 msgid "Kept as probable spam. No e-mail was sent."
 msgstr "Gardé comme spam probable. Aucun e-mail n’a été envoyé."
 
-#: includes/admin/class-leiho-dashboard.php:2476
+#: includes/admin/class-leiho-dashboard.php:2481
 msgid "The notification e-mail could not be sent."
 msgstr "L’e-mail de notification n’a pas pu partir."
 
-#: includes/admin/class-leiho-dashboard.php:2478
+#: includes/admin/class-leiho-dashboard.php:2483
 msgid "Notification sent to your team."
 msgstr "Notification envoyée à votre équipe."
 
-#: includes/admin/class-leiho-dashboard.php:2480
+#: includes/admin/class-leiho-dashboard.php:2485
 msgid "No notification for this form."
 msgstr "Pas de notification pour ce formulaire."
 
-#: includes/admin/class-leiho-dashboard.php:2486
+#: includes/admin/class-leiho-dashboard.php:2491
 msgid "Reply"
 msgstr "Répondre"
 
-#: includes/admin/class-leiho-dashboard.php:2489
+#: includes/admin/class-leiho-dashboard.php:2494
 msgid "Delete this message for good?"
 msgstr "Supprimer définitivement ce message ?"
 
-#: includes/admin/class-leiho-dashboard.php:2536
+#: includes/admin/class-leiho-dashboard.php:2541
 msgid "Spam protection"
 msgstr "Protection anti-spam"
 
-#: includes/admin/class-leiho-dashboard.php:2540
-#: includes/admin/class-leiho-dashboard.php:2553
+#: includes/admin/class-leiho-dashboard.php:2545
+#: includes/admin/class-leiho-dashboard.php:2558
 msgid "Browsers only"
 msgstr "Navigateurs seulement"
 
-#: includes/admin/class-leiho-dashboard.php:2540
+#: includes/admin/class-leiho-dashboard.php:2545
 msgid "Server sending allowed"
 msgstr "Envoi depuis un serveur autorisé"
 
-#: includes/admin/class-leiho-dashboard.php:2551
+#: includes/admin/class-leiho-dashboard.php:2556
 msgid "Always on: hidden trap field, minimum time to fill in the form, 5 messages per 10 minutes per visitor and 30 per hour per form, size limits, e-mails sent as plain text. Messages that look like spam are kept apart, without an e-mail."
 msgstr "Toujours actif : champ piège caché, temps minimum pour remplir le formulaire, 5 messages par 10 minutes par visiteur et 30 par heure par formulaire, limites de taille, e-mails en texte brut. Les messages qui ressemblent à du spam sont gardés à part, sans e-mail."
 
-#: includes/admin/class-leiho-dashboard.php:2555
+#: includes/admin/class-leiho-dashboard.php:2560
 msgid "Refuse messages that do not come from a browser on an allowed site"
 msgstr "Refuser les messages qui ne viennent pas d’un navigateur sur un site autorisé"
 
-#: includes/admin/class-leiho-dashboard.php:2556
+#: includes/admin/class-leiho-dashboard.php:2561
 msgid "Recommended. Uncheck only if your front end sends forms from its server (Next.js server action, Astro endpoint…)."
 msgstr "Recommandé. Décochez seulement si votre front envoie les formulaires depuis son serveur (action serveur Next.js, endpoint Astro…)."
 
-#: includes/admin/class-leiho-dashboard.php:2560
+#: includes/admin/class-leiho-dashboard.php:2565
 msgid "Other sites"
 msgstr "Autres sites"
 
-#: includes/admin/class-leiho-dashboard.php:2563
+#: includes/admin/class-leiho-dashboard.php:2568
 msgid "Your site and its preview (Settings) are always allowed. Add other addresses here, one per line."
 msgstr "Votre site et son aperçu (Réglages) sont toujours autorisés. Ajoutez d’autres adresses ici, une par ligne."
 
-#: includes/admin/class-leiho-dashboard.php:2567
+#: includes/admin/class-leiho-dashboard.php:2572
 msgid "Links"
 msgstr "Liens"
 
-#: includes/admin/class-leiho-dashboard.php:2570
+#: includes/admin/class-leiho-dashboard.php:2575
 msgid "More links than this in a message: probable spam (0 = no limit). Words from Settings → Discussion → Disallowed Comment Keys also count as spam."
 msgstr "Au-delà de ce nombre de liens dans un message : spam probable (0 = pas de limite). Les mots de Réglages → Discussion → Clés de commentaires non autorisées comptent aussi comme spam."
 
-#: includes/admin/class-leiho-dashboard.php:2574
+#: includes/admin/class-leiho-dashboard.php:2579
 msgid "Turnstile site key"
 msgstr "Clé de site Turnstile"
 
-#: includes/admin/class-leiho-dashboard.php:2577
+#: includes/admin/class-leiho-dashboard.php:2582
 msgid "Optional, strongest protection: Cloudflare Turnstile, free and without image puzzles. Create a widget for your site’s domain in the Cloudflare dashboard, paste both keys here, and add the widget to your form. Once both keys are saved, every message needs a valid check."
 msgstr "Facultatif, la protection la plus forte : Cloudflare Turnstile, gratuit et sans images à déchiffrer. Créez un widget pour le domaine de votre site dans le tableau de bord Cloudflare, collez les deux clés ici et ajoutez le widget à votre formulaire. Dès que les deux clés sont enregistrées, chaque message doit passer la vérification."
 
-#: includes/admin/class-leiho-dashboard.php:2580
+#: includes/admin/class-leiho-dashboard.php:2585
 msgid "Turnstile secret key"
 msgstr "Clé secrète Turnstile"
 
-#: includes/admin/class-leiho-dashboard.php:2615
+#: includes/admin/class-leiho-dashboard.php:2620
 msgid "Add a form"
 msgstr "Ajouter un formulaire"
 
-#: includes/admin/class-leiho-dashboard.php:2624
+#: includes/admin/class-leiho-dashboard.php:2629
 msgid "No team e-mail"
 msgstr "Pas d’e-mail à l’équipe"
 
-#: includes/admin/class-leiho-dashboard.php:2624
+#: includes/admin/class-leiho-dashboard.php:2629
 msgid "Team notified"
 msgstr "Équipe prévenue"
 
-#: includes/admin/class-leiho-dashboard.php:2625
+#: includes/admin/class-leiho-dashboard.php:2630
 msgid "No confirmation"
 msgstr "Pas de confirmation"
 
-#: includes/admin/class-leiho-dashboard.php:2625
+#: includes/admin/class-leiho-dashboard.php:2630
 msgid "Visitor confirmation"
 msgstr "Confirmation au visiteur"
 
-#: includes/admin/class-leiho-dashboard.php:2631
+#: includes/admin/class-leiho-dashboard.php:2636
 msgid "Fill in an identifier and save to create another form (quote, newsletter, booking…)."
 msgstr "Saisissez un identifiant et enregistrez pour créer un autre formulaire (devis, newsletter, réservation…)."
 
-#: includes/admin/class-leiho-dashboard.php:2634
+#: includes/admin/class-leiho-dashboard.php:2639
 msgid "Your site sends the form here (POST):"
 msgstr "Votre site envoie le formulaire ici (POST) :"
 
-#: includes/admin/class-leiho-dashboard.php:2642
+#: includes/admin/class-leiho-dashboard.php:2647
 msgid "The form"
 msgstr "Le formulaire"
 
-#: includes/admin/class-leiho-dashboard.php:2644
+#: includes/admin/class-leiho-dashboard.php:2649
 msgid "Name"
 msgstr "Nom"
 
-#: includes/admin/class-leiho-dashboard.php:2645
+#: includes/admin/class-leiho-dashboard.php:2650
 msgid "e.g. Quote request"
 msgstr "ex. Demande de devis"
 
-#: includes/admin/class-leiho-dashboard.php:2650
+#: includes/admin/class-leiho-dashboard.php:2655
 msgid "e.g. quote"
 msgstr "ex. devis"
 
-#: includes/admin/class-leiho-dashboard.php:2651
+#: includes/admin/class-leiho-dashboard.php:2656
 msgid "Lowercase letters, digits, - and _. It ends the address of the form."
 msgstr "Minuscules, chiffres, - et _. Il termine l’adresse du formulaire."
 
-#: includes/admin/class-leiho-dashboard.php:2655
+#: includes/admin/class-leiho-dashboard.php:2660
 msgid "Required fields"
 msgstr "Champs obligatoires"
 
-#: includes/admin/class-leiho-dashboard.php:2658
+#: includes/admin/class-leiho-dashboard.php:2663
 msgid "Field names, separated by commas. A message without them is refused."
 msgstr "Noms des champs, séparés par des virgules. Un message sans eux est refusé."
 
-#: includes/admin/class-leiho-dashboard.php:2662
+#: includes/admin/class-leiho-dashboard.php:2667
 msgid "Storage"
 msgstr "Conservation"
 
-#: includes/admin/class-leiho-dashboard.php:2664
+#: includes/admin/class-leiho-dashboard.php:2669
 msgid "Keep each message in WordPress (Messages received tab)"
 msgstr "Garder chaque message dans WordPress (onglet Messages reçus)"
 
-#: includes/admin/class-leiho-dashboard.php:2665
+#: includes/admin/class-leiho-dashboard.php:2670
 msgid "Recommended: nothing is lost if an e-mail ends up in spam or is never sent."
 msgstr "Recommandé : rien n’est perdu si un e-mail finit en spam ou ne part pas."
 
-#: includes/admin/class-leiho-dashboard.php:2669
+#: includes/admin/class-leiho-dashboard.php:2674
 msgid "Visitor fields"
 msgstr "Champs du visiteur"
 
-#: includes/admin/class-leiho-dashboard.php:2671
+#: includes/admin/class-leiho-dashboard.php:2676
 msgid "E-mail field"
 msgstr "Champ e-mail"
 
-#: includes/admin/class-leiho-dashboard.php:2675
+#: includes/admin/class-leiho-dashboard.php:2680
 msgid "Name field"
 msgstr "Champ nom"
 
-#: includes/admin/class-leiho-dashboard.php:2678
+#: includes/admin/class-leiho-dashboard.php:2683
 msgid "The fields holding the visitor’s e-mail address and name: replies go to that address, and the confirmation is sent there."
 msgstr "Les champs qui contiennent l’adresse e-mail et le nom du visiteur : vos réponses partent vers cette adresse, et la confirmation y est envoyée."
 
-#: includes/admin/class-leiho-dashboard.php:2683
+#: includes/admin/class-leiho-dashboard.php:2688
 msgid "E-mail to your team"
 msgstr "E-mail à votre équipe"
 
-#: includes/admin/class-leiho-dashboard.php:2685
+#: includes/admin/class-leiho-dashboard.php:2690
 msgid "Notification"
 msgstr "Notification"
 
-#: includes/admin/class-leiho-dashboard.php:2687
+#: includes/admin/class-leiho-dashboard.php:2692
 msgid "Send an e-mail for each new message"
 msgstr "Envoyer un e-mail à chaque nouveau message"
 
-#: includes/admin/class-leiho-dashboard.php:2691
+#: includes/admin/class-leiho-dashboard.php:2696
 msgid "Recipients"
 msgstr "Destinataires"
 
-#: includes/admin/class-leiho-dashboard.php:2694
+#: includes/admin/class-leiho-dashboard.php:2699
 msgid "One or more addresses, separated by commas. Empty = the site administrator’s address."
 msgstr "Une ou plusieurs adresses, séparées par des virgules. Vide = l’adresse de l’administrateur du site."
 
-#: includes/admin/class-leiho-dashboard.php:2698
-#: includes/admin/class-leiho-dashboard.php:2716
-#: includes/admin/class-leiho-dashboard.php:2910
+#: includes/admin/class-leiho-dashboard.php:2703
+#: includes/admin/class-leiho-dashboard.php:2721
+#: includes/admin/class-leiho-dashboard.php:2915
 msgid "Subject"
 msgstr "Objet"
 
-#: includes/admin/class-leiho-dashboard.php:2702
-#: includes/admin/class-leiho-dashboard.php:2720
+#: includes/admin/class-leiho-dashboard.php:2707
+#: includes/admin/class-leiho-dashboard.php:2725
 msgid "Message"
 msgstr "Message"
 
-#: includes/admin/class-leiho-dashboard.php:2704
+#: includes/admin/class-leiho-dashboard.php:2709
 msgid "{fields} = every field filled in. {name}, {email}… = one field. Also {form}, {site} and {date}."
 msgstr "{fields} = tous les champs remplis. {name}, {email}… = un champ. Aussi {form}, {site} et {date}."
 
-#: includes/admin/class-leiho-dashboard.php:2707
+#: includes/admin/class-leiho-dashboard.php:2712
 msgid "E-mail to the visitor"
 msgstr "E-mail au visiteur"
 
-#: includes/admin/class-leiho-dashboard.php:2709
+#: includes/admin/class-leiho-dashboard.php:2714
 msgid "Confirmation"
 msgstr "Confirmation"
 
-#: includes/admin/class-leiho-dashboard.php:2711
+#: includes/admin/class-leiho-dashboard.php:2716
 msgid "Confirm receipt to the visitor"
 msgstr "Confirmer la réception au visiteur"
 
-#: includes/admin/class-leiho-dashboard.php:2712
+#: includes/admin/class-leiho-dashboard.php:2717
 msgid "At most once an hour per address. Copied fields are cut short, so nobody can use your site to send text to a stranger."
 msgstr "Une fois par heure et par adresse au plus. Les champs recopiés sont coupés court : personne ne peut se servir de votre site pour envoyer du texte à un inconnu."
 
-#: includes/admin/class-leiho-dashboard.php:2726
+#: includes/admin/class-leiho-dashboard.php:2731
 msgid "Delete this form (messages already received are kept)"
 msgstr "Supprimer ce formulaire (les messages déjà reçus sont gardés)"
 
-#: includes/admin/class-leiho-dashboard.php:2771
+#: includes/admin/class-leiho-dashboard.php:2776
 msgid "Sent, 7 days"
 msgstr "Envoyés, 7 jours"
 
-#: includes/admin/class-leiho-dashboard.php:2772
+#: includes/admin/class-leiho-dashboard.php:2777
 msgid "Failed, 7 days"
 msgstr "Échecs, 7 jours"
 
-#: includes/admin/class-leiho-dashboard.php:2773
+#: includes/admin/class-leiho-dashboard.php:2778
 msgid "Sent, 30 days"
 msgstr "Envoyés, 30 jours"
 
-#: includes/admin/class-leiho-dashboard.php:2774
+#: includes/admin/class-leiho-dashboard.php:2779
 msgid "Failed, 30 days"
 msgstr "Échecs, 30 jours"
 
 #. translators: %s: plugin names.
-#: includes/admin/class-leiho-dashboard.php:2790
+#: includes/admin/class-leiho-dashboard.php:2795
 msgid "Another e-mail plugin is active: %s."
 msgstr "Une autre extension d’envoi d’e-mails est active : %s."
 
-#: includes/admin/class-leiho-dashboard.php:2792
+#: includes/admin/class-leiho-dashboard.php:2797
 msgid "Another plugin replaces the WordPress e-mail function."
 msgstr "Une autre extension remplace la fonction d’envoi d’e-mails de WordPress."
 
-#: includes/admin/class-leiho-dashboard.php:2794
+#: includes/admin/class-leiho-dashboard.php:2799
 msgid "Two plugins sending e-mail can override each other. Use only one: turn the other off, or leave Leiho’s SMTP off. The log may also miss e-mails the other plugin sends itself."
 msgstr "Deux extensions d’envoi peuvent se contredire. N’en gardez qu’une : désactivez l’autre, ou laissez le SMTP de Leiho éteint. Le journal peut aussi manquer les e-mails que l’autre extension envoie elle-même."
 
 #. translators: %d: number of e-mails.
-#: includes/admin/class-leiho-dashboard.php:2805
+#: includes/admin/class-leiho-dashboard.php:2810
 msgid "%d e-mail could not be sent since your last visit."
 msgid_plural "%d e-mails could not be sent since your last visit."
 msgstr[0] "%d e-mail n’a pas pu partir depuis votre dernière visite."
 msgstr[1] "%d e-mails n’ont pas pu partir depuis votre dernière visite."
 
-#: includes/admin/class-leiho-dashboard.php:2809
+#: includes/admin/class-leiho-dashboard.php:2814
 msgid "Form messages are kept in WordPress: nothing is lost."
 msgstr "Les messages des formulaires sont gardés dans WordPress : rien n’est perdu."
 
 #. translators: %d: number of e-mails.
-#: includes/admin/class-leiho-dashboard.php:2814
+#: includes/admin/class-leiho-dashboard.php:2819
 msgid "%d failure in the last 7 days, already seen."
 msgid_plural "%d failures in the last 7 days, already seen."
 msgstr[0] "%d échec ces 7 derniers jours, déjà vu."
 msgstr[1] "%d échecs ces 7 derniers jours, déjà vus."
 
-#: includes/admin/class-leiho-dashboard.php:2817
+#: includes/admin/class-leiho-dashboard.php:2822
 msgid "No failures in the last 7 days."
 msgstr "Aucun échec ces 7 derniers jours."
 
-#: includes/admin/class-leiho-dashboard.php:2835
+#: includes/admin/class-leiho-dashboard.php:2840
 msgid "Last 14 days"
 msgstr "14 derniers jours"
 
-#: includes/admin/class-leiho-dashboard.php:2837
-#: includes/admin/class-leiho-dashboard.php:2874
+#: includes/admin/class-leiho-dashboard.php:2842
+#: includes/admin/class-leiho-dashboard.php:2879
 msgctxt "e-mails, plural"
 msgid "Sent"
 msgstr "Envoyés"
 
-#: includes/admin/class-leiho-dashboard.php:2838
-#: includes/admin/class-leiho-dashboard.php:2874
+#: includes/admin/class-leiho-dashboard.php:2843
+#: includes/admin/class-leiho-dashboard.php:2879
 msgctxt "e-mails, plural"
 msgid "Failed"
 msgstr "Échecs"
 
-#: includes/admin/class-leiho-dashboard.php:2841
+#: includes/admin/class-leiho-dashboard.php:2846
 msgid "E-mails sent and failed per day"
 msgstr "E-mails envoyés et en échec par jour"
 
 #. translators: 1: date, 2: sent, 3: failed.
-#: includes/admin/class-leiho-dashboard.php:2847
+#: includes/admin/class-leiho-dashboard.php:2852
 msgid "%1$s: %2$d sent, %3$d failed"
 msgstr "%1$s : %2$d envoyés, %3$d en échec"
 
-#: includes/admin/class-leiho-dashboard.php:2871
-#: includes/admin/class-leiho-dashboard.php:3041
+#: includes/admin/class-leiho-dashboard.php:2876
+#: includes/admin/class-leiho-dashboard.php:3046
 msgid "E-mail log"
 msgstr "Journal des e-mails"
 
-#: includes/admin/class-leiho-dashboard.php:2873
+#: includes/admin/class-leiho-dashboard.php:2878
 msgid "Filter the log"
 msgstr "Filtrer le journal"
 
-#: includes/admin/class-leiho-dashboard.php:2874
+#: includes/admin/class-leiho-dashboard.php:2879
 msgid "All"
 msgstr "Tous"
 
-#: includes/admin/class-leiho-dashboard.php:2885
+#: includes/admin/class-leiho-dashboard.php:2890
 msgid "Show"
 msgstr "Afficher"
 
-#: includes/admin/class-leiho-dashboard.php:2897
+#: includes/admin/class-leiho-dashboard.php:2902
 msgid "The log is off (settings below)."
 msgstr "Le journal est désactivé (réglages ci-dessous)."
 
-#: includes/admin/class-leiho-dashboard.php:2901
+#: includes/admin/class-leiho-dashboard.php:2906
 msgid "No e-mails logged"
 msgstr "Aucun e-mail dans le journal"
 
-#: includes/admin/class-leiho-dashboard.php:2902
+#: includes/admin/class-leiho-dashboard.php:2907
 msgid "Every e-mail WordPress sends (forms, password resets, notifications) is listed here with its result."
 msgstr "Chaque e-mail envoyé par WordPress (formulaires, mots de passe oubliés, notifications) s’affiche ici avec son résultat."
 
-#: includes/admin/class-leiho-dashboard.php:2909
+#: includes/admin/class-leiho-dashboard.php:2914
 msgid "To"
 msgstr "Destinataire"
 
-#: includes/admin/class-leiho-dashboard.php:2911
-#: includes/admin/class-leiho-dashboard.php:3512
+#: includes/admin/class-leiho-dashboard.php:2916
+#: includes/admin/class-leiho-dashboard.php:3517
 msgid "Result"
 msgstr "Résultat"
 
-#: includes/admin/class-leiho-dashboard.php:2922
+#: includes/admin/class-leiho-dashboard.php:2927
 msgid "Sent"
 msgstr "Envoyé"
 
-#: includes/admin/class-leiho-dashboard.php:2924
-#: includes/admin/class-leiho-dashboard.php:3614
+#: includes/admin/class-leiho-dashboard.php:2929
+#: includes/admin/class-leiho-dashboard.php:3619
 msgid "Failed"
 msgstr "Échec"
 
-#: includes/admin/class-leiho-dashboard.php:2939
+#: includes/admin/class-leiho-dashboard.php:2944
 msgid "Newer"
 msgstr "Plus récents"
 
-#: includes/admin/class-leiho-dashboard.php:2942
+#: includes/admin/class-leiho-dashboard.php:2947
 msgid "Older"
 msgstr "Plus anciens"
 
-#: includes/admin/class-leiho-dashboard.php:2946
+#: includes/admin/class-leiho-dashboard.php:2951
 msgid "Empty the whole e-mail log?"
 msgstr "Vider tout le journal des e-mails ?"
 
-#: includes/admin/class-leiho-dashboard.php:2949
+#: includes/admin/class-leiho-dashboard.php:2954
 msgid "Empty the log"
 msgstr "Vider le journal"
 
-#: includes/admin/class-leiho-dashboard.php:2965
+#: includes/admin/class-leiho-dashboard.php:2970
 msgid "SMTP server"
 msgstr "Serveur SMTP"
 
-#: includes/admin/class-leiho-dashboard.php:2966
+#: includes/admin/class-leiho-dashboard.php:2971
 msgid "Off: the web server sends"
 msgstr "Désactivé : le serveur web envoie"
 
-#: includes/admin/class-leiho-dashboard.php:2969
+#: includes/admin/class-leiho-dashboard.php:2974
 msgid "Without it, WordPress sends e-mail through the web server, and many end up in spam or never arrive. Use the SMTP access of your mailbox or of a sending service (Brevo, Mailgun, Amazon SES, Postmark…)."
 msgstr "Sans lui, WordPress envoie les e-mails par le serveur web, et beaucoup finissent en spam ou n’arrivent jamais. Utilisez l’accès SMTP de votre messagerie ou d’un service d’envoi (Brevo, Mailgun, Amazon SES, Postmark…)."
 
-#: includes/admin/class-leiho-dashboard.php:2971
+#: includes/admin/class-leiho-dashboard.php:2976
 msgid "Sending"
 msgstr "Envoi"
 
-#: includes/admin/class-leiho-dashboard.php:2973
+#: includes/admin/class-leiho-dashboard.php:2978
 msgid "Send all WordPress e-mail through this SMTP server"
 msgstr "Envoyer tous les e-mails de WordPress par ce serveur SMTP"
 
-#: includes/admin/class-leiho-dashboard.php:2977
+#: includes/admin/class-leiho-dashboard.php:2982
 msgid "Server"
 msgstr "Serveur"
 
-#: includes/admin/class-leiho-dashboard.php:2980
+#: includes/admin/class-leiho-dashboard.php:2985
 msgid "Port"
 msgstr "Port"
 
-#: includes/admin/class-leiho-dashboard.php:2984
+#: includes/admin/class-leiho-dashboard.php:2989
 msgid "Encryption"
 msgstr "Chiffrement"
 
-#: includes/admin/class-leiho-dashboard.php:2987
+#: includes/admin/class-leiho-dashboard.php:2992
 msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (port 587)"
 
-#: includes/admin/class-leiho-dashboard.php:2988
+#: includes/admin/class-leiho-dashboard.php:2993
 msgid "SSL/TLS (port 465)"
 msgstr "SSL/TLS (port 465)"
 
-#: includes/admin/class-leiho-dashboard.php:2994
-#: includes/admin/class-leiho-dashboard.php:3242
+#: includes/admin/class-leiho-dashboard.php:2999
+#: includes/admin/class-leiho-dashboard.php:3247
 msgid "Login"
 msgstr "Connexion"
 
-#: includes/admin/class-leiho-dashboard.php:2996
+#: includes/admin/class-leiho-dashboard.php:3001
 msgid "The server asks for a username and password"
 msgstr "Le serveur demande un identifiant et un mot de passe"
 
-#: includes/admin/class-leiho-dashboard.php:3000
+#: includes/admin/class-leiho-dashboard.php:3005
 msgid "Username"
 msgstr "Identifiant"
 
-#: includes/admin/class-leiho-dashboard.php:3005
-#: includes/admin/class-leiho-dashboard.php:3009
+#: includes/admin/class-leiho-dashboard.php:3010
+#: includes/admin/class-leiho-dashboard.php:3014
 msgid "Password"
 msgstr "Mot de passe"
 
-#: includes/admin/class-leiho-dashboard.php:3006
+#: includes/admin/class-leiho-dashboard.php:3011
 msgid "Set in wp-config.php (LEIHO_SMTP_PASSWORD)."
 msgstr "Défini dans wp-config.php (LEIHO_SMTP_PASSWORD)."
 
-#: includes/admin/class-leiho-dashboard.php:3009
+#: includes/admin/class-leiho-dashboard.php:3014
 msgid "Stored encrypted. You can also define LEIHO_SMTP_PASSWORD in wp-config.php instead."
 msgstr "Gardé chiffré. Vous pouvez aussi définir LEIHO_SMTP_PASSWORD dans wp-config.php à la place."
 
-#: includes/admin/class-leiho-dashboard.php:3016
+#: includes/admin/class-leiho-dashboard.php:3021
 msgid "Sender"
 msgstr "Expéditeur"
 
-#: includes/admin/class-leiho-dashboard.php:3017
+#: includes/admin/class-leiho-dashboard.php:3022
 msgid "WordPress default"
 msgstr "Par défaut de WordPress"
 
-#: includes/admin/class-leiho-dashboard.php:3020
+#: includes/admin/class-leiho-dashboard.php:3025
 msgid "Use an address of your own domain, allowed to send through the server above (SPF, DKIM): otherwise e-mails land in spam."
 msgstr "Utilisez une adresse de votre domaine, autorisée à envoyer par le serveur ci-dessus (SPF, DKIM) : sinon les e-mails finissent en spam."
 
-#: includes/admin/class-leiho-dashboard.php:3022
+#: includes/admin/class-leiho-dashboard.php:3027
 msgid "From address"
 msgstr "Adresse d’expédition"
 
-#: includes/admin/class-leiho-dashboard.php:3026
+#: includes/admin/class-leiho-dashboard.php:3031
 msgid "From name"
 msgstr "Nom d’expéditeur"
 
-#: includes/admin/class-leiho-dashboard.php:3032
+#: includes/admin/class-leiho-dashboard.php:3037
 msgid "Use this sender for every e-mail, even those of other plugins"
 msgstr "Utiliser cet expéditeur pour tous les e-mails, même ceux des autres extensions"
 
-#: includes/admin/class-leiho-dashboard.php:3033
+#: includes/admin/class-leiho-dashboard.php:3038
 msgid "Unchecked, only the default WordPress sender (wordpress@…) is replaced."
 msgstr "Décoché, seul l’expéditeur par défaut de WordPress (wordpress@…) est remplacé."
 
-#: includes/admin/class-leiho-dashboard.php:3042
-#: includes/admin/class-leiho-dashboard.php:3072
+#: includes/admin/class-leiho-dashboard.php:3047
+#: includes/admin/class-leiho-dashboard.php:3077
 msgid "Off"
 msgstr "Désactivé"
 
-#: includes/admin/class-leiho-dashboard.php:3046
+#: includes/admin/class-leiho-dashboard.php:3051
 msgid "Log"
 msgstr "Journal"
 
-#: includes/admin/class-leiho-dashboard.php:3048
+#: includes/admin/class-leiho-dashboard.php:3053
 msgid "Log each e-mail: date, recipient, subject, result"
 msgstr "Noter chaque e-mail : date, destinataire, objet, résultat"
 
-#: includes/admin/class-leiho-dashboard.php:3049
+#: includes/admin/class-leiho-dashboard.php:3054
 msgid "The content of e-mails is never logged."
 msgstr "Le contenu des e-mails n’est jamais gardé."
 
-#: includes/admin/class-leiho-dashboard.php:3053
+#: includes/admin/class-leiho-dashboard.php:3058
 msgid "Keep the log"
 msgstr "Garder le journal"
 
-#: includes/admin/class-leiho-dashboard.php:3060
+#: includes/admin/class-leiho-dashboard.php:3065
 msgid "Older lines are deleted on their own. Messages received from your forms are never deleted: you decide when."
 msgstr "Les lignes plus anciennes sont supprimées toutes seules. Les messages reçus par vos formulaires ne sont jamais supprimés : c'est vous qui décidez quand."
 
-#: includes/admin/class-leiho-dashboard.php:3068
+#: includes/admin/class-leiho-dashboard.php:3073
 msgid "Alert when something fails"
 msgstr "Alerte quand quelque chose échoue"
 
-#: includes/admin/class-leiho-dashboard.php:3077
+#: includes/admin/class-leiho-dashboard.php:3082
 msgid "If the SMTP server is down, an alert by e-mail would fail too. These alerts go through Slack or Telegram. For e-mails: at most one an hour, grouping the failures in between. They hold no visitor data, only the error and a link to Leiho."
 msgstr "Si le serveur SMTP est en panne, une alerte par e-mail ne partirait pas non plus. Ces alertes passent par Slack ou Telegram. Pour les e-mails : une par heure au plus, qui regroupe les échecs entre-temps. Elles ne contiennent aucune donnée de visiteur, seulement l’erreur et un lien vers Leiho."
 
-#: includes/admin/class-leiho-dashboard.php:3079
+#: includes/admin/class-leiho-dashboard.php:3084
 msgid "Also"
 msgstr "Aussi"
 
-#: includes/admin/class-leiho-dashboard.php:3081
+#: includes/admin/class-leiho-dashboard.php:3086
 msgid "When publishing the site fails"
 msgstr "Quand la publication du site échoue"
 
-#: includes/admin/class-leiho-dashboard.php:3082
+#: includes/admin/class-leiho-dashboard.php:3087
 msgid "A build refused by the service, in error, or without news after 30 minutes. One alert per failure, at most one every 15 minutes."
 msgstr "Un build refusé par le service, en erreur, ou sans nouvelles après 30 minutes. Une alerte par échec, au plus une tous les quarts d'heure."
 
-#: includes/admin/class-leiho-dashboard.php:3088
+#: includes/admin/class-leiho-dashboard.php:3093
 msgid "Post an alert in a Slack channel"
 msgstr "Publier une alerte dans un canal Slack"
 
-#: includes/admin/class-leiho-dashboard.php:3091
+#: includes/admin/class-leiho-dashboard.php:3096
 msgid "Slack webhook URL"
 msgstr "Adresse du webhook Slack"
 
-#: includes/admin/class-leiho-dashboard.php:3091
+#: includes/admin/class-leiho-dashboard.php:3096
 msgid "Slack → Apps → Incoming Webhooks → Add to a channel. Starts with https://hooks.slack.com/"
 msgstr "Slack → Applications → Incoming Webhooks → Ajouter à un canal. Commence par https://hooks.slack.com/"
 
-#: includes/admin/class-leiho-dashboard.php:3095
+#: includes/admin/class-leiho-dashboard.php:3100
 msgid "Send an alert in Telegram"
 msgstr "Envoyer une alerte dans Telegram"
 
-#: includes/admin/class-leiho-dashboard.php:3098
+#: includes/admin/class-leiho-dashboard.php:3103
 msgid "Bot token"
 msgstr "Jeton du bot"
 
-#: includes/admin/class-leiho-dashboard.php:3098
+#: includes/admin/class-leiho-dashboard.php:3103
 msgid "Create a bot with @BotFather and paste the token it gives you."
 msgstr "Créez un bot avec @BotFather et collez le jeton qu’il vous donne."
 
-#: includes/admin/class-leiho-dashboard.php:3100
+#: includes/admin/class-leiho-dashboard.php:3105
 msgid "Chat ID"
 msgstr "Identifiant de la conversation"
 
-#: includes/admin/class-leiho-dashboard.php:3103
+#: includes/admin/class-leiho-dashboard.php:3108
 msgid "The conversation or group that receives the alerts (a number, or @channel for a public channel). Send a message to your bot first."
 msgstr "La conversation ou le groupe qui reçoit les alertes (un nombre, ou @canal pour un canal public). Envoyez d’abord un message à votre bot."
 
-#: includes/admin/class-leiho-dashboard.php:3118
+#: includes/admin/class-leiho-dashboard.php:3123
 msgid "Tests"
 msgstr "Tests"
 
-#: includes/admin/class-leiho-dashboard.php:3119
+#: includes/admin/class-leiho-dashboard.php:3124
 msgid "Save your settings first. Each test uses what is saved."
 msgstr "Enregistrez d’abord vos réglages. Chaque test utilise ce qui est enregistré."
 
-#: includes/admin/class-leiho-dashboard.php:3123
+#: includes/admin/class-leiho-dashboard.php:3128
 msgid "Test e-mail"
 msgstr "E-mail de test"
 
-#: includes/admin/class-leiho-dashboard.php:3125
+#: includes/admin/class-leiho-dashboard.php:3130
 msgid "Send"
 msgstr "Envoyer"
 
-#: includes/admin/class-leiho-dashboard.php:3130
+#: includes/admin/class-leiho-dashboard.php:3135
 msgid "Test alert"
 msgstr "Alerte de test"
 
-#: includes/admin/class-leiho-dashboard.php:3131
+#: includes/admin/class-leiho-dashboard.php:3136
 msgid "Send a test alert to Slack and Telegram"
 msgstr "Envoyer une alerte de test à Slack et Telegram"
 
-#: includes/admin/class-leiho-dashboard.php:3179
+#: includes/admin/class-leiho-dashboard.php:3184
 msgid "Leiho Zero is now the active theme."
 msgstr "Leiho Zero est maintenant le thème actif."
 
-#: includes/admin/class-leiho-dashboard.php:3179
+#: includes/admin/class-leiho-dashboard.php:3184
 msgid "The previous theme is active again."
 msgstr "Le thème précédent est de nouveau actif."
 
-#: includes/admin/class-leiho-dashboard.php:3193
+#: includes/admin/class-leiho-dashboard.php:3198
 msgid "WordPress as a back office"
 msgstr "WordPress en back-office"
 
-#: includes/admin/class-leiho-dashboard.php:3194
+#: includes/admin/class-leiho-dashboard.php:3199
 msgid "Your visitors use the front end. These options keep WordPress out of their way and out of search engines. wp-admin, login, the content API and draft previews are not affected."
 msgstr "Vos visiteurs passent par le front. Ces options tiennent WordPress à l’écart, y compris des moteurs de recherche. wp-admin, la connexion, l’API de contenu et l’aperçu des brouillons ne sont pas touchés."
 
-#: includes/admin/class-leiho-dashboard.php:3196
+#: includes/admin/class-leiho-dashboard.php:3201
 msgid "Visitors"
 msgstr "Visiteurs"
 
-#: includes/admin/class-leiho-dashboard.php:3199
+#: includes/admin/class-leiho-dashboard.php:3204
 msgid "Keep WordPress out of search engines (noindex, robots.txt, no sitemap)"
 msgstr "Tenir WordPress hors des moteurs de recherche (noindex, robots.txt, pas de sitemap)"
 
-#: includes/admin/class-leiho-dashboard.php:3200
+#: includes/admin/class-leiho-dashboard.php:3205
 msgid "Redirect WordPress pages to the same page on the site"
 msgstr "Rediriger les pages WordPress vers la même page du site"
 
-#: includes/admin/class-leiho-dashboard.php:3201
+#: includes/admin/class-leiho-dashboard.php:3206
 msgid "Closes comments and pings everywhere and hides the Comments menu. Leave it unchecked if your front end shows or collects comments."
 msgstr "Ferme les commentaires et les pings partout et masque le menu Commentaires. Laissez décoché si votre front affiche ou recueille des commentaires."
 
-#: includes/admin/class-leiho-dashboard.php:3201
+#: includes/admin/class-leiho-dashboard.php:3206
 msgid "Turn comments off"
 msgstr "Couper les commentaires"
 
-#: includes/admin/class-leiho-dashboard.php:3206
+#: includes/admin/class-leiho-dashboard.php:3211
 msgid "Back office"
 msgstr "Back-office"
 
-#: includes/admin/class-leiho-dashboard.php:3218
+#: includes/admin/class-leiho-dashboard.php:3223
 msgid "Hide content edited in Leiho from the WordPress menu"
 msgstr "Masquer du menu WordPress les contenus édités dans Leiho"
 
 #. translators: %s: list of content types.
-#: includes/admin/class-leiho-dashboard.php:3220
+#: includes/admin/class-leiho-dashboard.php:3225
 msgid "Removes %s from the WordPress sidebar and “New” menu: they’re edited in Leiho. Their screens still open from a direct link."
 msgstr "Retire %s de la barre latérale de WordPress et du menu « Créer » : ils sont édités dans Leiho. Leurs écrans s’ouvrent toujours par un lien direct."
 
-#: includes/admin/class-leiho-dashboard.php:3220
+#: includes/admin/class-leiho-dashboard.php:3225
 msgid "the content types edited in Leiho"
 msgstr "les types de contenu édités dans Leiho"
 
-#: includes/admin/class-leiho-dashboard.php:3228
+#: includes/admin/class-leiho-dashboard.php:3233
 msgid "Hardening"
 msgstr "Durcissement"
 
-#: includes/admin/class-leiho-dashboard.php:3229
+#: includes/admin/class-leiho-dashboard.php:3234
 msgid "Simple measures that close the usual doors. Application passwords, used by AI agents, keep working. For a firewall or two-factor login, use a dedicated security plugin."
 msgstr "Des mesures simples qui ferment les portes habituelles. Les mots de passe d’application, utilisés par les agents IA, continuent de fonctionner. Pour un pare-feu ou la double authentification, utilisez une extension de sécurité dédiée."
 
-#: includes/admin/class-leiho-dashboard.php:3231
+#: includes/admin/class-leiho-dashboard.php:3236
 msgid "WordPress"
 msgstr "WordPress"
 
-#: includes/admin/class-leiho-dashboard.php:3234
+#: includes/admin/class-leiho-dashboard.php:3239
 msgid "Lock down WordPress"
 msgstr "Verrouiller WordPress"
 
-#: includes/admin/class-leiho-dashboard.php:3234
+#: includes/admin/class-leiho-dashboard.php:3239
 msgid "XML-RPC and pingbacks off, user list and author pages hidden from visitors, version hidden."
 msgstr "XML-RPC et pingbacks coupés, liste des utilisateurs et pages d’auteur cachées aux visiteurs, version masquée."
 
-#: includes/admin/class-leiho-dashboard.php:3235
+#: includes/admin/class-leiho-dashboard.php:3240
 msgid "Nobody can change PHP code from wp-admin, even with a stolen administrator account."
 msgstr "Personne ne peut modifier le code PHP depuis wp-admin, même avec un compte administrateur volé."
 
-#: includes/admin/class-leiho-dashboard.php:3235
+#: includes/admin/class-leiho-dashboard.php:3240
 msgid "Turn off the theme and plugin file editor"
 msgstr "Couper l’éditeur de fichiers des thèmes et extensions"
 
-#: includes/admin/class-leiho-dashboard.php:3243
+#: includes/admin/class-leiho-dashboard.php:3248
 msgid "The page where you and your clients log in."
 msgstr "La page où vous et vos clients vous connectez."
 
-#: includes/admin/class-leiho-dashboard.php:3245
+#: includes/admin/class-leiho-dashboard.php:3250
 msgid "Login address"
 msgstr "Adresse de connexion"
 
-#: includes/admin/class-leiho-dashboard.php:3249
+#: includes/admin/class-leiho-dashboard.php:3254
 msgid "e.g. my-office"
 msgstr "ex. mon-bureau"
 
 #. translators: %s: login URL.
-#: includes/admin/class-leiho-dashboard.php:3253
+#: includes/admin/class-leiho-dashboard.php:3258
 msgid "Log in at %s — bookmark it."
 msgstr "Connexion sur %s — ajoutez-la à vos favoris."
 
-#: includes/admin/class-leiho-dashboard.php:3255
+#: includes/admin/class-leiho-dashboard.php:3260
 msgid "LEIHO_DEFAULT_LOGIN is set in wp-config.php: the usual login page is used. Remove that line to use the address above."
 msgstr "LEIHO_DEFAULT_LOGIN est défini dans wp-config.php : la page de connexion habituelle est utilisée. Retirez cette ligne pour utiliser l’adresse ci-dessus."
 
-#: includes/admin/class-leiho-dashboard.php:3257
+#: includes/admin/class-leiho-dashboard.php:3262
 msgid "Optional. Moves the login page to this address: wp-login.php and wp-admin answer “not found” to visitors, which stops bots trying passwords. The administrator gets the new address by e-mail. Locked out? Add define( 'LEIHO_DEFAULT_LOGIN', true ); to wp-config.php. Empty = the usual wp-login.php."
 msgstr "Facultatif. Déplace la page de connexion à cette adresse : wp-login.php et wp-admin répondent « introuvable » aux visiteurs, ce qui arrête les robots qui essaient des mots de passe. L’administrateur reçoit la nouvelle adresse par e-mail. Bloqué dehors ? Ajoutez define( 'LEIHO_DEFAULT_LOGIN', true ); à wp-config.php. Vide = le wp-login.php habituel."
 
-#: includes/admin/class-leiho-dashboard.php:3261
+#: includes/admin/class-leiho-dashboard.php:3266
 msgid "Protection"
 msgstr "Protection"
 
-#: includes/admin/class-leiho-dashboard.php:3265
+#: includes/admin/class-leiho-dashboard.php:3270
 msgid "Errors no longer say whether a username exists, and %1$d failed attempts block that username from that address for %2$d minutes."
 msgstr "Les erreurs ne disent plus si un identifiant existe, et %1$d essais ratés bloquent cet identifiant depuis cette adresse pendant %2$d minutes."
 
 #. translators: 1: number of attempts, 2: minutes.
-#: includes/admin/class-leiho-dashboard.php:3265
+#: includes/admin/class-leiho-dashboard.php:3270
 msgid "Protect the login page"
 msgstr "Protéger la page de connexion"
 
-#: includes/admin/class-leiho-dashboard.php:3270
+#: includes/admin/class-leiho-dashboard.php:3275
 msgid "Look"
 msgstr "Apparence"
 
-#: includes/admin/class-leiho-dashboard.php:3272
+#: includes/admin/class-leiho-dashboard.php:3277
 msgid "Dark login page with your site’s name and icon (Settings → General → Site Icon), instead of the WordPress logo."
 msgstr "Page de connexion sombre avec le nom et l’icône de votre site (Réglages → Général → Icône du site), à la place du logo WordPress."
 
-#: includes/admin/class-leiho-dashboard.php:3272
+#: includes/admin/class-leiho-dashboard.php:3277
 msgid "Leiho login page"
 msgstr "Page de connexion Leiho"
 
 #. translators: %s: site name.
-#: includes/admin/class-leiho-dashboard.php:3304
+#: includes/admin/class-leiho-dashboard.php:3309
 msgid "%s — log in"
 msgstr "%s — connexion"
 
-#: includes/admin/class-leiho-dashboard.php:3309
+#: includes/admin/class-leiho-dashboard.php:3314
 msgid "Keep your new login address"
 msgstr "Gardez votre nouvelle adresse de connexion"
 
-#: includes/admin/class-leiho-dashboard.php:3313
+#: includes/admin/class-leiho-dashboard.php:3318
 msgid "From now on, you log in here. wp-login.php and wp-admin no longer answer visitors: save this address before closing."
 msgstr "Désormais, la connexion se fait ici. wp-login.php et wp-admin ne répondent plus aux visiteurs : enregistrez cette adresse avant de fermer."
 
-#: includes/admin/class-leiho-dashboard.php:3319
+#: includes/admin/class-leiho-dashboard.php:3324
 msgid "Open the login page, then add it to your bookmarks or home screen from the browser’s menu."
 msgstr "Ouvrez la page de connexion, puis ajoutez-la à vos favoris ou à l’écran d’accueil depuis le menu du navigateur."
 
 #. translators: %s: keyboard shortcut.
-#: includes/admin/class-leiho-dashboard.php:3319
-#: includes/admin/class-leiho-dashboard.php:3320
+#: includes/admin/class-leiho-dashboard.php:3324
+#: includes/admin/class-leiho-dashboard.php:3325
 msgid "Open the login page, then press %s to add it to your bookmarks."
 msgstr "Ouvrez la page de connexion, puis appuyez sur %s pour l’ajouter à vos favoris."
 
-#: includes/admin/class-leiho-dashboard.php:3323
+#: includes/admin/class-leiho-dashboard.php:3328
 msgid "Or drag this button to your bookmarks bar:"
 msgstr "Ou glissez ce bouton dans votre barre de favoris :"
 
-#: includes/admin/class-leiho-dashboard.php:3324
+#: includes/admin/class-leiho-dashboard.php:3329
 msgid "Drag to the bookmarks bar"
 msgstr "Glisser dans la barre de favoris"
 
-#: includes/admin/class-leiho-dashboard.php:3327
+#: includes/admin/class-leiho-dashboard.php:3332
 msgid "A copy was also sent to the site administrator’s e-mail address."
 msgstr "Une copie a aussi été envoyée à l’adresse e-mail de l’administrateur du site."
 
-#: includes/admin/class-leiho-dashboard.php:3330
+#: includes/admin/class-leiho-dashboard.php:3335
 msgid "I saved it"
 msgstr "C’est enregistré"
 
-#: includes/admin/class-leiho-dashboard.php:3331
+#: includes/admin/class-leiho-dashboard.php:3336
 msgid "Open the login page"
 msgstr "Ouvrir la page de connexion"
 
-#: includes/admin/class-leiho-dashboard.php:3351
+#: includes/admin/class-leiho-dashboard.php:3356
 msgid "Theme"
 msgstr "Thème"
 
-#: includes/admin/class-leiho-dashboard.php:3352
+#: includes/admin/class-leiho-dashboard.php:3357
 msgid "Your front end is the site: the WordPress theme is never shown, but its code still loads on every admin page and API request. Leiho Zero is an empty theme that loads nothing and keeps featured images and menus."
 msgstr "Votre front est le site : le thème WordPress ne s’affiche jamais, mais son code se charge encore sur chaque page d’admin et chaque requête d’API. Leiho Zero est un thème vide qui ne charge rien et garde les images à la une et les menus."
 
-#: includes/admin/class-leiho-dashboard.php:3355
+#: includes/admin/class-leiho-dashboard.php:3360
 msgid "Active theme"
 msgstr "Thème actif"
 
-#: includes/admin/class-leiho-dashboard.php:3359
+#: includes/admin/class-leiho-dashboard.php:3364
 msgid "Nothing loads"
 msgstr "Rien ne se charge"
 
-#: includes/admin/class-leiho-dashboard.php:3361
+#: includes/admin/class-leiho-dashboard.php:3366
 msgid "This theme declares code that would stop working with another theme. Move it to a plugin (or into Leiho Collections) before switching:"
 msgstr "Ce thème déclare du code qui cesserait de fonctionner avec un autre thème. Déplacez-le dans une extension (ou dans Leiho Collections) avant de changer :"
 
-#: includes/admin/class-leiho-dashboard.php:3364
+#: includes/admin/class-leiho-dashboard.php:3369
 msgid "No content types, fields or menus declared in this theme’s code: you can switch safely."
 msgstr "Aucun type de contenu, champ ou menu déclaré dans le code de ce thème : vous pouvez changer sans risque."
 
-#: includes/admin/class-leiho-dashboard.php:3370
+#: includes/admin/class-leiho-dashboard.php:3375
 msgid "Only an administrator who can install themes can change it."
 msgstr "Seul un administrateur qui peut installer des thèmes peut le changer."
 
 #. translators: %s: theme name.
-#: includes/admin/class-leiho-dashboard.php:3377
+#: includes/admin/class-leiho-dashboard.php:3382
 msgid "Go back to %s"
 msgstr "Revenir à %s"
 
-#: includes/admin/class-leiho-dashboard.php:3384
+#: includes/admin/class-leiho-dashboard.php:3389
 msgid "Install and activate Leiho Zero"
 msgstr "Installer et activer Leiho Zero"
 
 #. translators: %s: theme name.
-#: includes/admin/class-leiho-dashboard.php:3386
+#: includes/admin/class-leiho-dashboard.php:3391
 msgid "%s stays installed: you can go back in one click."
 msgstr "%s reste installé : vous pouvez revenir en arrière en un clic."
 
-#: includes/admin/class-leiho-dashboard.php:3404
+#: includes/admin/class-leiho-dashboard.php:3409
 msgid "Your front end reads its content here, in a single request at build time. WordPress stays the only source of truth."
 msgstr "Votre front lit son contenu ici, en une seule requête au moment du build. WordPress reste la seule source de vérité."
 
-#: includes/admin/class-leiho-dashboard.php:3407
+#: includes/admin/class-leiho-dashboard.php:3412
 msgid "Endpoints"
 msgstr "Adresses"
 
-#: includes/admin/class-leiho-dashboard.php:3410
+#: includes/admin/class-leiho-dashboard.php:3415
 msgid "All published content, cached and refreshed on every change. An unchanged build gets a 304."
 msgstr "Tout le contenu publié, mis en cache et rafraîchi à chaque modification. Un build sans changement reçoit un 304."
 
-#: includes/admin/class-leiho-dashboard.php:3412
+#: includes/admin/class-leiho-dashboard.php:3417
 msgid "TypeScript types of that content, generated from your fields. In the front-end project: npx leiho types."
 msgstr "Les types TypeScript de ce contenu, générés depuis vos champs. Dans le projet du front : npx leiho types."
 
-#: includes/admin/class-leiho-dashboard.php:3417
+#: includes/admin/class-leiho-dashboard.php:3422
 msgid "Access"
 msgstr "Accès"
 
-#: includes/admin/class-leiho-dashboard.php:3419
+#: includes/admin/class-leiho-dashboard.php:3424
 msgid "Public: published content only, as on the site"
 msgstr "Public : contenu publié seulement, comme sur le site"
 
-#: includes/admin/class-leiho-dashboard.php:3420
+#: includes/admin/class-leiho-dashboard.php:3425
 msgid "Restricted: the front end sends a token"
 msgstr "Restreint : le front envoie un jeton"
 
-#: includes/admin/class-leiho-dashboard.php:3425
+#: includes/admin/class-leiho-dashboard.php:3430
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/admin/class-leiho-dashboard.php:3427
+#: includes/admin/class-leiho-dashboard.php:3432
 msgid "Keep API responses in cache until the content changes"
 msgstr "Garder les réponses de l’API en cache jusqu’au prochain changement de contenu"
 
 #. translators: %s: object cache name (Redis, Memcached…).
-#: includes/admin/class-leiho-dashboard.php:3433
+#: includes/admin/class-leiho-dashboard.php:3438
 msgid "Persistent object cache detected: %s. Leiho stores the export, items and types there."
 msgstr "Cache objet persistant détecté : %s. Leiho y range l’export, les contenus et les types."
 
-#: includes/admin/class-leiho-dashboard.php:3435
+#: includes/admin/class-leiho-dashboard.php:3440
 msgid "No persistent object cache: Leiho keeps its own copy of the export."
 msgstr "Pas de cache objet persistant : Leiho garde sa propre copie de l’export."
 
-#: includes/admin/class-leiho-dashboard.php:3439
+#: includes/admin/class-leiho-dashboard.php:3444
 msgid "Responses carry an ETag, and page caches (LiteSpeed, WP Rocket, W3 Total Cache…) are purged for the API whenever content changes."
 msgstr "Les réponses portent un ETag, et les caches de page (LiteSpeed, WP Rocket, W3 Total Cache…) sont purgés pour l’API à chaque changement de contenu."
 
-#: includes/admin/class-leiho-dashboard.php:3440
+#: includes/admin/class-leiho-dashboard.php:3445
 msgid "Clear the content cache"
 msgstr "Vider le cache de contenu"
 
-#: includes/admin/class-leiho-dashboard.php:3446
+#: includes/admin/class-leiho-dashboard.php:3451
 msgid "Content token"
 msgstr "Jeton de contenu"
 
-#: includes/admin/class-leiho-dashboard.php:3449
+#: includes/admin/class-leiho-dashboard.php:3454
 msgid "Generate a new token (the current one stops working)"
 msgstr "Générer un nouveau jeton (l’actuel cesse de fonctionner)"
 
-#: includes/admin/class-leiho-dashboard.php:3450
+#: includes/admin/class-leiho-dashboard.php:3455
 msgid "Set it as LEIHO_TOKEN in the front end’s build environment. Sent in the X-Leiho-Token header."
 msgstr "À renseigner comme LEIHO_TOKEN dans l’environnement de build du front. Envoyé dans l’en-tête X-Leiho-Token."
 
-#: includes/admin/class-leiho-dashboard.php:3468
+#: includes/admin/class-leiho-dashboard.php:3473
 msgid "Not set"
 msgstr "Non renseigné"
 
-#: includes/admin/class-leiho-dashboard.php:3468
+#: includes/admin/class-leiho-dashboard.php:3473
 msgid "Saved — leave empty to keep it"
 msgstr "Enregistré — laisser vide pour le conserver"
 
-#: includes/admin/class-leiho-dashboard.php:3470
+#: includes/admin/class-leiho-dashboard.php:3475
 msgid "This secret can’t be read anymore: the WordPress salts have changed (host or security plugin). Enter it again."
 msgstr "Ce secret n’est plus lisible : les salts WordPress ont changé (hébergeur ou plugin de sécurité). Saisissez-le à nouveau."
 
-#: includes/admin/class-leiho-dashboard.php:3472
+#: includes/admin/class-leiho-dashboard.php:3477
 msgid "Delete this secret"
 msgstr "Supprimer ce secret"
 
-#: includes/admin/class-leiho-dashboard.php:3495
+#: includes/admin/class-leiho-dashboard.php:3500
 msgid "Deployment history"
 msgstr "Historique des publications"
 
-#: includes/admin/class-leiho-dashboard.php:3500
+#: includes/admin/class-leiho-dashboard.php:3505
 msgid "No deployments yet"
 msgstr "Aucune publication"
 
-#: includes/admin/class-leiho-dashboard.php:3501
+#: includes/admin/class-leiho-dashboard.php:3506
 msgid "Every click on “Publish” in the editor shows up here with its result."
 msgstr "Chaque clic sur « Publier » dans l’éditeur apparaîtra ici avec son résultat."
 
-#: includes/admin/class-leiho-dashboard.php:3508
+#: includes/admin/class-leiho-dashboard.php:3513
 msgid "By"
 msgstr "Par"
 
-#: includes/admin/class-leiho-dashboard.php:3510
+#: includes/admin/class-leiho-dashboard.php:3515
 msgid "Method"
 msgstr "Méthode"
 
-#: includes/admin/class-leiho-dashboard.php:3529
+#: includes/admin/class-leiho-dashboard.php:3534
 msgid "View build"
 msgstr "Voir le build"
 
-#: includes/admin/class-leiho-dashboard.php:3540
+#: includes/admin/class-leiho-dashboard.php:3545
 msgid "Weekly activity"
 msgstr "Activité par semaine"
 
-#: includes/admin/class-leiho-dashboard.php:3545
+#: includes/admin/class-leiho-dashboard.php:3550
 msgid "Week"
 msgstr "Semaine"
 
-#: includes/admin/class-leiho-dashboard.php:3546
+#: includes/admin/class-leiho-dashboard.php:3551
 msgid "Saves"
 msgstr "Enregistrements"
 
-#: includes/admin/class-leiho-dashboard.php:3547
+#: includes/admin/class-leiho-dashboard.php:3552
 msgid "Deployments"
 msgstr "Publications"
 
-#: includes/admin/class-leiho-dashboard.php:3578
+#: includes/admin/class-leiho-dashboard.php:3583
 msgid "Live content"
 msgstr "Contenu en direct"
 
-#: includes/admin/class-leiho-dashboard.php:3579
+#: includes/admin/class-leiho-dashboard.php:3584
 msgid "The site reads WordPress on every visit. Saving is enough, nothing to publish."
 msgstr "Le site lit WordPress à chaque visite. Enregistrer suffit, rien à publier."
 
-#: includes/admin/class-leiho-dashboard.php:3582
+#: includes/admin/class-leiho-dashboard.php:3587
 msgid "Build hook"
 msgstr "Build hook"
 
-#: includes/admin/class-leiho-dashboard.php:3583
+#: includes/admin/class-leiho-dashboard.php:3588
 msgid "Vercel, Netlify, Cloudflare Pages… Leiho calls the rebuild URL."
 msgstr "Vercel, Netlify, Cloudflare Pages… Leiho appelle l’URL de rebuild."
 
-#: includes/admin/class-leiho-dashboard.php:3586
+#: includes/admin/class-leiho-dashboard.php:3591
 msgid "GitHub Actions"
 msgstr "GitHub Actions"
 
-#: includes/admin/class-leiho-dashboard.php:3587
+#: includes/admin/class-leiho-dashboard.php:3592
 msgid "Triggers a workflow and tracks the build live."
 msgstr "Déclenche un workflow et suit le build en direct."
 
-#: includes/admin/class-leiho-dashboard.php:3590
+#: includes/admin/class-leiho-dashboard.php:3595
 msgid "GitHub commit"
 msgstr "Commit GitHub"
 
-#: includes/admin/class-leiho-dashboard.php:3591
+#: includes/admin/class-leiho-dashboard.php:3596
 msgid "For hosts that deploy on every push."
 msgstr "Pour les hébergeurs qui déploient à chaque push."
 
-#: includes/admin/class-leiho-dashboard.php:3594
+#: includes/admin/class-leiho-dashboard.php:3599
 msgid "Coolify"
 msgstr "Coolify"
 
-#: includes/admin/class-leiho-dashboard.php:3595
+#: includes/admin/class-leiho-dashboard.php:3600
 msgid "Coolify deployment webhook."
 msgstr "Webhook de déploiement Coolify."
 
-#: includes/admin/class-leiho-dashboard.php:3605
+#: includes/admin/class-leiho-dashboard.php:3610
 msgid "Not set up"
 msgstr "Non configurée"
 
-#: includes/admin/class-leiho-dashboard.php:3610
+#: includes/admin/class-leiho-dashboard.php:3615
 msgid "Pending"
 msgstr "En attente"
 
-#: includes/admin/class-leiho-dashboard.php:3611
+#: includes/admin/class-leiho-dashboard.php:3616
 msgid "Building"
 msgstr "Build en cours"
 
-#: includes/admin/class-leiho-dashboard.php:3612
+#: includes/admin/class-leiho-dashboard.php:3617
 msgid "Triggered"
 msgstr "Déclenchée"
 
-#: includes/admin/class-leiho-dashboard.php:3613
+#: includes/admin/class-leiho-dashboard.php:3618
 msgid "Live"
 msgstr "En ligne"
 
@@ -6554,49 +6572,585 @@ msgstr "L’e-mail n’a pas pu être envoyé."
 msgid "Leiho e-mail log"
 msgstr "Journal des e-mails de Leiho"
 
-#: includes/class-leiho-native-fields.php:114
+#: includes/class-leiho-native-fields.php:115
 msgid "Written with the WordPress block editor. Leiho saves it back as blocks. Grey boxes are blocks Leiho doesn’t change (tables, buttons, columns…): edit them in WordPress."
 msgstr "Écrit avec l’éditeur de blocs de WordPress. Leiho l’enregistre de nouveau en blocs. Les encadrés gris sont des blocs que Leiho ne modifie pas (tableaux, boutons, colonnes…) : modifiez-les dans WordPress."
 
-#: includes/class-leiho-native-fields.php:115
+#: includes/class-leiho-native-fields.php:116
 msgid "Written with the WordPress block editor. Leiho saves it back as blocks, so you can keep editing it in either place."
 msgstr "Écrit avec l’éditeur de blocs de WordPress. Leiho l’enregistre de nouveau en blocs : vous pouvez continuer à le modifier ici comme dans WordPress."
 
-#: includes/class-leiho-native-fields.php:124
+#: includes/class-leiho-native-fields.php:125
 msgid "Short summary shown in lists and shared links. Leave empty to use the start of the content."
 msgstr "Court résumé affiché dans les listes et les liens partagés. Laissez vide pour reprendre le début du contenu."
 
-#: includes/class-leiho-native-fields.php:180
+#: includes/class-leiho-native-fields.php:181
 msgid "Classification"
 msgstr "Classement"
 
-#: includes/class-leiho-native-fields.php:189
+#: includes/class-leiho-native-fields.php:190
 msgid "URL slug"
 msgstr "Adresse (slug)"
 
-#: includes/class-leiho-native-fields.php:191
+#: includes/class-leiho-native-fields.php:192
 msgid "The last part of the address. Lowercase letters, digits and hyphens."
 msgstr "La fin de l’adresse. Minuscules, chiffres et tirets."
 
-#: includes/class-leiho-native-fields.php:195
+#: includes/class-leiho-native-fields.php:196
 msgid "Publish date"
 msgstr "Date de publication"
 
-#: includes/class-leiho-native-fields.php:196
+#: includes/class-leiho-native-fields.php:197
 msgid "A future date schedules a published entry."
 msgstr "Une date future programme une entrée publiée."
 
-#: includes/class-leiho-native-fields.php:200
+#: includes/class-leiho-native-fields.php:201
 msgid "Author"
 msgstr "Auteur"
 
-#: includes/class-leiho-native-fields.php:206
+#: includes/class-leiho-native-fields.php:207
 msgid "Parent"
 msgstr "Parent"
 
-#: includes/class-leiho-native-fields.php:211
+#: includes/class-leiho-native-fields.php:212
 msgid "Order"
 msgstr "Ordre"
+
+#: includes/class-leiho-native-fields.php:228
+msgid "Send to newsletter subscribers"
+msgstr "Envoyer aux abonnés de la newsletter"
+
+#. translators: %s: date.
+#: includes/class-leiho-native-fields.php:232
+msgid "Sent to subscribers on %s."
+msgstr "Envoyé aux abonnés le %s."
+
+#. translators: %s: time.
+#: includes/class-leiho-native-fields.php:235
+msgid "Leaves at %s, once the site is updated. Turn off to cancel."
+msgstr "Part à %s, une fois le site mis à jour. Désactivez pour annuler."
+
+#. translators: %d: number of subscribers.
+#: includes/class-leiho-native-fields.php:239
+msgid "When the entry is online, its %d subscriber receives it by e-mail."
+msgid_plural "When the entry is online, its %d subscribers receive it by e-mail."
+msgstr[0] "Quand l’entrée est en ligne, son %d abonné la reçoit par e-mail."
+msgstr[1] "Quand l’entrée est en ligne, ses %d abonnés la reçoivent par e-mail."
+
+#: includes/class-leiho-newsletter.php:66
+msgid "Newsletter subscribers"
+msgstr "Abonnés à la newsletter"
+
+#: includes/class-leiho-newsletter.php:97
+msgid "Hello everyone! Here is the latest news, the upcoming events and what is new."
+msgstr "Bonjour à toutes et à tous ! Voici les dernières nouvelles, les rendez-vous à venir et ce qui change."
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:321
+#: includes/class-leiho-newsletter.php:1472
+msgid "Confirm your subscription to the newsletter of %s"
+msgstr "Confirmez votre inscription à la newsletter de %s"
+
+#: includes/class-leiho-newsletter.php:538
+msgid "You are unsubscribed"
+msgstr "Vous êtes désinscrit·e"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:540
+msgid "You will no longer receive the newsletter of %s."
+msgstr "Vous ne recevrez plus la newsletter de %s."
+
+#: includes/class-leiho-newsletter.php:542
+msgid "Already unsubscribed"
+msgstr "Déjà désinscrit·e"
+
+#: includes/class-leiho-newsletter.php:543
+msgid "This address is no longer on the list, or the link has expired."
+msgstr "Cette adresse n’est plus dans la liste, ou le lien a expiré."
+
+#: includes/class-leiho-newsletter.php:545
+msgid "Unsubscribe from the newsletter"
+msgstr "Se désinscrire de la newsletter"
+
+#. translators: 1: e-mail address, 2: site name.
+#: includes/class-leiho-newsletter.php:546
+msgid "Stop sending the newsletter of %2$s to %1$s?"
+msgstr "Ne plus envoyer la newsletter de %2$s à %1$s ?"
+
+#: includes/class-leiho-newsletter.php:547
+#: includes/class-leiho-newsletter.php:924
+#: includes/class-leiho-newsletter.php:1185
+#: includes/class-leiho-newsletter.php:1193
+#: includes/class-leiho-newsletter.php:1222
+msgid "Unsubscribe"
+msgstr "Se désinscrire"
+
+#: includes/class-leiho-newsletter.php:566
+msgid "Link expired"
+msgstr "Lien expiré"
+
+#: includes/class-leiho-newsletter.php:566
+msgid "This confirmation link is no longer valid. Subscribe again on the website to receive a new one."
+msgstr "Ce lien de confirmation n’est plus valable. Inscrivez-vous à nouveau sur le site pour en recevoir un autre."
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:571
+msgid "Subscription confirmed"
+msgstr "Inscription confirmée"
+
+#: includes/class-leiho-newsletter.php:571
+msgid "Thank you! You will receive the newsletter of %s. A welcome e-mail is on its way."
+msgstr "Merci ! Vous recevrez la newsletter de %s. Un mail de bienvenue vous attend dans votre boîte."
+
+#: includes/class-leiho-newsletter.php:574
+msgid "Confirm your subscription"
+msgstr "Confirmez votre inscription"
+
+#: includes/class-leiho-newsletter.php:575
+#: includes/class-leiho-newsletter.php:1131
+#: includes/class-leiho-newsletter.php:1143
+msgid "I confirm my subscription"
+msgstr "Je confirme mon inscription"
+
+#: includes/class-leiho-newsletter.php:597
+msgid "Back to the website"
+msgstr "Retour au site"
+
+#: includes/class-leiho-newsletter.php:820
+msgid "Find out more"
+msgstr "En savoir plus"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:825
+msgid "This week at %s"
+msgstr "Cette semaine à %s"
+
+#. translators: 1: start date, 2: end date.
+#: includes/class-leiho-newsletter.php:827
+msgid "From %1$s to %2$s"
+msgstr "Du %1$s au %2$s"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:911
+msgid "You receive this e-mail because you subscribed to the newsletter of %s."
+msgstr "Vous recevez ce mail car vous êtes inscrit·e à la newsletter de %s."
+
+#: includes/class-leiho-newsletter.php:926
+#: includes/class-leiho-newsletter.php:1143
+msgid "If you did not ask for this, ignore this e-mail: without confirmation, the address is not added and is deleted within 7 days."
+msgstr "Si vous n’êtes pas à l’origine de cette demande, ignorez ce mail : sans confirmation, l’adresse n’est pas ajoutée et elle est effacée sous 7 jours."
+
+#: includes/class-leiho-newsletter.php:971
+msgid "Full calendar"
+msgstr "Tout l’agenda"
+
+#: includes/class-leiho-newsletter.php:998
+msgid "New article"
+msgstr "Nouvel article"
+
+#: includes/class-leiho-newsletter.php:1005
+#: includes/class-leiho-newsletter.php:1053
+#: includes/class-leiho-newsletter.php:1193
+msgid "Read the article"
+msgstr "Lire l’article"
+
+#: includes/class-leiho-newsletter.php:1008
+msgid "Upcoming events"
+msgstr "Prochains rendez-vous"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1020
+msgid "The %s team"
+msgstr "L’équipe de %s"
+
+#: includes/class-leiho-newsletter.php:1021
+msgid "See you soon,"
+msgstr "À très vite,"
+
+#: includes/class-leiho-newsletter.php:1047
+msgid "Featured"
+msgstr "À la une"
+
+#: includes/class-leiho-newsletter.php:1058
+msgid "Also this week"
+msgstr "Les autres articles"
+
+#: includes/class-leiho-newsletter.php:1078
+#: includes/class-leiho-newsletter.php:1207
+msgid "Coming up"
+msgstr "À venir"
+
+#: includes/class-leiho-newsletter.php:1083
+#: includes/class-leiho-newsletter.php:1795
+msgid "What is new"
+msgstr "Nouveauté"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1124
+msgid "One click to confirm"
+msgstr "Un clic pour confirmer"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1129
+#: includes/class-leiho-newsletter.php:1143
+msgid "Hello! You asked to receive the newsletter of %s. To be sure it is really you, confirm your address with the button below."
+msgstr "Bonjour ! Vous avez demandé à recevoir la newsletter de %s. Pour être sûrs que c’est bien vous, confirmez votre adresse avec le bouton ci-dessous."
+
+#: includes/class-leiho-newsletter.php:1132
+msgid "The link is valid for 7 days."
+msgstr "Le lien est valable 7 jours."
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1151
+msgid "Welcome to the newsletter of %s"
+msgstr "Bienvenue dans la newsletter de %s"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Friday"
+msgstr "Vendredi"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Monday"
+msgstr "Lundi"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Saturday"
+msgstr "Samedi"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Sunday"
+msgstr "Dimanche"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Thursday"
+msgstr "Jeudi"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Tuesday"
+msgstr "Mardi"
+
+#: includes/class-leiho-newsletter.php:1161
+#: includes/class-leiho-newsletter.php:1648
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1163
+msgid "Your subscription is confirmed. Thank you for following %s!"
+msgstr "Votre inscription est confirmée. Merci de suivre %s !"
+
+#. translators: 1: weekday, 2: hour.
+#: includes/class-leiho-newsletter.php:1166
+msgid "Every %1$s around %2$s, you will receive the recap of the week: the new articles and the upcoming events."
+msgstr "Chaque %1$s vers %2$s, vous recevrez le récap de la semaine : les nouveaux articles et les prochains rendez-vous."
+
+#: includes/class-leiho-newsletter.php:1176
+msgid "Welcome!"
+msgstr "Bienvenue !"
+
+#: includes/class-leiho-newsletter.php:1177
+msgid "Visit the website"
+msgstr "Voir le site"
+
+#: includes/class-leiho-newsletter.php:1429
+msgid "No article yet."
+msgstr "Aucun article pour l’instant."
+
+#: includes/class-leiho-newsletter.php:1469
+#: includes/class-leiho-newsletter.php:1478
+#: includes/class-leiho-newsletter.php:1481
+msgid "Test"
+msgstr "Test"
+
+#. translators: %s: e-mail address.
+#: includes/class-leiho-newsletter.php:1488
+msgid "Test sent to %s."
+msgstr "Test envoyé à %s."
+
+#: includes/class-leiho-newsletter.php:1488
+msgid "The test could not be sent. Check the E-mail sending tab."
+msgstr "Le test n’a pas pu partir. Voyez l’onglet Envoi des e-mails."
+
+#: includes/class-leiho-newsletter.php:1511
+msgid "Nothing was sent: the newsletter is off, there are no subscribers, or there is nothing new this week."
+msgstr "Rien n’est parti : la newsletter est désactivée, il n’y a pas d’abonné, ou rien de nouveau cette semaine."
+
+#: includes/class-leiho-newsletter.php:1511
+msgid "The recap is being sent to the subscribers."
+msgstr "Le récap part vers les abonnés."
+
+#: includes/class-leiho-newsletter.php:1598
+msgid "Nothing was imported: confirm that these people agreed to receive the newsletter."
+msgstr "Rien n’a été importé : confirmez que ces personnes ont accepté de recevoir la newsletter."
+
+#. translators: 1: added, 2: already on the list, 3: ignored lines.
+#: includes/class-leiho-newsletter.php:1605
+msgid "Import: %1$d added, %2$d already on the list, %3$d lines ignored."
+msgstr "Import : %1$d ajoutés, %2$d déjà dans la liste, %3$d lignes ignorées."
+
+#: includes/class-leiho-newsletter.php:1668
+msgid "The newsletter is off: subscriptions are collected, nothing is sent."
+msgstr "La newsletter est désactivée : les inscriptions sont gardées, rien n’est envoyé."
+
+#. translators: %s: date and time.
+#: includes/class-leiho-newsletter.php:1671
+msgid "Next recap: %s."
+msgstr "Prochain récap : %s."
+
+#: includes/class-leiho-newsletter.php:1673
+msgid "The weekly recap is off. Articles are sent when you tick the box in the editor."
+msgstr "Le récap de la semaine est désactivé. Les articles partent quand la case est cochée dans l’éditeur."
+
+#: includes/class-leiho-newsletter.php:1677
+msgid "A recap with no new article, no upcoming event and nothing new is not sent."
+msgstr "Un récap sans nouvel article, sans rendez-vous à venir et sans nouveauté ne part pas."
+
+#: includes/class-leiho-newsletter.php:1681
+#: includes/class-leiho-newsletter.php:1808
+msgid "Subscribers"
+msgstr "Abonnés"
+
+#: includes/class-leiho-newsletter.php:1682
+msgid "Waiting for confirmation"
+msgstr "En attente de confirmation"
+
+#: includes/class-leiho-newsletter.php:1684
+msgid "E-mails sent"
+msgstr "E-mails envoyés"
+
+#: includes/class-leiho-newsletter.php:1687
+msgid "Preview the recap"
+msgstr "Aperçu du récap"
+
+#: includes/class-leiho-newsletter.php:1688
+msgid "Preview the article e-mail"
+msgstr "Aperçu du mail d’article"
+
+#: includes/class-leiho-newsletter.php:1689
+msgid "Preview the confirmation request"
+msgstr "Aperçu de la demande de confirmation"
+
+#: includes/class-leiho-newsletter.php:1690
+msgid "Preview the welcome e-mail"
+msgstr "Aperçu du mail de bienvenue"
+
+#: includes/class-leiho-newsletter.php:1696
+msgid "Send me the recap"
+msgstr "M’envoyer le récap"
+
+#: includes/class-leiho-newsletter.php:1697
+msgid "Send me the article e-mail"
+msgstr "M’envoyer le mail d’article"
+
+#: includes/class-leiho-newsletter.php:1698
+msgid "Send me the confirmation request"
+msgstr "M’envoyer la demande de confirmation"
+
+#: includes/class-leiho-newsletter.php:1699
+msgid "Send me the welcome e-mail"
+msgstr "M’envoyer le mail de bienvenue"
+
+#. translators: %d: number of subscribers.
+#: includes/class-leiho-newsletter.php:1702
+msgid "Send this week's recap to %d subscriber now?"
+msgid_plural "Send this week's recap to %d subscribers now?"
+msgstr[0] "Envoyer maintenant le récap de la semaine à %d abonné ?"
+msgstr[1] "Envoyer maintenant le récap de la semaine à %d abonnés ?"
+
+#: includes/class-leiho-newsletter.php:1705
+msgid "Send the recap now"
+msgstr "Envoyer le récap maintenant"
+
+#: includes/class-leiho-newsletter.php:1713
+msgid "Last sends"
+msgstr "Derniers envois"
+
+#: includes/class-leiho-newsletter.php:1720
+msgid "Recap"
+msgstr "Récap"
+
+#. translators: 1: e-mails sent, 2: total.
+#: includes/class-leiho-newsletter.php:1725
+msgid "Sending: %1$d / %2$d"
+msgstr "Envoi en cours : %1$d / %2$d"
+
+#. translators: %d: number of e-mails.
+#: includes/class-leiho-newsletter.php:1728
+msgid "%d sent"
+msgid_plural "%d sent"
+msgstr[0] "%d envoyé"
+msgstr[1] "%d envoyés"
+
+#. translators: %d: number of e-mails.
+#: includes/class-leiho-newsletter.php:1731
+msgid "%d failed"
+msgid_plural "%d failed"
+msgstr[0] "%d en échec"
+msgstr[1] "%d en échec"
+
+#: includes/class-leiho-newsletter.php:1762
+msgid "Off: subscriptions are still collected."
+msgstr "Désactivée : les inscriptions sont quand même gardées."
+
+#: includes/class-leiho-newsletter.php:1762
+msgid "Send e-mails to subscribers"
+msgstr "Envoyer les e-mails aux abonnés"
+
+#: includes/class-leiho-newsletter.php:1771
+msgid "Ask new subscribers to confirm their address by e-mail"
+msgstr "Demander aux nouveaux inscrits de confirmer leur adresse par e-mail"
+
+#: includes/class-leiho-newsletter.php:1771
+msgid "Double opt-in"
+msgstr "Double confirmation"
+
+#: includes/class-leiho-newsletter.php:1771
+msgid "Recommended: only confirmed addresses receive the newsletter; the others are deleted after 7 days. A welcome e-mail follows the confirmation."
+msgstr "Recommandé : seules les adresses confirmées reçoivent la newsletter ; les autres sont effacées après 7 jours. Un mail de bienvenue suit la confirmation."
+
+#: includes/class-leiho-newsletter.php:1772
+msgid "Each message received by this form adds its e-mail address to the list."
+msgstr "Chaque message reçu par ce formulaire ajoute son adresse e-mail à la liste."
+
+#: includes/class-leiho-newsletter.php:1772
+msgid "Subscription form"
+msgstr "Formulaire d’inscription"
+
+#: includes/class-leiho-newsletter.php:1781
+msgid "Content sent"
+msgstr "Contenus envoyés"
+
+#: includes/class-leiho-newsletter.php:1781
+msgid "These entries get a \"Send to subscribers\" switch in the editor and appear in the recap."
+msgstr "Ces contenus ont un interrupteur « Envoyer aux abonnés » dans l’éditeur et figurent dans le récap."
+
+#: includes/class-leiho-newsletter.php:1782
+msgid "Delay after publishing"
+msgstr "Délai après publication"
+
+#: includes/class-leiho-newsletter.php:1782
+msgid "Minutes, so the site is rebuilt before the e-mail leaves."
+msgstr "En minutes, pour que le site soit reconstruit avant le départ du mail."
+
+#: includes/class-leiho-newsletter.php:1793
+msgid "Send the recap of the week"
+msgstr "Envoyer le récap de la semaine"
+
+#: includes/class-leiho-newsletter.php:1793
+msgid "Weekly recap"
+msgstr "Récap de la semaine"
+
+#: includes/class-leiho-newsletter.php:1794
+msgid "Recap introduction"
+msgstr "Introduction du récap"
+
+#: includes/class-leiho-newsletter.php:1795
+msgid "Title, text, link and button. Shown in the next recap only, then cleared."
+msgstr "Titre, texte, lien et bouton. Montré dans le prochain récap seulement, puis effacé."
+
+#: includes/class-leiho-newsletter.php:1796
+msgid "Short name"
+msgstr "Nom court"
+
+#: includes/class-leiho-newsletter.php:1796
+msgid "Used in the e-mails (\"This week at …\"). Empty: the site name."
+msgstr "Utilisé dans les e-mails (« Cette semaine à … »). Vide : le nom du site."
+
+#: includes/class-leiho-newsletter.php:1797
+msgid "Signature"
+msgstr "Signature"
+
+#: includes/class-leiho-newsletter.php:1798
+msgid "Name and postal address of the sender."
+msgstr "Nom et adresse postale de l’expéditeur."
+
+#: includes/class-leiho-newsletter.php:1799
+msgid "Image addresses: the logo on a light background, then the logo on a dark background."
+msgstr "Adresses d’images : le logo sur fond clair, puis le logo sur fond foncé."
+
+#: includes/class-leiho-newsletter.php:1799
+msgid "Logo"
+msgstr "Logo"
+
+#: includes/class-leiho-newsletter.php:1800
+msgid "Accent, text, card and background (#RRGGBB)."
+msgstr "Accent, texte, carte et fond (#RRVVBB)."
+
+#: includes/class-leiho-newsletter.php:1800
+msgid "Colors"
+msgstr "Couleurs"
+
+#: includes/class-leiho-newsletter.php:1801
+msgid "Fonts"
+msgstr "Polices"
+
+#: includes/class-leiho-newsletter.php:1801
+msgid "Title font, its .woff2 file (optional, shown by Apple Mail), text font."
+msgstr "Police des titres, son fichier .woff2 (facultatif, affiché par Apple Mail), police du texte."
+
+#: includes/class-leiho-newsletter.php:1802
+msgid "E-mails per batch"
+msgstr "E-mails par lot"
+
+#: includes/class-leiho-newsletter.php:1802
+msgid "One batch a minute, to stay within the limits of the sending account."
+msgstr "Un lot par minute, pour rester dans les limites du compte d’envoi."
+
+#: includes/class-leiho-newsletter.php:1811
+msgid "Import or export"
+msgstr "Importer ou exporter"
+
+#: includes/class-leiho-newsletter.php:1817
+msgid "CSV file"
+msgstr "Fichier CSV"
+
+#: includes/class-leiho-newsletter.php:1820
+msgid "Any CSV (Excel, Google Sheets, another newsletter tool): the e-mail address is found on each line, whatever the column. 2 MB at most."
+msgstr "N’importe quel CSV (Excel, Google Sheets, un autre outil de newsletter) : l’adresse e-mail est trouvée sur chaque ligne, quelle que soit la colonne. 2 Mo au plus."
+
+#: includes/class-leiho-newsletter.php:1824
+msgid "Or paste addresses"
+msgstr "Ou collez des adresses"
+
+#: includes/class-leiho-newsletter.php:1828
+msgid "Consent"
+msgstr "Consentement"
+
+#: includes/class-leiho-newsletter.php:1830
+msgid "These people agreed to receive this newsletter"
+msgstr "Ces personnes ont accepté de recevoir cette newsletter"
+
+#: includes/class-leiho-newsletter.php:1831
+msgid "Required by the GDPR. Every e-mail has an unsubscribe link."
+msgstr "Exigé par le RGPD. Chaque e-mail a un lien de désinscription."
+
+#: includes/class-leiho-newsletter.php:1835
+msgid "Export the list (CSV)"
+msgstr "Exporter la liste (CSV)"
+
+#: includes/class-leiho-newsletter.php:1843
+msgid "No subscribers yet."
+msgstr "Pas encore d’abonné."
+
+#: includes/class-leiho-newsletter.php:1853
+msgid "Remove this address from the list?"
+msgstr "Retirer cette adresse de la liste ?"
+
+#: includes/class-leiho-newsletter.php:1876
+#: includes/class-leiho-newsletter.php:1884
+#: includes/class-leiho-newsletter.php:1896
+msgid "Newsletter subscription"
+msgstr "Inscription à la newsletter"
+
+#: includes/class-leiho-newsletter.php:1900
+msgid "E-mail"
+msgstr "E-mail"
 
 #: includes/class-leiho-rest.php:260
 msgid "Unknown theme."
