@@ -4,6 +4,13 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.6] — 2026-12-03
+
+### Changed
+
+- **Newsletter screen.** Rebuilt for people who are not developers: a status card (sending on or off, subscribers, waiting for confirmation, e-mails sent); the four e-mails (weekly recap, new article, confirmation request, welcome) each with when it is sent, a preview and "Send me a test"; settings in sections (Sending, Weekly recap, News in the next recap) with a label and a plain explanation for every field and switches instead of checkboxes; the look of the e-mails (colour pickers, logos, fonts) and the sending pace folded into accordions; a sticky Save bar.
+- **Subscribers.** Table with headers and a status per address (subscribed or not confirmed yet, unconfirmed addresses now listed), a count, an Export button, and "Add subscribers" (file or pasted addresses) separated from the list.
+
 ## [1.1.5] — 2026-12-03
 
 ### Added

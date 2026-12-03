@@ -6789,3 +6789,276 @@ mark.leiho-ai-flag {
 .leiho-cron-late__fix a {
 	color: var(--leiho-muted);
 }
+
+/* ── Formulaires › Newsletter ──────────────────────────────────────── */
+
+.leiho-app .leiho-nl__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 32px;
+}
+
+.leiho-app .leiho-nl__state {
+	flex: 1 1 320px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.leiho-app .leiho-nl__state p {
+	max-width: 560px;
+	margin: 0;
+	color: var(--leiho-body);
+	line-height: 1.55;
+}
+
+.leiho-app .leiho-nl__stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 28px;
+	margin: 0;
+}
+
+.leiho-app .leiho-nl__stats div {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 2px;
+}
+
+.leiho-app .leiho-nl__stats dt {
+	color: var(--leiho-muted);
+	font-size: var(--leiho-text-sm, 13px);
+}
+
+.leiho-app .leiho-nl__stats dd {
+	margin: 0;
+	color: var(--leiho-ink);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.leiho-app .leiho-nl__intro {
+	margin: -4px 0 12px;
+}
+
+.leiho-app .leiho-nl__mails {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 300px, 1fr ) );
+	gap: 12px;
+}
+
+.leiho-app .leiho-nl__mail {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 20px;
+	border: 1px solid var(--leiho-line);
+	border-radius: var(--leiho-radius);
+	background: var(--leiho-bg);
+}
+
+.leiho-app .leiho-nl__mail h3 {
+	margin: 0;
+	color: var(--leiho-ink);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.leiho-app .leiho-nl__mail p {
+	flex: 1 1 auto;
+	margin: 0 0 8px;
+	color: var(--leiho-muted);
+	font-size: var(--leiho-text-base, 14px);
+	line-height: 1.5;
+}
+
+.leiho-app .leiho-nl__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.leiho-app .leiho-nl__actions form,
+.leiho-app .leiho-nl__subs form {
+	margin: 0;
+}
+
+.leiho-app .leiho-nl__settings .leiho-form-section + .leiho-form-section,
+.leiho-app .leiho-nl__settings .leiho-form-section + .leiho-acc {
+	margin-top: 16px;
+}
+
+.leiho-app .leiho-nl__settings .leiho-row > div {
+	min-width: 0;
+}
+
+.leiho-app .leiho-nl__settings textarea,
+.leiho-app .leiho-nl__import textarea {
+	width: 100%;
+	max-width: 560px;
+	resize: vertical;
+}
+
+.leiho-app .leiho-nl__settings input[type="text"],
+.leiho-app .leiho-nl__settings input[type="url"] {
+	width: 100%;
+	max-width: 480px;
+}
+
+.leiho-app .leiho-nl__settings .leiho-switch {
+	padding-top: 8px;
+}
+
+.leiho-app .leiho-nl__inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.leiho-app .leiho-nl__inline select {
+	width: auto;
+	min-width: 140px;
+}
+
+.leiho-app .leiho-nl__unit {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--leiho-muted);
+}
+
+.leiho-app .leiho-nl__unit input {
+	width: 90px;
+}
+
+.leiho-app .leiho-nl__colors {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 190px, 1fr ) );
+	gap: 8px;
+	max-width: 560px;
+}
+
+.leiho-app .leiho-nl__color {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px 6px 6px;
+	border: 1px solid var(--leiho-line);
+	border-radius: 8px;
+	color: var(--leiho-ink);
+	font-size: var(--leiho-text-base, 14px);
+	cursor: pointer;
+}
+
+.leiho-app .leiho-nl__color input[type="color"] {
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid var(--leiho-line-strong);
+	border-radius: 6px;
+	background: none;
+	cursor: pointer;
+}
+
+.leiho-app .leiho-nl__color input[type="color"]::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.leiho-app .leiho-nl__color input[type="color"]::-webkit-color-swatch {
+	border: 0;
+	border-radius: 5px;
+}
+
+.leiho-app .leiho-nl__more > summary .leiho-muted,
+.leiho-app .leiho-nl__import > summary .leiho-muted {
+	font-size: var(--leiho-text-sm, 13px);
+}
+
+.leiho-app .leiho-nl__settings .leiho-acc + .leiho-acc {
+	margin-top: 10px;
+}
+
+.leiho-app .leiho-nl__subshead {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 36px 0 12px;
+}
+
+.leiho-app .leiho-nl__subshead .leiho-heading {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.leiho-app .leiho-nl__count {
+	min-width: 18px;
+	padding: 0 7px;
+	border-radius: 9px;
+	background: var(--leiho-input);
+	color: var(--leiho-muted);
+	font-size: var(--leiho-text-2xs, 11px);
+	line-height: 18px;
+	letter-spacing: 0;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.leiho-app .leiho-nl__import {
+	margin-bottom: 12px;
+}
+
+.leiho-app .leiho-nl__subs .leiho-table td {
+	vertical-align: middle;
+}
+
+.leiho-app .leiho-nl__email {
+	color: var(--leiho-ink);
+	word-break: break-all;
+}
+
+.leiho-app .leiho-nl__nowrap {
+	white-space: nowrap;
+}
+
+.leiho-app .leiho-nl__end {
+	text-align: end;
+}
+
+@media ( max-width: 782px ) {
+	.leiho-app .leiho-nl__subs .leiho-table th:nth-child(3),
+	.leiho-app .leiho-nl__subs .leiho-table td:nth-child(3) {
+		display: none;
+	}
+}
+
+.leiho-app .leiho-nl .leiho-row__label {
+	color: var(--leiho-ink);
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.leiho-app .leiho-nl .leiho-form-section > .leiho-help {
+	margin: 0 0 12px;
+}
+
+.leiho-app .leiho-nl__more > .leiho-acc__body,
+.leiho-app .leiho-nl__import > .leiho-acc__body {
+	padding: 4px 32px 16px;
+}
+
+@media ( max-width: 782px ) {
+	.leiho-app .leiho-nl__more > .leiho-acc__body,
+	.leiho-app .leiho-nl__import > .leiho-acc__body {
+		padding: 4px 18px 16px;
+	}
+}

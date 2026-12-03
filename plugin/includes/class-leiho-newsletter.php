@@ -448,6 +448,34 @@ class Leiho_Newsletter {
 	}
 
 	/**
+	 * Inscrits confirmés et en attente, pour la liste de l'écran.
+	 *
+	 * @param int $limit Nombre.
+	 * @return array<int,array{id:int,email:string,date:string,pending:bool}>
+	 */
+	public static function subscribers_all( $limit = 500 ) {
+		$out = array();
+		foreach ( get_posts(
+			array(
+				'post_type'      => self::POST_TYPE,
+				'post_status'    => array( 'private', 'pending' ),
+				'posts_per_page' => $limit,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'no_found_rows'  => true,
+			)
+		) as $p ) {
+			$out[] = array(
+				'id'      => (int) $p->ID,
+				'email'   => (string) $p->post_title,
+				'date'    => (string) $p->post_date,
+				'pending' => 'pending' === $p->post_status,
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Tous les inscrits, du plus ancien au plus récent.
 	 *
 	 * @return int[]
@@ -1634,23 +1662,55 @@ class Leiho_Newsletter {
 	}
 
 	/**
-	 * Onglet Newsletter.
+	 * Onglet Newsletter : état, les quatre e-mails (aperçu et test),
+	 * derniers envois, réglages par thème, abonnés.
 	 *
 	 * @return void
 	 */
 	public static function render_admin() {
-		$s      = self::settings();
-		$manage = Leiho_Roles::can( 'manage_forms' );
-		$count  = self::count();
-		$next   = wp_next_scheduled( self::HOOK_RECAP );
-		$notice = get_transient( 'leiho_nl_notice_' . get_current_user_id() );
+		$s       = self::settings();
+		$manage  = Leiho_Roles::can( 'manage_forms' );
+		$count   = self::count();
+		$pending = self::count_pending();
+		$next    = wp_next_scheduled( self::HOOK_RECAP );
+		$notice  = get_transient( 'leiho_nl_notice_' . get_current_user_id() );
 		delete_transient( 'leiho_nl_notice_' . get_current_user_id() );
-		$days   = array( __( 'Sunday', 'leiho' ), __( 'Monday', 'leiho' ), __( 'Tuesday', 'leiho' ), __( 'Wednesday', 'leiho' ), __( 'Thursday', 'leiho' ), __( 'Friday', 'leiho' ), __( 'Saturday', 'leiho' ) );
-		$forms  = Leiho_Forms::config()['forms'];
-		$prev   = static function ( $kind ) {
+		$days    = array( __( 'Sunday', 'leiho' ), __( 'Monday', 'leiho' ), __( 'Tuesday', 'leiho' ), __( 'Wednesday', 'leiho' ), __( 'Thursday', 'leiho' ), __( 'Friday', 'leiho' ), __( 'Saturday', 'leiho' ) );
+		$forms   = Leiho_Forms::config()['forms'];
+		$me      = wp_get_current_user()->user_email;
+		$prev    = static function ( $kind ) {
 			return wp_nonce_url( admin_url( 'admin-post.php?action=leiho_newsletter_preview&kind=' . $kind ), 'leiho_newsletter_preview' );
 		};
+		$sent = 0;
+		foreach ( self::campaigns() as $c ) {
+			$sent += 'test' === $c['kind'] ? 0 : (int) $c['sent'];
+		}
+		$when = sprintf(
+			/* translators: 1: day of the week, 2: time. */
+			__( 'Every %1$s at %2$s, when there is something new.', 'leiho' ),
+			function_exists( 'mb_strtolower' ) ? mb_strtolower( $days[ (int) $s['recap_day'] ] ) : strtolower( $days[ (int) $s['recap_day'] ] ),
+			sprintf( '%02d:00', (int) $s['recap_hour'] )
+		);
+		$mails = array(
+			'recap'   => array(
+				'title' => __( 'Weekly recap', 'leiho' ),
+				'when'  => $s['recap_on'] ? $when : __( 'Off: turn it on in the settings below.', 'leiho' ),
+			),
+			'post'    => array(
+				'title' => __( 'New article', 'leiho' ),
+				'when'  => __( 'When you switch on "Send to subscribers" while publishing.', 'leiho' ),
+			),
+			'optin'   => array(
+				'title' => __( 'Confirmation request', 'leiho' ),
+				'when'  => $s['double_optin'] ? __( 'Right after someone subscribes, to check the address.', 'leiho' ) : __( 'Not sent: double opt-in is off.', 'leiho' ),
+			),
+			'welcome' => array(
+				'title' => __( 'Welcome', 'leiho' ),
+				'when'  => __( 'Once the address is confirmed.', 'leiho' ),
+			),
+		);
 		?>
+		<div class="leiho-nl">
 		<?php if ( is_array( $notice ) ) : ?>
 			<div class="leiho-notice leiho-notice--<?php echo $notice['ok'] ? 'ok' : 'error'; ?>" role="<?php echo $notice['ok'] ? 'status' : 'alert'; ?>">
 				<span class="leiho-dot leiho-dot--<?php echo $notice['ok'] ? 'ok' : 'error'; ?>"></span>
@@ -1658,54 +1718,67 @@ class Leiho_Newsletter {
 			</div>
 		<?php endif; ?>
 
-		<div class="leiho-card leiho-mailsum">
-			<div class="leiho-mailsum__status">
-				<span class="leiho-dot leiho-dot--<?php echo $s['on'] ? 'ok' : 'warn'; ?>" aria-hidden="true"></span>
-				<div>
-					<strong>
-						<?php
-						if ( ! $s['on'] ) {
-							esc_html_e( 'The newsletter is off: subscriptions are collected, nothing is sent.', 'leiho' );
-						} elseif ( $next ) {
-							/* translators: %s: date and time. */
-							echo esc_html( sprintf( __( 'Next recap: %s.', 'leiho' ), wp_date( 'l j F, G:i', $next ) ) );
-						} else {
-							esc_html_e( 'The weekly recap is off. Articles are sent when you tick the box in the editor.', 'leiho' );
-						}
-						?>
-					</strong>
-					<p class="leiho-muted"><?php esc_html_e( 'A recap with no new article, no upcoming event and nothing new is not sent.', 'leiho' ); ?></p>
-				</div>
+		<section class="leiho-card leiho-nl__status">
+			<div class="leiho-nl__state">
+				<?php if ( $s['on'] ) : ?>
+					<span class="leiho-pill leiho-pill--ok"><?php esc_html_e( 'Sending is on', 'leiho' ); ?></span>
+				<?php else : ?>
+					<span class="leiho-pill leiho-pill--warn"><?php esc_html_e( 'Sending is off', 'leiho' ); ?></span>
+				<?php endif; ?>
+				<p>
+					<?php
+					if ( ! $s['on'] ) {
+						esc_html_e( 'New subscribers are collected, but no newsletter leaves. Send yourself the tests below, then turn sending on in the settings.', 'leiho' );
+					} elseif ( $s['recap_on'] && $next ) {
+						/* translators: %s: date and time. */
+						echo esc_html( sprintf( __( 'Next recap: %s. It is skipped if there is nothing new.', 'leiho' ), wp_date( 'l j F, G:i', $next ) ) );
+					} else {
+						esc_html_e( 'No weekly recap. An article is sent when you switch on "Send to subscribers" while publishing it.', 'leiho' );
+					}
+					?>
+				</p>
 			</div>
-			<dl class="leiho-mailsum__stats">
+			<dl class="leiho-nl__stats">
 				<div><dt><?php esc_html_e( 'Subscribers', 'leiho' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $count ) ); ?></dd></div>
-				<div><dt><?php esc_html_e( 'Waiting for confirmation', 'leiho' ); ?></dt><dd><?php echo esc_html( number_format_i18n( self::count_pending() ) ); ?></dd></div>
-				<?php $sent = 0; foreach ( self::campaigns() as $c ) { $sent += 'test' === $c['kind'] ? 0 : (int) $c['sent']; } ?>
+				<div><dt><?php esc_html_e( 'Waiting for confirmation', 'leiho' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $pending ) ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'E-mails sent', 'leiho' ); ?></dt><dd><?php echo esc_html( number_format_i18n( $sent ) ); ?></dd></div>
 			</dl>
-			<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0">
-				<a class="leiho-btn leiho-btn--quiet leiho-btn--small" target="_blank" rel="noopener" href="<?php echo esc_url( $prev( 'recap' ) ); ?>"><?php esc_html_e( 'Preview the recap', 'leiho' ); ?></a>
-				<a class="leiho-btn leiho-btn--quiet leiho-btn--small" target="_blank" rel="noopener" href="<?php echo esc_url( $prev( 'post' ) ); ?>"><?php esc_html_e( 'Preview the article e-mail', 'leiho' ); ?></a>
-				<a class="leiho-btn leiho-btn--quiet leiho-btn--small" target="_blank" rel="noopener" href="<?php echo esc_url( $prev( 'optin' ) ); ?>"><?php esc_html_e( 'Preview the confirmation request', 'leiho' ); ?></a>
-				<a class="leiho-btn leiho-btn--quiet leiho-btn--small" target="_blank" rel="noopener" href="<?php echo esc_url( $prev( 'welcome' ) ); ?>"><?php esc_html_e( 'Preview the welcome e-mail', 'leiho' ); ?></a>
+		</section>
+
+		<h2 class="leiho-heading"><?php esc_html_e( 'The e-mails', 'leiho' ); ?></h2>
+		<?php if ( $manage ) : ?>
+			<p class="leiho-help leiho-nl__intro">
+				<?php
+				/* translators: %s: e-mail address of the current user. */
+				echo esc_html( sprintf( __( 'Preview opens the e-mail in a new tab. "Send me a test" sends it to your own address (%s) only.', 'leiho' ), $me ) );
+				?>
 			</p>
-			<?php if ( $manage ) : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;flex-wrap:wrap;gap:8px;margin:0">
-					<input type="hidden" name="action" value="leiho_newsletter_test">
-					<?php wp_nonce_field( 'leiho_newsletter_test' ); ?>
-					<button type="submit" name="kind" value="recap" class="leiho-btn leiho-btn--quiet leiho-btn--small"><?php esc_html_e( 'Send me the recap', 'leiho' ); ?></button>
-					<button type="submit" name="kind" value="post" class="leiho-btn leiho-btn--quiet leiho-btn--small"><?php esc_html_e( 'Send me the article e-mail', 'leiho' ); ?></button>
-					<button type="submit" name="kind" value="optin" class="leiho-btn leiho-btn--quiet leiho-btn--small"><?php esc_html_e( 'Send me the confirmation request', 'leiho' ); ?></button>
-					<button type="submit" name="kind" value="welcome" class="leiho-btn leiho-btn--quiet leiho-btn--small"><?php esc_html_e( 'Send me the welcome e-mail', 'leiho' ); ?></button>
-				</form>
-				<?php if ( $s['on'] && $count ) : ?>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( sprintf( /* translators: %d: number of subscribers. */ _n( 'Send this week\'s recap to %d subscriber now?', 'Send this week\'s recap to %d subscribers now?', $count, 'leiho' ), $count ) ) ); ?>)" style="margin:0">
-						<input type="hidden" name="action" value="leiho_newsletter_send_recap">
-						<?php wp_nonce_field( 'leiho_newsletter_send_recap' ); ?>
-						<button type="submit" class="leiho-btn leiho-btn--small"><?php esc_html_e( 'Send the recap now', 'leiho' ); ?></button>
-					</form>
-				<?php endif; ?>
-			<?php endif; ?>
+		<?php endif; ?>
+		<div class="leiho-nl__mails">
+			<?php foreach ( $mails as $kind => $mail ) : ?>
+				<article class="leiho-nl__mail">
+					<h3><?php echo esc_html( $mail['title'] ); ?></h3>
+					<p><?php echo esc_html( $mail['when'] ); ?></p>
+					<div class="leiho-nl__actions">
+						<a class="leiho-btn leiho-btn--quiet leiho-btn--small" target="_blank" rel="noopener" href="<?php echo esc_url( $prev( $kind ) ); ?>"><?php esc_html_e( 'Preview', 'leiho' ); ?></a>
+						<?php if ( $manage ) : ?>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+								<input type="hidden" name="action" value="leiho_newsletter_test">
+								<input type="hidden" name="kind" value="<?php echo esc_attr( $kind ); ?>">
+								<?php wp_nonce_field( 'leiho_newsletter_test' ); ?>
+								<button type="submit" class="leiho-btn leiho-btn--quiet leiho-btn--small"><?php esc_html_e( 'Send me a test', 'leiho' ); ?></button>
+							</form>
+							<?php if ( 'recap' === $kind && $s['on'] && $count ) : ?>
+								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( sprintf( /* translators: %d: number of subscribers. */ _n( 'Send this week\'s recap to %d subscriber now?', 'Send this week\'s recap to %d subscribers now?', $count, 'leiho' ), $count ) ) ); ?>)">
+									<input type="hidden" name="action" value="leiho_newsletter_send_recap">
+									<?php wp_nonce_field( 'leiho_newsletter_send_recap' ); ?>
+									<button type="submit" class="leiho-btn leiho-btn--small"><?php esc_html_e( 'Send the recap now', 'leiho' ); ?></button>
+								</form>
+							<?php endif; ?>
+						<?php endif; ?>
+					</div>
+				</article>
+			<?php endforeach; ?>
 		</div>
 
 		<?php $campaigns = array_reverse( array_filter( self::campaigns(), static function ( $c ) { return 'test' !== $c['kind']; } ) ); ?>
@@ -1713,12 +1786,19 @@ class Leiho_Newsletter {
 			<h2 class="leiho-heading"><?php esc_html_e( 'Last sends', 'leiho' ); ?></h2>
 			<div class="leiho-card leiho-card--flush">
 				<table class="leiho-table">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Date', 'leiho' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'E-mail', 'leiho' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Status', 'leiho' ); ?></th>
+						</tr>
+					</thead>
 					<tbody>
 						<?php foreach ( array_slice( $campaigns, 0, 10 ) as $c ) : ?>
 							<tr>
-								<td><?php echo esc_html( wp_date( 'j M, G:i', (int) $c['created'] ) ); ?></td>
-								<td><?php echo esc_html( 'recap' === $c['kind'] ? __( 'Recap', 'leiho' ) : __( 'Article', 'leiho' ) ); ?> · <?php echo esc_html( $c['subject'] ); ?></td>
-								<td>
+								<td class="leiho-nl__nowrap"><?php echo esc_html( wp_date( 'j M, G:i', (int) $c['created'] ) ); ?></td>
+								<td><span class="leiho-pill"><?php echo esc_html( 'recap' === $c['kind'] ? __( 'Recap', 'leiho' ) : __( 'Article', 'leiho' ) ); ?></span> <?php echo esc_html( $c['subject'] ); ?></td>
+								<td class="leiho-nl__nowrap">
 									<?php
 									if ( empty( $c['done'] ) ) {
 										/* translators: 1: e-mails sent, 2: total. */
@@ -1741,116 +1821,199 @@ class Leiho_Newsletter {
 		<?php endif; ?>
 
 		<?php if ( $manage ) : ?>
+			<?php
+			$row = static function ( $label, $html, $help = '', $for = '' ) {
+				echo '<div class="leiho-row">'
+					. ( '' !== $for ? '<label for="' . esc_attr( $for ) . '">' . esc_html( $label ) . '</label>' : '<span class="leiho-row__label">' . esc_html( $label ) . '</span>' )
+					. '<div>' . $html . ( '' !== $help ? '<span class="leiho-help">' . esc_html( $help ) . '</span>' : '' ) . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Champs construits et échappés ci-dessous.
+			};
+			$input = static function ( $key, $value, $type = 'text', $placeholder = '' ) {
+				return '<input type="' . esc_attr( $type ) . '" id="leiho_nl_' . esc_attr( $key ) . '" name="leiho_newsletter[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $value ) . '"' . ( '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : '' ) . '>';
+			};
+			$area = static function ( $key, $value, $placeholder = '' ) {
+				return '<textarea id="leiho_nl_' . esc_attr( $key ) . '" name="leiho_newsletter[' . esc_attr( $key ) . ']" rows="3"' . ( '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>';
+			};
+			$switch = static function ( $key, $on, $label ) {
+				return '<label class="leiho-switch"><input type="checkbox" id="leiho_nl_' . esc_attr( $key ) . '" name="leiho_newsletter[' . esc_attr( $key ) . ']" value="1" ' . checked( $on, true, false ) . '> ' . esc_html( $label ) . '</label>';
+			};
+			$color = static function ( $key, $value, $label ) {
+				return '<label class="leiho-nl__color"><input type="color" name="leiho_newsletter[' . esc_attr( $key ) . ']" value="' . esc_attr( strtolower( (string) $value ) ) . '"> <span>' . esc_html( $label ) . '</span></label>';
+			};
+			?>
 			<h2 class="leiho-heading"><?php esc_html_e( 'Settings', 'leiho' ); ?></h2>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="leiho-card">
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="leiho-nl__settings">
 				<input type="hidden" name="action" value="leiho_newsletter_save">
 				<?php wp_nonce_field( 'leiho_newsletter_save' ); ?>
-				<?php
-				$row = static function ( $label, $html, $help = '', $for = '' ) {
-					echo '<div class="leiho-row">' . ( '' !== $for ? '<label for="' . esc_attr( $for ) . '">' . esc_html( $label ) . '</label>' : '<span class="leiho-row__label">' . esc_html( $label ) . '</span>' ) . '<div class="leiho-checks">' . $html . ( '' !== $help ? '<span class="leiho-help">' . esc_html( $help ) . '</span>' : '' ) . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Champs échappés ci-dessous.
-				};
-				$input = static function ( $key, $value, $type = 'text' ) {
-					return '<input type="' . esc_attr( $type ) . '" id="leiho_nl_' . esc_attr( $key ) . '" name="leiho_newsletter[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $value ) . '" class="regular-text">';
-				};
-				$area = static function ( $key, $value ) {
-					return '<textarea id="leiho_nl_' . esc_attr( $key ) . '" name="leiho_newsletter[' . esc_attr( $key ) . ']" rows="3" class="large-text">' . esc_textarea( (string) $value ) . '</textarea>';
-				};
-				$check = static function ( $key, $on, $label ) {
-					return '<label class="leiho-inline-check"><input type="checkbox" name="leiho_newsletter[' . esc_attr( $key ) . ']" value="1" ' . checked( $on, true, false ) . '> ' . esc_html( $label ) . '</label>';
-				};
 
-				$row( __( 'Newsletter', 'leiho' ), $check( 'on', $s['on'], __( 'Send e-mails to subscribers', 'leiho' ) ), __( 'Off: subscriptions are still collected.', 'leiho' ) );
+				<section class="leiho-form-section">
+					<h2><?php esc_html_e( 'Sending', 'leiho' ); ?></h2>
+					<p class="leiho-help"><?php esc_html_e( 'Who receives the newsletter, and what is sent.', 'leiho' ); ?></p>
+					<?php
+					$row( __( 'Newsletter', 'leiho' ), $switch( 'on', $s['on'], __( 'Send e-mails to subscribers', 'leiho' ) ), __( 'Off: people can still subscribe, nothing is sent to them.', 'leiho' ), 'leiho_nl_on' );
+					$row( __( 'Confirmation', 'leiho' ), $switch( 'double_optin', $s['double_optin'], __( 'Ask new subscribers to confirm their address', 'leiho' ) ), __( 'Recommended. Only confirmed addresses receive the newsletter; the others are deleted after 7 days.', 'leiho' ), 'leiho_nl_double_optin' );
 
-				$options = '';
-				foreach ( $forms as $form ) {
-					$options .= '<option value="' . esc_attr( $form['id'] ) . '" ' . selected( $s['form'], $form['id'], false ) . '>' . esc_html( $form['label'] . ' (' . $form['id'] . ')' ) . '</option>';
-				}
-				if ( ! isset( $forms[ $s['form'] ] ) ) {
-					$options .= '<option value="' . esc_attr( $s['form'] ) . '" selected>' . esc_html( $s['form'] ) . '</option>';
-				}
-				$row( __( 'Double opt-in', 'leiho' ), $check( 'double_optin', $s['double_optin'], __( 'Ask new subscribers to confirm their address by e-mail', 'leiho' ) ), __( 'Recommended: only confirmed addresses receive the newsletter; the others are deleted after 7 days. A welcome e-mail follows the confirmation.', 'leiho' ) );
-				$row( __( 'Subscription form', 'leiho' ), '<select id="leiho_nl_form" name="leiho_newsletter[form]">' . $options . '</select>', __( 'Each message received by this form adds its e-mail address to the list.', 'leiho' ), 'leiho_nl_form' );
-
-				$types = '';
-				foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type ) {
-					if ( 'attachment' === $type->name ) {
-						continue;
+					$options = '';
+					foreach ( $forms as $form ) {
+						$options .= '<option value="' . esc_attr( $form['id'] ) . '" ' . selected( $s['form'], $form['id'], false ) . '>' . esc_html( $form['label'] ) . '</option>';
 					}
-					$types .= '<label class="leiho-inline-check"><input type="checkbox" name="leiho_newsletter[post_types][]" value="' . esc_attr( $type->name ) . '" ' . checked( in_array( $type->name, (array) $s['post_types'], true ), true, false ) . '> ' . esc_html( $type->labels->name ) . '</label>';
-				}
-				$row( __( 'Content sent', 'leiho' ), $types, __( 'These entries get a "Send to subscribers" switch in the editor and appear in the recap.', 'leiho' ) );
-				$row( __( 'Delay after publishing', 'leiho' ), $input( 'delay', $s['delay'], 'number' ), __( 'Minutes, so the site is rebuilt before the e-mail leaves.', 'leiho' ), 'leiho_nl_delay' );
+					if ( ! isset( $forms[ $s['form'] ] ) ) {
+						$options .= '<option value="' . esc_attr( $s['form'] ) . '" selected>' . esc_html( $s['form'] ) . '</option>';
+					}
+					$row( __( 'Subscription form', 'leiho' ), '<select id="leiho_nl_form" name="leiho_newsletter[form]">' . $options . '</select>', __( 'The form on your site where people enter their e-mail address.', 'leiho' ), 'leiho_nl_form' );
 
-				$day = '<select name="leiho_newsletter[recap_day]">';
-				foreach ( $days as $i => $name ) {
-					$day .= '<option value="' . (int) $i . '" ' . selected( (int) $s['recap_day'], $i, false ) . '>' . esc_html( $name ) . '</option>';
-				}
-				$day .= '</select> <select name="leiho_newsletter[recap_hour]">';
-				for ( $h = 0; $h < 24; $h++ ) {
-					$day .= '<option value="' . (int) $h . '" ' . selected( (int) $s['recap_hour'], $h, false ) . '>' . esc_html( sprintf( '%02d:00', $h ) ) . '</option>';
-				}
-				$day .= '</select>';
-				$row( __( 'Weekly recap', 'leiho' ), $check( 'recap_on', $s['recap_on'], __( 'Send the recap of the week', 'leiho' ) ) . $day );
-				$row( __( 'Recap introduction', 'leiho' ), $area( 'intro', $s['intro'] ), '', 'leiho_nl_intro' );
-				$row( __( 'What is new', 'leiho' ), $input( 'news_title', $s['news_title'] ) . $area( 'news_text', $s['news_text'] ) . $input( 'news_url', $s['news_url'], 'url' ) . $input( 'news_button', $s['news_button'] ), __( 'Title, text, link and button. Shown in the next recap only, then cleared.', 'leiho' ), 'leiho_nl_news_title' );
-				$row( __( 'Short name', 'leiho' ), $input( 'name', $s['name'] ), __( 'Used in the e-mails ("This week at …"). Empty: the site name.', 'leiho' ), 'leiho_nl_name' );
-				$row( __( 'Signature', 'leiho' ), $input( 'signature', $s['signature'] ), '', 'leiho_nl_signature' );
-				$row( __( 'Footer', 'leiho' ), $area( 'footer', $s['footer'] ), __( 'Name and postal address of the sender.', 'leiho' ), 'leiho_nl_footer' );
-				$row( __( 'Logo', 'leiho' ), $input( 'logo', $s['logo'], 'url' ) . $input( 'logo_light', $s['logo_light'], 'url' ), __( 'Image addresses: the logo on a light background, then the logo on a dark background.', 'leiho' ), 'leiho_nl_logo' );
-				$row( __( 'Colors', 'leiho' ), $input( 'accent', $s['accent'] ) . $input( 'ink', $s['ink'] ) . $input( 'paper', $s['paper'] ) . $input( 'page', $s['page'] ), __( 'Accent, text, card and background (#RRGGBB).', 'leiho' ), 'leiho_nl_accent' );
-				$row( __( 'Fonts', 'leiho' ), $input( 'title_font', $s['title_font'] ) . $input( 'title_font_url', $s['title_font_url'], 'url' ) . $input( 'text_font', $s['text_font'] ), __( 'Title font, its .woff2 file (optional, shown by Apple Mail), text font.', 'leiho' ), 'leiho_nl_title_font' );
-				$row( __( 'E-mails per batch', 'leiho' ), $input( 'batch', $s['batch'], 'number' ), __( 'One batch a minute, to stay within the limits of the sending account.', 'leiho' ), 'leiho_nl_batch' );
-				?>
-				<p><button type="submit" class="leiho-btn"><?php esc_html_e( 'Save', 'leiho' ); ?></button></p>
+					$types = '';
+					foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type ) {
+						if ( 'attachment' === $type->name ) {
+							continue;
+						}
+						$types .= '<label><input type="checkbox" name="leiho_newsletter[post_types][]" value="' . esc_attr( $type->name ) . '" ' . checked( in_array( $type->name, (array) $s['post_types'], true ), true, false ) . '> ' . esc_html( $type->labels->name ) . '</label>';
+					}
+					$row( __( 'Content to share', 'leiho' ), '<div class="leiho-checks">' . $types . '</div>', __( 'These get a "Send to subscribers" switch when you edit them, and appear in the weekly recap.', 'leiho' ) );
+					$row( __( 'Wait after publishing', 'leiho' ), '<span class="leiho-nl__unit">' . $input( 'delay', $s['delay'], 'number' ) . ' ' . esc_html__( 'minutes', 'leiho' ) . '</span>', __( 'Leaves time for the site to update before the e-mail goes out, so links work.', 'leiho' ), 'leiho_nl_delay' );
+					?>
+				</section>
+
+				<section class="leiho-form-section">
+					<h2><?php esc_html_e( 'Weekly recap', 'leiho' ); ?></h2>
+					<p class="leiho-help"><?php esc_html_e( 'One e-mail a week with the new articles, the upcoming events and your news. Skipped when there is nothing new.', 'leiho' ); ?></p>
+					<?php
+					$day = '<select name="leiho_newsletter[recap_day]" aria-label="' . esc_attr__( 'Day', 'leiho' ) . '">';
+					foreach ( $days as $i => $name ) {
+						$day .= '<option value="' . (int) $i . '" ' . selected( (int) $s['recap_day'], $i, false ) . '>' . esc_html( $name ) . '</option>';
+					}
+					$day .= '</select><select name="leiho_newsletter[recap_hour]" aria-label="' . esc_attr__( 'Time', 'leiho' ) . '">';
+					for ( $h = 0; $h < 24; $h++ ) {
+						$day .= '<option value="' . (int) $h . '" ' . selected( (int) $s['recap_hour'], $h, false ) . '>' . esc_html( sprintf( '%02d:00', $h ) ) . '</option>';
+					}
+					$day .= '</select>';
+					$row( __( 'Recap', 'leiho' ), $switch( 'recap_on', $s['recap_on'], __( 'Send the weekly recap', 'leiho' ) ), '', 'leiho_nl_recap_on' );
+					$row( __( 'Day and time', 'leiho' ), '<div class="leiho-nl__inline">' . $day . '</div>' );
+					$row( __( 'Opening words', 'leiho' ), $area( 'intro', $s['intro'] ), __( 'The short text at the top of every recap.', 'leiho' ), 'leiho_nl_intro' );
+					?>
+				</section>
+
+				<section class="leiho-form-section">
+					<h2><?php esc_html_e( 'News in the next recap', 'leiho' ); ?></h2>
+					<p class="leiho-help"><?php esc_html_e( 'Optional. A highlighted block shown once, in the next recap only, then cleared. Leave the title empty to show nothing.', 'leiho' ); ?></p>
+					<?php
+					$row( __( 'Title', 'leiho' ), $input( 'news_title', $s['news_title'], 'text', __( 'e.g. Registrations are open', 'leiho' ) ), '', 'leiho_nl_news_title' );
+					$row( __( 'Text', 'leiho' ), $area( 'news_text', $s['news_text'] ), '', 'leiho_nl_news_text' );
+					$row( __( 'Link', 'leiho' ), $input( 'news_url', $s['news_url'], 'url', 'https://' ), __( 'Optional: the page the button leads to.', 'leiho' ), 'leiho_nl_news_url' );
+					$row( __( 'Button text', 'leiho' ), $input( 'news_button', $s['news_button'], 'text', __( 'Read more', 'leiho' ) ), '', 'leiho_nl_news_button' );
+					?>
+				</section>
+
+				<details class="leiho-acc leiho-nl__more">
+					<summary><span class="leiho-acc__title"><strong><?php esc_html_e( 'Look of the e-mails', 'leiho' ); ?></strong></span><span class="leiho-muted"><?php esc_html_e( 'Name, signature, logo, colors, fonts', 'leiho' ); ?></span></summary>
+					<div class="leiho-acc__body">
+						<?php
+						$row( __( 'Name in the e-mails', 'leiho' ), $input( 'name', $s['name'], 'text', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ), __( 'A short name, as in "This week at …". Empty: the site name.', 'leiho' ), 'leiho_nl_name' );
+						$row( __( 'Signature', 'leiho' ), $input( 'signature', $s['signature'], 'text', __( 'The team', 'leiho' ) ), __( 'Shown at the end of each e-mail.', 'leiho' ), 'leiho_nl_signature' );
+						$row( __( 'Footer', 'leiho' ), $area( 'footer', $s['footer'] ), __( 'Your name and postal address: the law asks for them in every newsletter.', 'leiho' ), 'leiho_nl_footer' );
+						$row( __( 'Logo', 'leiho' ), $input( 'logo', $s['logo'], 'url', 'https://' ), __( 'Address of the image, on a light background (top of the e-mail).', 'leiho' ), 'leiho_nl_logo' );
+						$row( __( 'Light logo', 'leiho' ), $input( 'logo_light', $s['logo_light'], 'url', 'https://' ), __( 'Optional: a white version, for the dark footer.', 'leiho' ), 'leiho_nl_logo_light' );
+						$row(
+							__( 'Colors', 'leiho' ),
+							'<div class="leiho-nl__colors">' . $color( 'accent', $s['accent'], __( 'Buttons and links', 'leiho' ) ) . $color( 'ink', $s['ink'], __( 'Text', 'leiho' ) ) . $color( 'paper', $s['paper'], __( 'E-mail card', 'leiho' ) ) . $color( 'page', $s['page'], __( 'Background', 'leiho' ) ) . '</div>'
+						);
+						$row( __( 'Title font', 'leiho' ), $input( 'title_font', $s['title_font'] ), __( 'Font name, then fallbacks, separated by commas.', 'leiho' ), 'leiho_nl_title_font' );
+						$row( __( 'Title font file', 'leiho' ), $input( 'title_font_url', $s['title_font_url'], 'url', 'https://…/font.woff2' ), __( 'Optional .woff2 file. Only some mail apps (Apple Mail) use it; the others show the fallback.', 'leiho' ), 'leiho_nl_title_font_url' );
+						$row( __( 'Text font', 'leiho' ), $input( 'text_font', $s['text_font'] ), '', 'leiho_nl_text_font' );
+						?>
+					</div>
+				</details>
+
+				<details class="leiho-acc leiho-nl__more">
+					<summary><span class="leiho-acc__title"><strong><?php esc_html_e( 'Advanced', 'leiho' ); ?></strong></span><span class="leiho-muted"><?php esc_html_e( 'Sending pace', 'leiho' ); ?></span></summary>
+					<div class="leiho-acc__body">
+						<?php $row( __( 'E-mails per minute', 'leiho' ), $input( 'batch', $s['batch'], 'number' ), __( 'E-mails leave in small batches, one a minute, so the sending account (Gmail, for instance) does not block them.', 'leiho' ), 'leiho_nl_batch' ); ?>
+					</div>
+				</details>
+
+				<div class="leiho-savebar">
+					<span class="leiho-muted"><?php esc_html_e( 'Changes apply to the next e-mails.', 'leiho' ); ?></span>
+					<button type="submit" class="leiho-btn"><?php esc_html_e( 'Save', 'leiho' ); ?></button>
+				</div>
 			</form>
 		<?php endif; ?>
 
-		<h2 class="leiho-heading"><?php esc_html_e( 'Subscribers', 'leiho' ); ?></h2>
+		<?php $subs = self::subscribers_all( 500 ); ?>
+		<div class="leiho-nl__subshead">
+			<h2 class="leiho-heading">
+				<?php esc_html_e( 'Subscribers', 'leiho' ); ?>
+				<?php if ( $subs ) : ?>
+					<span class="leiho-nl__count"><?php echo esc_html( number_format_i18n( $count ) ); ?></span>
+				<?php endif; ?>
+			</h2>
+			<?php if ( $manage && $subs ) : ?>
+				<a class="leiho-btn leiho-btn--quiet leiho-btn--small" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=leiho_newsletter_export' ), 'leiho_newsletter_export' ) ); ?>"><?php esc_html_e( 'Export (CSV)', 'leiho' ); ?></a>
+			<?php endif; ?>
+		</div>
 		<?php if ( $manage ) : ?>
-			<details class="leiho-acc">
-				<summary><span class="leiho-acc__title"><strong><?php esc_html_e( 'Import or export', 'leiho' ); ?></strong></span></summary>
+			<details class="leiho-acc leiho-nl__import">
+				<summary><span class="leiho-acc__title"><strong><?php esc_html_e( 'Add subscribers', 'leiho' ); ?></strong></span><span class="leiho-muted"><?php esc_html_e( 'From a file or by pasting addresses', 'leiho' ); ?></span></summary>
 				<div class="leiho-acc__body">
 					<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="leiho_newsletter_import">
 						<?php wp_nonce_field( 'leiho_newsletter_import' ); ?>
 						<div class="leiho-row">
-							<label for="leiho_csv"><?php esc_html_e( 'CSV file', 'leiho' ); ?></label>
-							<div class="leiho-checks">
+							<label for="leiho_csv"><?php esc_html_e( 'File', 'leiho' ); ?></label>
+							<div>
 								<input type="file" id="leiho_csv" name="leiho_csv" accept=".csv,.txt,text/csv,text/plain">
-								<span class="leiho-help"><?php esc_html_e( 'Any CSV (Excel, Google Sheets, another newsletter tool): the e-mail address is found on each line, whatever the column. 2 MB at most.', 'leiho' ); ?></span>
+								<span class="leiho-help"><?php esc_html_e( 'A CSV from Excel, Google Sheets or another newsletter tool. The e-mail address is found on each line, whatever the column. 2 MB at most.', 'leiho' ); ?></span>
 							</div>
 						</div>
 						<div class="leiho-row">
 							<label for="leiho_paste"><?php esc_html_e( 'Or paste addresses', 'leiho' ); ?></label>
-							<div class="leiho-checks"><textarea id="leiho_paste" name="leiho_paste" rows="4" class="large-text" placeholder="ada@example.org"></textarea></div>
+							<div>
+								<textarea id="leiho_paste" name="leiho_paste" rows="4" placeholder="<?php echo esc_attr( "ada@example.org\ngrace@example.org" ); ?>"></textarea>
+								<span class="leiho-help"><?php esc_html_e( 'One per line.', 'leiho' ); ?></span>
+							</div>
 						</div>
 						<div class="leiho-row">
 							<span class="leiho-row__label"><?php esc_html_e( 'Consent', 'leiho' ); ?></span>
-							<div class="leiho-checks">
-								<label class="leiho-inline-check"><input type="checkbox" name="leiho_consent" value="1" required> <?php esc_html_e( 'These people agreed to receive this newsletter', 'leiho' ); ?></label>
-								<span class="leiho-help"><?php esc_html_e( 'Required by the GDPR. Every e-mail has an unsubscribe link.', 'leiho' ); ?></span>
+							<div>
+								<label class="leiho-switch"><input type="checkbox" name="leiho_consent" value="1" required> <?php esc_html_e( 'These people agreed to receive this newsletter', 'leiho' ); ?></label>
+								<span class="leiho-help"><?php esc_html_e( 'Required by the GDPR. Added addresses count as confirmed; every e-mail has an unsubscribe link.', 'leiho' ); ?></span>
 							</div>
 						</div>
-						<p><button type="submit" class="leiho-btn leiho-btn--small"><?php esc_html_e( 'Import', 'leiho' ); ?></button>
-						<a class="leiho-btn leiho-btn--quiet leiho-btn--small" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=leiho_newsletter_export' ), 'leiho_newsletter_export' ) ); ?>"><?php esc_html_e( 'Export the list (CSV)', 'leiho' ); ?></a></p>
+						<p class="leiho-nl__actions"><button type="submit" class="leiho-btn leiho-btn--small"><?php esc_html_e( 'Add these subscribers', 'leiho' ); ?></button></p>
 					</form>
 				</div>
 			</details>
 		<?php endif; ?>
-		<div class="leiho-card leiho-card--flush">
-			<?php $subs = self::subscribers( 500 ); ?>
+		<div class="leiho-card leiho-card--flush leiho-nl__subs">
 			<?php if ( ! $subs ) : ?>
-				<div class="leiho-empty"><p><?php esc_html_e( 'No subscribers yet.', 'leiho' ); ?></p></div>
+				<div class="leiho-empty">
+					<?php Leiho_Icons::render( 'mail', 32 ); ?>
+					<h3><?php esc_html_e( 'No subscribers yet', 'leiho' ); ?></h3>
+					<p><?php esc_html_e( 'People who sign up on your site appear here. You can also add a list you already have.', 'leiho' ); ?></p>
+				</div>
 			<?php else : ?>
 				<table class="leiho-table">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'E-mail address', 'leiho' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Status', 'leiho' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Since', 'leiho' ); ?></th>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'leiho' ); ?></span></th>
+						</tr>
+					</thead>
 					<tbody>
 						<?php foreach ( $subs as $sub ) : ?>
 							<tr>
-								<td><?php echo esc_html( $sub['email'] ); ?></td>
-								<td><?php echo esc_html( mysql2date( get_option( 'date_format' ), $sub['date'] ) ); ?></td>
+								<td class="leiho-nl__email"><?php echo esc_html( $sub['email'] ); ?></td>
 								<td>
+									<?php if ( $sub['pending'] ) : ?>
+										<span class="leiho-pill leiho-pill--warn"><?php esc_html_e( 'Not confirmed yet', 'leiho' ); ?></span>
+									<?php else : ?>
+										<span class="leiho-pill leiho-pill--ok"><?php esc_html_e( 'Subscribed', 'leiho' ); ?></span>
+									<?php endif; ?>
+								</td>
+								<td class="leiho-nl__nowrap"><?php echo esc_html( mysql2date( get_option( 'date_format' ), $sub['date'] ) ); ?></td>
+								<td class="leiho-nl__end">
 									<?php if ( Leiho_Roles::can( 'delete_messages' ) ) : ?>
-										<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( __( 'Remove this address from the list?', 'leiho' ) ) ); ?>)" style="margin:0">
+										<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm(<?php echo esc_attr( wp_json_encode( __( 'Remove this address from the list?', 'leiho' ) ) ); ?>)">
 											<input type="hidden" name="action" value="leiho_newsletter_remove">
 											<input type="hidden" name="subscriber" value="<?php echo esc_attr( (string) $sub['id'] ); ?>">
 											<?php wp_nonce_field( 'leiho_newsletter_remove_' . $sub['id'] ); ?>
@@ -1863,6 +2026,7 @@ class Leiho_Newsletter {
 					</tbody>
 				</table>
 			<?php endif; ?>
+		</div>
 		</div>
 		<?php
 	}
