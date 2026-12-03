@@ -3364,6 +3364,67 @@
 		);
 	}
 
+	/**
+	 * Émoji affiché en image (Gmail, Outlook…) : son texte, sinon ''.
+	 *
+	 * @param {Element} el Élément <img>.
+	 * @return {string}
+	 */
+	function emojiOfImage( el ) {
+		var text = el.getAttribute( 'data-emoji' ) || el.getAttribute( 'alt' ) || '';
+		return text.length <= 16 && /\p{Extended_Pictographic}/u.test( text ) ? text : '';
+	}
+
+	/**
+	 * Texte brut d'un HTML collé, comme le module « paste » de TinyMCE le
+	 * produit (sauts de ligne pour <br> et les blocs, ligne vide après un
+	 * paragraphe), mais en gardant les émojis affichés en image.
+	 *
+	 * @param {string} html HTML du presse-papiers.
+	 * @return {string|null} null si le collage ne contient aucun émoji en image.
+	 */
+	function pastedTextWithEmoji( html ) {
+		if ( ! html || html.indexOf( '<img' ) === -1 ) {
+			return null;
+		}
+		var doc = new DOMParser().parseFromString( html, 'text/html' );
+		var found = false;
+		Array.prototype.forEach.call( doc.querySelectorAll( 'img' ), function ( el ) {
+			var emoji = emojiOfImage( el );
+			if ( emoji ) {
+				found = true;
+				el.parentNode.replaceChild( doc.createTextNode( emoji ), el );
+			}
+		} );
+		if ( ! found ) {
+			return null;
+		}
+		var blocks = /^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE|PRE|TABLE|TR|SECTION|ARTICLE|HEADER|FOOTER|ADDRESS|DL|DT|DD|FIGURE|FIGCAPTION|HR)$/;
+		var skip = /^(SCRIPT|NOSCRIPT|STYLE|TEMPLATE|TEXTAREA|VIDEO|AUDIO|IFRAME|OBJECT)$/;
+		var text = '';
+		function walk( node ) {
+			if ( 3 === node.nodeType ) {
+				text += node.nodeValue.replace( /\s+/g, ' ' );
+				return;
+			}
+			if ( 1 !== node.nodeType || skip.test( node.nodeName ) ) {
+				return;
+			}
+			if ( 'BR' === node.nodeName ) {
+				text += '\n';
+				return;
+			}
+			for ( var child = node.firstChild; child; child = child.nextSibling ) {
+				walk( child );
+			}
+			if ( blocks.test( node.nodeName ) && node.nextSibling ) {
+				text += 'P' === node.nodeName ? '\n\n' : '\n';
+			}
+		}
+		walk( doc.body );
+		return text.replace( / *\n */g, '\n' ).replace( /\n{3,}/g, '\n\n' ).trim();
+	}
+
 	function buildWysiwyg( ctx, id ) {
 		var container = document.createElement( 'div' );
 		var textarea = document.createElement( 'textarea' );
@@ -3421,6 +3482,19 @@
 						content_style: editorContentStyle(),
 						height: full ? 360 : 180,
 						setup: function ( ed ) {
+							// Collé en texte brut, un émoji affiché en image (mails
+							// Gmail, Outlook) disparaîtrait : on colle nous-mêmes
+							// le texte en remettant l'émoji à sa place. Ce
+							// gestionnaire passe avant celui du module « paste ».
+							ed.on( 'paste', function ( e ) {
+								var data = e.clipboardData;
+								var text = data && data.getData ? pastedTextWithEmoji( data.getData( 'text/html' ) ) : null;
+								if ( null === text ) {
+									return;
+								}
+								e.preventDefault();
+								ed.execCommand( 'mceInsertClipboardContent', false, { text: text } );
+							} );
 							if ( galleries ) {
 								setupGalleries( ed, function () {
 									sync( ed.getContent() );

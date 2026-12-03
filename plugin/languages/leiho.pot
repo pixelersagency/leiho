@@ -39,7 +39,7 @@ msgstr ""
 msgid "Changes"
 msgstr ""
 
-#: assets/admin/ai.js:420 assets/admin/editor.js:4559
+#: assets/admin/ai.js:420 assets/admin/editor.js:4633
 #: includes/admin/class-leiho-app.php:100 includes/class-leiho-activity.php:248
 msgid "AI"
 msgstr ""
@@ -200,7 +200,7 @@ msgstr ""
 #: assets/admin/app-collections.js:1909 assets/admin/app-collections.js:1988
 #: assets/admin/app-collections.js:2047 assets/admin/app-content.js:639
 #: assets/admin/app-content.js:739 assets/admin/app-content.js:1320
-#: assets/admin/app.js:344 assets/admin/editor.js:3961
+#: assets/admin/app.js:344 assets/admin/editor.js:4035
 msgid "Cancel"
 msgstr ""
 
@@ -370,12 +370,12 @@ msgstr ""
 msgid "Couldn’t create the draft."
 msgstr ""
 
-#: assets/admin/ai.js:1161 assets/admin/editor.js:4586
+#: assets/admin/ai.js:1161 assets/admin/editor.js:4660
 #: includes/admin/class-leiho-dashboard.php:326
 msgid "No"
 msgstr ""
 
-#: assets/admin/ai.js:1161 assets/admin/editor.js:4586
+#: assets/admin/ai.js:1161 assets/admin/editor.js:4660
 #: includes/admin/class-leiho-dashboard.php:326
 msgid "Yes"
 msgstr ""
@@ -397,7 +397,7 @@ msgid "Save the AI context"
 msgstr ""
 
 #: assets/admin/ai.js:1244 assets/admin/editor.js:260
-#: assets/admin/editor.js:4351
+#: assets/admin/editor.js:4425
 msgid "Saving…"
 msgstr ""
 
@@ -693,7 +693,7 @@ msgstr ""
 #: assets/admin/app-collections.js:400 assets/admin/app-collections.js:771
 #: assets/admin/app-collections.js:1055 assets/admin/app-collections.js:1465
 #: assets/admin/app-collections.js:1473 assets/admin/app-collections.js:1859
-#: assets/admin/editor.js:3616
+#: assets/admin/editor.js:3690
 msgid "Remove"
 msgstr ""
 
@@ -1025,7 +1025,7 @@ msgid "Changing the type of a saved field moves its values to a new column; valu
 msgstr ""
 
 #: assets/admin/app-collections.js:1187 assets/admin/app-collections.js:1489
-#: assets/admin/editor.js:4134
+#: assets/admin/editor.js:4208
 msgid "Label"
 msgstr ""
 
@@ -1371,7 +1371,7 @@ msgid "Separated by commas. The first one is the default language: its content s
 msgstr ""
 
 #: assets/admin/app-collections.js:1911 assets/admin/app-media.js:218
-#: assets/admin/editor.js:4489 includes/admin/class-leiho-admin.php:554
+#: assets/admin/editor.js:4563 includes/admin/class-leiho-admin.php:554
 #: includes/admin/class-leiho-dashboard.php:1749
 #: includes/admin/class-leiho-dashboard.php:1915
 #: includes/admin/class-leiho-dashboard.php:2323
@@ -1970,8 +1970,8 @@ msgstr ""
 #. translators: 1: file name, 2: error message.
 #: assets/admin/app-content.js:1124 assets/admin/app-content.js:1130
 #: assets/admin/app-media.js:326 assets/admin/editor.js:2139
-#: assets/admin/editor.js:3295 assets/admin/editor.js:3880
-#: assets/admin/editor.js:4311
+#: assets/admin/editor.js:3295 assets/admin/editor.js:3954
+#: assets/admin/editor.js:4385
 #, javascript-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -2118,7 +2118,7 @@ msgstr ""
 
 #. translators: %d: number of items.
 #. translators: %d: number of media items.
-#: assets/admin/app-media.js:141 assets/admin/editor.js:4593
+#: assets/admin/app-media.js:141 assets/admin/editor.js:4667
 #: includes/admin/class-leiho-dashboard.php:344
 #, javascript-format, php-format
 msgid "%d item"
@@ -2209,12 +2209,12 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: assets/admin/app.js:397 assets/admin/editor.js:4622
+#: assets/admin/app.js:397 assets/admin/editor.js:4696
 msgid "just now"
 msgstr ""
 
 #. translators: %d: number of minutes.
-#: assets/admin/app.js:401 assets/admin/editor.js:4626
+#: assets/admin/app.js:401 assets/admin/editor.js:4700
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -2222,7 +2222,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours.
-#: assets/admin/app.js:405 assets/admin/editor.js:4631
+#: assets/admin/app.js:405 assets/admin/editor.js:4705
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2233,13 +2233,13 @@ msgstr[1] ""
 msgid "Something went wrong."
 msgstr ""
 
-#: assets/admin/app.js:451 assets/admin/editor.js:5021
+#: assets/admin/app.js:451 assets/admin/editor.js:5095
 #: includes/admin/class-leiho-admin.php:551
 #: includes/admin/class-leiho-app.php:591
 msgid "Switch to dark theme"
 msgstr ""
 
-#: assets/admin/app.js:451 assets/admin/editor.js:5021
+#: assets/admin/app.js:451 assets/admin/editor.js:5095
 msgid "Switch to light theme"
 msgstr ""
 
@@ -2282,7 +2282,7 @@ msgid "Publish (unpublished changes)"
 msgstr ""
 
 #: assets/admin/app.js:647 assets/admin/app.js:673 assets/admin/app.js:709
-#: assets/admin/editor.js:4796
+#: assets/admin/editor.js:4870
 msgid "Publishing…"
 msgstr ""
 
@@ -2298,7 +2298,7 @@ msgstr ""
 msgid "Publishing failed."
 msgstr ""
 
-#: assets/admin/app.js:687 assets/admin/editor.js:4714
+#: assets/admin/app.js:687 assets/admin/editor.js:4788
 msgid "Publishing failed. The site still shows the previous version; the person who manages it can see why."
 msgstr ""
 
@@ -2742,275 +2742,275 @@ msgstr ""
 msgid "Photo gallery — click to change the photos"
 msgstr ""
 
-#: assets/admin/editor.js:3413
+#: assets/admin/editor.js:3474
 msgid "Heading 2"
 msgstr ""
 
-#: assets/admin/editor.js:3413
+#: assets/admin/editor.js:3474
 msgid "Heading 3"
 msgstr ""
 
-#: assets/admin/editor.js:3413
+#: assets/admin/editor.js:3474
 msgid "Heading 4"
 msgstr ""
 
-#: assets/admin/editor.js:3413
+#: assets/admin/editor.js:3474
 msgid "Paragraph"
 msgstr ""
 
-#: assets/admin/editor.js:3461
+#: assets/admin/editor.js:3535
 msgid "This content was written with the WordPress block editor. To keep its blocks intact, edit it in WordPress."
 msgstr ""
 
-#: assets/admin/editor.js:3473
+#: assets/admin/editor.js:3547
 msgid "Open in the WordPress editor"
 msgstr ""
 
-#: assets/admin/editor.js:3556
+#: assets/admin/editor.js:3630
 msgid "The media library isn’t available."
 msgstr ""
 
-#: assets/admin/editor.js:3608 assets/admin/editor.js:3630
+#: assets/admin/editor.js:3682 assets/admin/editor.js:3704
 msgid "Replace"
 msgstr ""
 
-#: assets/admin/editor.js:3610 assets/admin/editor.js:3632
-#: assets/admin/editor.js:3643
+#: assets/admin/editor.js:3684 assets/admin/editor.js:3706
+#: assets/admin/editor.js:3717
 msgid "Choose an image"
 msgstr ""
 
-#: assets/admin/editor.js:3611 assets/admin/editor.js:3633
-#: assets/admin/editor.js:3643
+#: assets/admin/editor.js:3685 assets/admin/editor.js:3707
+#: assets/admin/editor.js:3717
 msgid "Choose a file"
 msgstr ""
 
 #. translators: 1: shape of the image slot (e.g. “wide (1.78:1)”), 2: shape of the chosen image.
-#: assets/admin/editor.js:3671
+#: assets/admin/editor.js:3745
 #, javascript-format
 msgid "This image will be cropped: the slot is %1$s, the image is %2$s. Check the framing in the preview."
 msgstr ""
 
-#: assets/admin/editor.js:3696
+#: assets/admin/editor.js:3770
 msgid "Alternative text saved on the image."
 msgstr ""
 
 #. translators: %s: aspect ratio, e.g. 1.78 (as in 1.78:1).
-#: assets/admin/editor.js:3722
+#: assets/admin/editor.js:3796
 #, javascript-format
 msgid "wide (%s:1)"
 msgstr ""
 
 #. translators: %s: aspect ratio, e.g. 1.50 (as in 1:1.50).
-#: assets/admin/editor.js:3726
+#: assets/admin/editor.js:3800
 #, javascript-format
 msgid "tall (1:%s)"
 msgstr ""
 
-#: assets/admin/editor.js:3728
+#: assets/admin/editor.js:3802
 msgid "almost square"
 msgstr ""
 
-#: assets/admin/editor.js:3790
+#: assets/admin/editor.js:3864
 msgid "No photos yet."
 msgstr ""
 
 #. translators: %d: image position in the gallery.
-#: assets/admin/editor.js:3857
+#: assets/admin/editor.js:3931
 #, javascript-format
 msgid "image %d"
 msgstr ""
 
-#: assets/admin/editor.js:3861
+#: assets/admin/editor.js:3935
 msgid "Move earlier"
 msgstr ""
 
-#: assets/admin/editor.js:3864
+#: assets/admin/editor.js:3938
 msgid "Move later"
 msgstr ""
 
-#: assets/admin/editor.js:3867
+#: assets/admin/editor.js:3941
 msgid "Remove from gallery"
 msgstr ""
 
-#: assets/admin/editor.js:3900
+#: assets/admin/editor.js:3974
 msgid "+ Add photos"
 msgstr ""
 
-#: assets/admin/editor.js:3903 assets/admin/editor.js:4040
+#: assets/admin/editor.js:3977 assets/admin/editor.js:4114
 msgid "Add photos"
 msgstr ""
 
-#: assets/admin/editor.js:3904
+#: assets/admin/editor.js:3978
 msgid "Add to gallery"
 msgstr ""
 
-#: assets/admin/editor.js:3943
+#: assets/admin/editor.js:4017
 msgid "Add several photos at once, drag them to change the order. The site lays them out on its own."
 msgstr ""
 
-#: assets/admin/editor.js:3948
+#: assets/admin/editor.js:4022
 msgid "Photo gallery"
 msgstr ""
 
-#: assets/admin/editor.js:3954
+#: assets/admin/editor.js:4028
 msgid "Delete the gallery"
 msgstr ""
 
-#: assets/admin/editor.js:3963 assets/admin/ui.js:1442
+#: assets/admin/editor.js:4037 assets/admin/ui.js:1442
 msgid "Done"
 msgstr ""
 
-#: assets/admin/editor.js:4041
+#: assets/admin/editor.js:4115
 msgid "Create the gallery"
 msgstr ""
 
-#: assets/admin/editor.js:4071
+#: assets/admin/editor.js:4145
 msgid "Add a gallery"
 msgstr ""
 
-#: assets/admin/editor.js:4118
+#: assets/admin/editor.js:4192
 msgid "https://… or /contact"
 msgstr ""
 
-#: assets/admin/editor.js:4151
+#: assets/admin/editor.js:4225
 msgid "Open in a new tab"
 msgstr ""
 
-#: assets/admin/editor.js:4175
+#: assets/admin/editor.js:4249
 msgid "Search or add…"
 msgstr ""
 
-#: assets/admin/editor.js:4175 assets/admin/ui.js:732
+#: assets/admin/editor.js:4249 assets/admin/ui.js:732
 msgid "Search…"
 msgstr ""
 
-#: assets/admin/editor.js:4200 assets/admin/editor.js:4243
+#: assets/admin/editor.js:4274 assets/admin/editor.js:4317
 msgid "No items available."
 msgstr ""
 
-#: assets/admin/editor.js:4255
+#: assets/admin/editor.js:4329
 msgid "This field is required."
 msgstr ""
 
-#: assets/admin/editor.js:4256
+#: assets/admin/editor.js:4330
 msgid "Text is too long for this field."
 msgstr ""
 
-#: assets/admin/editor.js:4257
+#: assets/admin/editor.js:4331
 msgid "WordPress refused to save (content is locked or a plugin is blocking it)."
 msgstr ""
 
-#: assets/admin/editor.js:4258
+#: assets/admin/editor.js:4332
 msgid "Invalid email address."
 msgstr ""
 
-#: assets/admin/editor.js:4259 assets/admin/editor.js:4260
+#: assets/admin/editor.js:4333 assets/admin/editor.js:4334
 msgid "Invalid or out-of-range number."
 msgstr ""
 
-#: assets/admin/editor.js:4261
+#: assets/admin/editor.js:4335
 msgid "This choice isn’t allowed."
 msgstr ""
 
-#: assets/admin/editor.js:4262
+#: assets/admin/editor.js:4336
 msgid "File not found or not allowed."
 msgstr ""
 
-#: assets/admin/editor.js:4263
+#: assets/admin/editor.js:4337
 msgid "Linked content not found."
 msgstr ""
 
-#: assets/admin/editor.js:4264
+#: assets/admin/editor.js:4338
 msgid "Category not found."
 msgstr ""
 
-#: assets/admin/editor.js:4265
+#: assets/admin/editor.js:4339
 msgid "Invalid color."
 msgstr ""
 
-#: assets/admin/editor.js:4266
+#: assets/admin/editor.js:4340
 msgid "Invalid link."
 msgstr ""
 
-#: assets/admin/editor.js:4267
+#: assets/admin/editor.js:4341
 msgid "Invalid date."
 msgstr ""
 
-#: assets/admin/editor.js:4268
+#: assets/admin/editor.js:4342
 msgid "This person can’t write this type of content."
 msgstr ""
 
-#: assets/admin/editor.js:4269
+#: assets/admin/editor.js:4343
 msgid "Only an administrator or an editor can put HTML tags in a code field."
 msgstr ""
 
-#: assets/admin/editor.js:4270
+#: assets/admin/editor.js:4344
 msgid "This parent isn’t allowed (same type only, and not one of its own sub-entries)."
 msgstr ""
 
-#: assets/admin/editor.js:4271
+#: assets/admin/editor.js:4345
 msgid "This content uses blocks: edit it in the WordPress editor."
 msgstr ""
 
-#: assets/admin/editor.js:4272
+#: assets/admin/editor.js:4346
 msgid "You aren’t allowed to change this field."
 msgstr ""
 
-#: assets/admin/editor.js:4273
+#: assets/admin/editor.js:4347
 msgid "Invalid value."
 msgstr ""
 
-#: assets/admin/editor.js:4274
+#: assets/admin/editor.js:4348
 msgid "Linked item not found."
 msgstr ""
 
-#: assets/admin/editor.js:4275
+#: assets/admin/editor.js:4349
 msgid "Malformed field group: reload the page."
 msgstr ""
 
-#: assets/admin/editor.js:4276
+#: assets/admin/editor.js:4350
 msgid "Malformed rows: reload the page."
 msgstr ""
 
-#: assets/admin/editor.js:4277
+#: assets/admin/editor.js:4351
 msgid "Not enough rows for this field."
 msgstr ""
 
-#: assets/admin/editor.js:4278
+#: assets/admin/editor.js:4352
 msgid "Too many rows for this field."
 msgstr ""
 
-#: assets/admin/editor.js:4279
+#: assets/admin/editor.js:4353
 msgid "Too many items selected."
 msgstr ""
 
-#: assets/admin/editor.js:4280
+#: assets/admin/editor.js:4354
 msgid "Unknown block type: reload the page."
 msgstr ""
 
-#: assets/admin/editor.js:4281
+#: assets/admin/editor.js:4355
 msgid "This row no longer exists: reload the page."
 msgstr ""
 
-#: assets/admin/editor.js:4282
+#: assets/admin/editor.js:4356
 msgid "WordPress doesn’t know this field: reload the page."
 msgstr ""
 
-#: assets/admin/editor.js:4283
+#: assets/admin/editor.js:4357
 msgid "Leiho doesn’t support this field type."
 msgstr ""
 
 #. translators: %s: technical error code.
-#: assets/admin/editor.js:4288
+#: assets/admin/editor.js:4362
 #, javascript-format
 msgid "Value rejected (%s)."
 msgstr ""
 
-#: assets/admin/editor.js:4324
+#: assets/admin/editor.js:4398
 msgid "This content was changed elsewhere: your changes were not saved."
 msgstr ""
 
-#: assets/admin/editor.js:4325
+#: assets/admin/editor.js:4399
 msgid ""
 "This content was changed elsewhere since you opened it.\n"
 "\n"
@@ -3018,121 +3018,121 @@ msgid ""
 msgstr ""
 
 #. translators: 1: field name, 2: error message.
-#: assets/admin/editor.js:4400
+#: assets/admin/editor.js:4474
 #, javascript-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
 #. translators: 1: number of fields not saved, 2: list of the fields and their errors.
-#: assets/admin/editor.js:4460
+#: assets/admin/editor.js:4534
 #, javascript-format
 msgid "%1$d field wasn’t saved: %2$s."
 msgid_plural "%1$d fields weren’t saved: %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin/editor.js:4467
+#: assets/admin/editor.js:4541
 msgid "Saved: it’s live."
 msgstr ""
 
-#: assets/admin/editor.js:4469
+#: assets/admin/editor.js:4543
 msgid "Saved. It will be published automatically."
 msgstr ""
 
-#: assets/admin/editor.js:4471
+#: assets/admin/editor.js:4545
 msgid "Saved. Click “Publish” to put it live."
 msgstr ""
 
-#: assets/admin/editor.js:4484
+#: assets/admin/editor.js:4558
 msgid "Saving failed."
 msgstr ""
 
-#: assets/admin/editor.js:4506 includes/admin/class-leiho-app.php:637
+#: assets/admin/editor.js:4580 includes/admin/class-leiho-app.php:637
 msgid "Loading…"
 msgstr ""
 
-#: assets/admin/editor.js:4518
+#: assets/admin/editor.js:4592
 msgid "No changes saved on this page yet."
 msgstr ""
 
-#: assets/admin/editor.js:4530
+#: assets/admin/editor.js:4604
 msgid "Couldn’t load the history."
 msgstr ""
 
-#: assets/admin/editor.js:4542
+#: assets/admin/editor.js:4616
 msgid "Show this field"
 msgstr ""
 
-#: assets/admin/editor.js:4551 includes/admin/class-leiho-dashboard.php:265
+#: assets/admin/editor.js:4625 includes/admin/class-leiho-dashboard.php:265
 msgid "Unknown user"
 msgstr ""
 
-#: assets/admin/editor.js:4567 assets/admin/editor.js:4569
+#: assets/admin/editor.js:4641 assets/admin/editor.js:4643
 #: includes/admin/class-leiho-dashboard.php:306
 msgid "empty"
 msgstr ""
 
 #. translators: %s: media library ID of the image or file.
-#: assets/admin/editor.js:4583
+#: assets/admin/editor.js:4657
 #, javascript-format
 msgid "Image #%s"
 msgstr ""
 
-#: assets/admin/editor.js:4635
+#: assets/admin/editor.js:4709
 msgid "yesterday"
 msgstr ""
 
 #. translators: %d: number of days.
-#: assets/admin/editor.js:4638
+#: assets/admin/editor.js:4712
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin/editor.js:4671 assets/admin/editor.js:4826
+#: assets/admin/editor.js:4745 assets/admin/editor.js:4900
 msgid "Couldn’t start the deployment."
 msgstr ""
 
-#: assets/admin/editor.js:4695
+#: assets/admin/editor.js:4769
 msgid "Building…"
 msgstr ""
 
 #. translators: %d: estimated number of minutes before the site is live.
-#: assets/admin/editor.js:4699
+#: assets/admin/editor.js:4773
 #, javascript-format
 msgid "Deployment triggered — live in ~%d min"
 msgstr ""
 
-#: assets/admin/editor.js:4702
+#: assets/admin/editor.js:4776
 msgid "The site should be live now."
 msgstr ""
 
-#: assets/admin/editor.js:4708
+#: assets/admin/editor.js:4782
 msgid "Live ✓"
 msgstr ""
 
 #. translators: %s: error message from the deployment service.
-#: assets/admin/editor.js:4717
+#: assets/admin/editor.js:4791
 #, javascript-format
 msgid "Deployment failed — %s"
 msgstr ""
 
-#: assets/admin/editor.js:4718
+#: assets/admin/editor.js:4792
 msgid "Deployment failed"
 msgstr ""
 
-#: assets/admin/editor.js:4731
+#: assets/admin/editor.js:4805
 msgid "Logs"
 msgstr ""
 
 #. translators: %d: number of seconds before automatic publishing.
-#: assets/admin/editor.js:4795
+#: assets/admin/editor.js:4869
 #, javascript-format
 msgid "Publishing in %d s"
 msgstr ""
 
-#: assets/admin/editor.js:4797
+#: assets/admin/editor.js:4871
 msgid "Your saved changes go live automatically. Click “Publish” to do it now."
 msgstr ""
 

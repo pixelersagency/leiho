@@ -4,6 +4,12 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-03
+
+### Fixed
+
+- **Emojis pasted from an email.** Gmail and Outlook show emojis as small images, and the text editor's plain-text paste dropped them. Pasting into a text field now keeps each emoji in place, still without the email's formatting.
+
 ## [1.1.0] — 2026-11-28
 
 ### Added
