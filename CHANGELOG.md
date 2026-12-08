@@ -4,6 +4,12 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.7] — 2026-12-08
+
+### Fixed
+
+- **Newsletter e-mails were never sent to subscribers.** Confirmed subscribers are private entries, and `get_the_title()` puts "Private:" before their title: the address was invalid and every recap, article and welcome e-mail failed (test sends to your own address worked). The address is now read raw (`Leiho_Newsletter::address()`); the test stubs add the prefix like WordPress, so this cannot come back unnoticed.
+
 ## [1.1.6] — 2026-12-03
 
 ### Changed

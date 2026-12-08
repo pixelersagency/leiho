@@ -4,7 +4,7 @@ Tags: headless, acf, jetengine, visual editor, nextjs
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ Parts of the Leiho app's layout and styles (three-pane Collections view, list ro
 The login page uses the Geist font (https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1. The license ships in licenses/geist-OFL.txt.
 
 == Changelog ==
+
+= 1.1.7 =
+* Newsletter: e-mails to subscribers (recap, article, welcome) were not sent. The address was read with a "Private:" prefix added by WordPress, which made it invalid. Test sends were not affected.
 
 = 1.1.6 =
 * Newsletter screen redone to be easier to read: the state and figures at the top, the four e-mails with what triggers each one, a preview and a test button, settings grouped by topic with a plain explanation for every field, colour pickers, and the look and advanced settings folded away.

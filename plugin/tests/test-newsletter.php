@@ -79,7 +79,9 @@ function get_post_type( $id ) { return isset( $GLOBALS['subs'][ $id ] ) ? 'leiho
 function get_post_status( $id ) { return isset( $GLOBALS['subs'][ $id ] ) ? ( $GLOBALS['subs'][ $id ]['status'] ?? 'private' ) : false; }
 function wp_update_post( $p ) { $GLOBALS['subs'][ $p['ID'] ]['status'] = $p['post_status']; return $p['ID']; }
 function home_url() { return 'https://cms.test/'; }
-function get_the_title( $p ) { return is_object( $p ) ? $p->post_title : ( $GLOBALS['subs'][ $p ]['email'] ?? '' ); }
+// Comme WordPress : « Privé : » devant le titre d'un élément privé.
+function get_the_title( $p ) { if ( is_object( $p ) ) { return $p->post_title; } $sub = $GLOBALS['subs'][ $p ] ?? null; return $sub ? ( 'private' === ( $sub['status'] ?? 'private' ) ? 'Privé : ' : '' ) . $sub['email'] : ''; }
+function get_post_field( $f, $p, $ctx = 'display' ) { return 'post_title' === $f && isset( $GLOBALS['subs'][ $p ] ) ? $GLOBALS['subs'][ $p ]['email'] : ''; }
 function get_post( $id ) { return $GLOBALS['post_obj'][ $id ] ?? null; }
 function rest_url( $p ) { return 'https://cms.test/wp-json/' . $p; }
 function add_query_arg( $k, $v, $u ) { return $u . '?' . $k . '=' . $v; }

@@ -443,8 +443,8 @@ msgid "A line or a paragraph of plain text."
 msgstr ""
 
 #: assets/admin/app-collections.js:38 assets/admin/app-content.js:412
-#: includes/class-leiho-newsletter.php:1900
-#: includes/class-leiho-newsletter.php:1917
+#: includes/class-leiho-newsletter.php:1912
+#: includes/class-leiho-newsletter.php:1929
 msgid "Text"
 msgstr ""
 
@@ -487,8 +487,8 @@ msgstr ""
 #: assets/admin/app-collections.js:43 assets/admin/app-content.js:416
 #: includes/admin/class-leiho-dashboard.php:2913
 #: includes/admin/class-leiho-dashboard.php:3512
-#: includes/class-leiho-forms.php:978 includes/class-leiho-newsletter.php:1791
-#: includes/class-leiho-newsletter.php:2068
+#: includes/class-leiho-forms.php:978 includes/class-leiho-newsletter.php:1803
+#: includes/class-leiho-newsletter.php:2080
 msgid "Date"
 msgstr ""
 
@@ -554,7 +554,7 @@ msgid "A PDF or any document."
 msgstr ""
 
 #: assets/admin/app-collections.js:51 assets/admin/app-content.js:423
-#: includes/class-leiho-newsletter.php:1960
+#: includes/class-leiho-newsletter.php:1972
 msgid "File"
 msgstr ""
 
@@ -571,7 +571,7 @@ msgid "A URL with its text and target."
 msgstr ""
 
 #: assets/admin/app-collections.js:53 assets/admin/app-content.js:425
-#: includes/class-leiho-newsletter.php:1901
+#: includes/class-leiho-newsletter.php:1913
 msgid "Link"
 msgstr ""
 
@@ -698,7 +698,7 @@ msgstr ""
 #: assets/admin/app-collections.js:400 assets/admin/app-collections.js:771
 #: assets/admin/app-collections.js:1055 assets/admin/app-collections.js:1465
 #: assets/admin/app-collections.js:1473 assets/admin/app-collections.js:1859
-#: assets/admin/editor.js:3691 includes/class-leiho-newsletter.php:2020
+#: assets/admin/editor.js:3691 includes/class-leiho-newsletter.php:2032
 msgid "Remove"
 msgstr ""
 
@@ -800,7 +800,7 @@ msgstr ""
 msgid "Page (default)"
 msgstr ""
 
-#: assets/admin/app-collections.js:577 includes/class-leiho-newsletter.php:1800
+#: assets/admin/app-collections.js:577 includes/class-leiho-newsletter.php:1812
 msgid "Article"
 msgstr ""
 
@@ -910,7 +910,7 @@ msgstr ""
 
 #: assets/admin/app-collections.js:670 assets/admin/app-content.js:1307
 #: assets/admin/app-media.js:256 assets/admin/editor.js:1325
-#: includes/ai/class-leiho-ai.php:543 includes/class-leiho-newsletter.php:1899
+#: includes/ai/class-leiho-ai.php:543 includes/class-leiho-newsletter.php:1911
 #: includes/class-leiho-schema.php:325
 msgid "Title"
 msgstr ""
@@ -1384,7 +1384,7 @@ msgstr ""
 #: includes/admin/class-leiho-dashboard.php:2593
 #: includes/admin/class-leiho-dashboard.php:3117
 #: includes/admin/class-leiho-dashboard.php:3285
-#: includes/class-leiho-newsletter.php:1935
+#: includes/class-leiho-newsletter.php:1947
 msgid "Save"
 msgstr ""
 
@@ -1532,8 +1532,8 @@ msgstr ""
 #: assets/admin/app-content.js:231 assets/admin/app-content.js:259
 #: includes/admin/class-leiho-admin.php:514
 #: includes/admin/class-leiho-dashboard.php:1865
-#: includes/class-leiho-newsletter.php:1793
-#: includes/class-leiho-newsletter.php:1997
+#: includes/class-leiho-newsletter.php:1805
+#: includes/class-leiho-newsletter.php:2009
 msgid "Status"
 msgstr ""
 
@@ -2401,7 +2401,7 @@ msgstr ""
 msgid "Header"
 msgstr ""
 
-#: assets/admin/editor.js:700 includes/class-leiho-newsletter.php:1912
+#: assets/admin/editor.js:700 includes/class-leiho-newsletter.php:1924
 msgid "Footer"
 msgstr ""
 
@@ -3215,7 +3215,7 @@ msgstr ""
 msgid "Today"
 msgstr ""
 
-#: assets/admin/ui.js:1461 includes/class-leiho-newsletter.php:1884
+#: assets/admin/ui.js:1461 includes/class-leiho-newsletter.php:1896
 msgid "Time"
 msgstr ""
 
@@ -3496,13 +3496,13 @@ msgstr ""
 #: includes/admin/class-leiho-admin.php:820
 #: includes/admin/class-leiho-admin.php:830
 #: includes/admin/class-leiho-admin.php:974 includes/class-leiho-cache.php:553
-#: includes/class-leiho-newsletter.php:1433
-#: includes/class-leiho-newsletter.php:1492
-#: includes/class-leiho-newsletter.php:1531
-#: includes/class-leiho-newsletter.php:1552
-#: includes/class-leiho-newsletter.php:1567
-#: includes/class-leiho-newsletter.php:1616
-#: includes/class-leiho-newsletter.php:1648 includes/class-leiho-rest.php:559
+#: includes/class-leiho-newsletter.php:1445
+#: includes/class-leiho-newsletter.php:1504
+#: includes/class-leiho-newsletter.php:1543
+#: includes/class-leiho-newsletter.php:1564
+#: includes/class-leiho-newsletter.php:1579
+#: includes/class-leiho-newsletter.php:1628
+#: includes/class-leiho-newsletter.php:1660 includes/class-leiho-rest.php:559
 #: includes/class-leiho-zero.php:206
 msgid "Access denied."
 msgstr ""
@@ -3571,7 +3571,7 @@ msgstr ""
 
 #: includes/admin/class-leiho-app.php:122
 #: includes/admin/class-leiho-dashboard.php:2825
-#: includes/class-leiho-newsletter.php:1843
+#: includes/class-leiho-newsletter.php:1855
 msgid "Settings"
 msgstr ""
 
@@ -4267,7 +4267,7 @@ msgid "Build time"
 msgstr ""
 
 #: includes/admin/class-leiho-dashboard.php:1679
-#: includes/class-leiho-newsletter.php:1872
+#: includes/class-leiho-newsletter.php:1884
 msgid "minutes"
 msgstr ""
 
@@ -4733,7 +4733,7 @@ msgid "Screens"
 msgstr ""
 
 #: includes/admin/class-leiho-dashboard.php:2283
-#: includes/class-leiho-newsletter.php:1999
+#: includes/class-leiho-newsletter.php:2011
 msgid "Actions"
 msgstr ""
 
@@ -4788,9 +4788,9 @@ msgstr ""
 
 #: includes/admin/class-leiho-dashboard.php:2350
 #: includes/class-leiho-native-fields.php:243
-#: includes/class-leiho-newsletter.php:1154
-#: includes/class-leiho-newsletter.php:1205
-#: includes/class-leiho-newsletter.php:1852
+#: includes/class-leiho-newsletter.php:1166
+#: includes/class-leiho-newsletter.php:1217
+#: includes/class-leiho-newsletter.php:1864
 msgid "Newsletter"
 msgstr ""
 
@@ -5032,7 +5032,7 @@ msgid "E-mail to the visitor"
 msgstr ""
 
 #: includes/admin/class-leiho-dashboard.php:2714
-#: includes/class-leiho-newsletter.php:1853
+#: includes/class-leiho-newsletter.php:1865
 msgid "Confirmation"
 msgstr ""
 
@@ -5204,7 +5204,7 @@ msgid "Without it, WordPress sends e-mail through the web server, and many end u
 msgstr ""
 
 #: includes/admin/class-leiho-dashboard.php:2976
-#: includes/class-leiho-newsletter.php:1849
+#: includes/class-leiho-newsletter.php:1861
 msgid "Sending"
 msgstr ""
 
@@ -6864,394 +6864,394 @@ msgid "Hello everyone! Here is the latest news, the upcoming events and what is 
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:321
-#: includes/class-leiho-newsletter.php:1500
+#: includes/class-leiho-newsletter.php:333
+#: includes/class-leiho-newsletter.php:1512
 #, php-format
 msgid "Confirm your subscription to the newsletter of %s"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:566
+#: includes/class-leiho-newsletter.php:578
 msgid "You are unsubscribed"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:568
+#: includes/class-leiho-newsletter.php:580
 #, php-format
 msgid "You will no longer receive the newsletter of %s."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:570
+#: includes/class-leiho-newsletter.php:582
 msgid "Already unsubscribed"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:571
+#: includes/class-leiho-newsletter.php:583
 msgid "This address is no longer on the list, or the link has expired."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:573
+#: includes/class-leiho-newsletter.php:585
 msgid "Unsubscribe from the newsletter"
 msgstr ""
 
 #. translators: 1: e-mail address, 2: site name.
-#: includes/class-leiho-newsletter.php:574
+#: includes/class-leiho-newsletter.php:586
 #, php-format
 msgid "Stop sending the newsletter of %2$s to %1$s?"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:575
-#: includes/class-leiho-newsletter.php:952
-#: includes/class-leiho-newsletter.php:1213
-#: includes/class-leiho-newsletter.php:1221
-#: includes/class-leiho-newsletter.php:1250
+#: includes/class-leiho-newsletter.php:587
+#: includes/class-leiho-newsletter.php:964
+#: includes/class-leiho-newsletter.php:1225
+#: includes/class-leiho-newsletter.php:1233
+#: includes/class-leiho-newsletter.php:1262
 msgid "Unsubscribe"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:594
+#: includes/class-leiho-newsletter.php:606
 msgid "Link expired"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:594
+#: includes/class-leiho-newsletter.php:606
 msgid "This confirmation link is no longer valid. Subscribe again on the website to receive a new one."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:599
+#: includes/class-leiho-newsletter.php:611
 msgid "Subscription confirmed"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:599
+#: includes/class-leiho-newsletter.php:611
 #, php-format
 msgid "Thank you! You will receive the newsletter of %s. A welcome e-mail is on its way."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:602
+#: includes/class-leiho-newsletter.php:614
 msgid "Confirm your subscription"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:603
-#: includes/class-leiho-newsletter.php:1159
+#: includes/class-leiho-newsletter.php:615
 #: includes/class-leiho-newsletter.php:1171
+#: includes/class-leiho-newsletter.php:1183
 msgid "I confirm my subscription"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:625
+#: includes/class-leiho-newsletter.php:637
 msgid "Back to the website"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:848
+#: includes/class-leiho-newsletter.php:860
 msgid "Find out more"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:853
+#: includes/class-leiho-newsletter.php:865
 #, php-format
 msgid "This week at %s"
 msgstr ""
 
 #. translators: 1: start date, 2: end date.
-#: includes/class-leiho-newsletter.php:855
+#: includes/class-leiho-newsletter.php:867
 #, php-format
 msgid "From %1$s to %2$s"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:939
+#: includes/class-leiho-newsletter.php:951
 #, php-format
 msgid "You receive this e-mail because you subscribed to the newsletter of %s."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:954
-#: includes/class-leiho-newsletter.php:1171
+#: includes/class-leiho-newsletter.php:966
+#: includes/class-leiho-newsletter.php:1183
 msgid "If you did not ask for this, ignore this e-mail: without confirmation, the address is not added and is deleted within 7 days."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:999
+#: includes/class-leiho-newsletter.php:1011
 msgid "Full calendar"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1026
-#: includes/class-leiho-newsletter.php:1700
+#: includes/class-leiho-newsletter.php:1038
+#: includes/class-leiho-newsletter.php:1712
 msgid "New article"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1033
-#: includes/class-leiho-newsletter.php:1081
-#: includes/class-leiho-newsletter.php:1221
+#: includes/class-leiho-newsletter.php:1045
+#: includes/class-leiho-newsletter.php:1093
+#: includes/class-leiho-newsletter.php:1233
 msgid "Read the article"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1036
+#: includes/class-leiho-newsletter.php:1048
 msgid "Upcoming events"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:1048
+#: includes/class-leiho-newsletter.php:1060
 #, php-format
 msgid "The %s team"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1049
+#: includes/class-leiho-newsletter.php:1061
 msgid "See you soon,"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1075
+#: includes/class-leiho-newsletter.php:1087
 msgid "Featured"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1086
+#: includes/class-leiho-newsletter.php:1098
 msgid "Also this week"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1106
-#: includes/class-leiho-newsletter.php:1235
+#: includes/class-leiho-newsletter.php:1118
+#: includes/class-leiho-newsletter.php:1247
 msgid "Coming up"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1111
+#: includes/class-leiho-newsletter.php:1123
 msgid "What is new"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:1152
+#: includes/class-leiho-newsletter.php:1164
 msgid "One click to confirm"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:1157
-#: includes/class-leiho-newsletter.php:1171
+#: includes/class-leiho-newsletter.php:1169
+#: includes/class-leiho-newsletter.php:1183
 #, php-format
 msgid "Hello! You asked to receive the newsletter of %s. To be sure it is really you, confirm your address with the button below."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1160
+#: includes/class-leiho-newsletter.php:1172
 msgid "The link is valid for 7 days."
-msgstr ""
-
-#. translators: %s: site name.
-#: includes/class-leiho-newsletter.php:1179
-#, php-format
-msgid "Welcome to the newsletter of %s"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Friday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Monday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Saturday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Sunday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Thursday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Tuesday"
-msgstr ""
-
-#: includes/class-leiho-newsletter.php:1189
-#: includes/class-leiho-newsletter.php:1678
-msgid "Wednesday"
 msgstr ""
 
 #. translators: %s: site name.
 #: includes/class-leiho-newsletter.php:1191
 #, php-format
+msgid "Welcome to the newsletter of %s"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Friday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Monday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Saturday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Sunday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Tuesday"
+msgstr ""
+
+#: includes/class-leiho-newsletter.php:1201
+#: includes/class-leiho-newsletter.php:1690
+msgid "Wednesday"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-leiho-newsletter.php:1203
+#, php-format
 msgid "Your subscription is confirmed. Thank you for following %s!"
 msgstr ""
 
 #. translators: 1: weekday, 2: hour.
-#: includes/class-leiho-newsletter.php:1194
+#: includes/class-leiho-newsletter.php:1206
 #, php-format
 msgid "Every %1$s around %2$s, you will receive the recap of the week: the new articles and the upcoming events."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1204
+#: includes/class-leiho-newsletter.php:1216
 msgid "Welcome!"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1205
+#: includes/class-leiho-newsletter.php:1217
 msgid "Visit the website"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1457
+#: includes/class-leiho-newsletter.php:1469
 msgid "No article yet."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1497
-#: includes/class-leiho-newsletter.php:1506
 #: includes/class-leiho-newsletter.php:1509
+#: includes/class-leiho-newsletter.php:1518
+#: includes/class-leiho-newsletter.php:1521
 msgid "Test"
 msgstr ""
 
 #. translators: %s: e-mail address.
-#: includes/class-leiho-newsletter.php:1516
+#: includes/class-leiho-newsletter.php:1528
 #, php-format
 msgid "Test sent to %s."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1516
+#: includes/class-leiho-newsletter.php:1528
 msgid "The test could not be sent. Check the E-mail sending tab."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1539
+#: includes/class-leiho-newsletter.php:1551
 msgid "Nothing was sent: the newsletter is off, there are no subscribers, or there is nothing new this week."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1539
+#: includes/class-leiho-newsletter.php:1551
 msgid "The recap is being sent to the subscribers."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1626
+#: includes/class-leiho-newsletter.php:1638
 msgid "Nothing was imported: confirm that these people agreed to receive the newsletter."
 msgstr ""
 
 #. translators: 1: added, 2: already on the list, 3: ignored lines.
-#: includes/class-leiho-newsletter.php:1633
+#: includes/class-leiho-newsletter.php:1645
 #, php-format
 msgid "Import: %1$d added, %2$d already on the list, %3$d lines ignored."
 msgstr ""
 
 #. translators: 1: day of the week, 2: time.
-#: includes/class-leiho-newsletter.php:1690
+#: includes/class-leiho-newsletter.php:1702
 #, php-format
 msgid "Every %1$s at %2$s, when there is something new."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1696
-#: includes/class-leiho-newsletter.php:1877
+#: includes/class-leiho-newsletter.php:1708
+#: includes/class-leiho-newsletter.php:1889
 msgid "Weekly recap"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1697
+#: includes/class-leiho-newsletter.php:1709
 msgid "Off: turn it on in the settings below."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1701
+#: includes/class-leiho-newsletter.php:1713
 msgid "When you switch on \"Send to subscribers\" while publishing."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1704
+#: includes/class-leiho-newsletter.php:1716
 msgid "Confirmation request"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1705
+#: includes/class-leiho-newsletter.php:1717
 msgid "Not sent: double opt-in is off."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1705
+#: includes/class-leiho-newsletter.php:1717
 msgid "Right after someone subscribes, to check the address."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1708
+#: includes/class-leiho-newsletter.php:1720
 msgid "Welcome"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1709
+#: includes/class-leiho-newsletter.php:1721
 msgid "Once the address is confirmed."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1724
+#: includes/class-leiho-newsletter.php:1736
 msgid "Sending is on"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1726
+#: includes/class-leiho-newsletter.php:1738
 msgid "Sending is off"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1731
+#: includes/class-leiho-newsletter.php:1743
 msgid "New subscribers are collected, but no newsletter leaves. Send yourself the tests below, then turn sending on in the settings."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/class-leiho-newsletter.php:1734
+#: includes/class-leiho-newsletter.php:1746
 #, php-format
 msgid "Next recap: %s. It is skipped if there is nothing new."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1736
+#: includes/class-leiho-newsletter.php:1748
 msgid "No weekly recap. An article is sent when you switch on \"Send to subscribers\" while publishing it."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1742
-#: includes/class-leiho-newsletter.php:1943
+#: includes/class-leiho-newsletter.php:1754
+#: includes/class-leiho-newsletter.php:1955
 msgid "Subscribers"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1743
+#: includes/class-leiho-newsletter.php:1755
 msgid "Waiting for confirmation"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1744
+#: includes/class-leiho-newsletter.php:1756
 msgid "E-mails sent"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1748
+#: includes/class-leiho-newsletter.php:1760
 msgid "The e-mails"
 msgstr ""
 
 #. translators: %s: e-mail address of the current user.
-#: includes/class-leiho-newsletter.php:1753
+#: includes/class-leiho-newsletter.php:1765
 #, php-format
 msgid "Preview opens the e-mail in a new tab. \"Send me a test\" sends it to your own address (%s) only."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1763
+#: includes/class-leiho-newsletter.php:1775
 msgid "Preview"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1769
+#: includes/class-leiho-newsletter.php:1781
 msgid "Send me a test"
 msgstr ""
 
 #. translators: %d: number of subscribers.
-#: includes/class-leiho-newsletter.php:1772
+#: includes/class-leiho-newsletter.php:1784
 #, php-format
 msgid "Send this week's recap to %d subscriber now?"
 msgid_plural "Send this week's recap to %d subscribers now?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-leiho-newsletter.php:1775
+#: includes/class-leiho-newsletter.php:1787
 msgid "Send the recap now"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1786
+#: includes/class-leiho-newsletter.php:1798
 msgid "Last sends"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1792
-#: includes/class-leiho-newsletter.php:2064
+#: includes/class-leiho-newsletter.php:1804
+#: includes/class-leiho-newsletter.php:2076
 msgid "E-mail"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1800
-#: includes/class-leiho-newsletter.php:1889
+#: includes/class-leiho-newsletter.php:1812
+#: includes/class-leiho-newsletter.php:1901
 msgid "Recap"
 msgstr ""
 
 #. translators: 1: e-mails sent, 2: total.
-#: includes/class-leiho-newsletter.php:1805
+#: includes/class-leiho-newsletter.php:1817
 #, php-format
 msgid "Sending: %1$d / %2$d"
 msgstr ""
 
 #. translators: %d: number of e-mails.
-#: includes/class-leiho-newsletter.php:1808
+#: includes/class-leiho-newsletter.php:1820
 #, php-format
 msgid "%d sent"
 msgid_plural "%d sent"
@@ -7259,280 +7259,280 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of e-mails.
-#: includes/class-leiho-newsletter.php:1811
+#: includes/class-leiho-newsletter.php:1823
 #, php-format
 msgid "%d failed"
 msgid_plural "%d failed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-leiho-newsletter.php:1850
+#: includes/class-leiho-newsletter.php:1862
 msgid "Who receives the newsletter, and what is sent."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1852
+#: includes/class-leiho-newsletter.php:1864
 msgid "Off: people can still subscribe, nothing is sent to them."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1852
+#: includes/class-leiho-newsletter.php:1864
 msgid "Send e-mails to subscribers"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1853
+#: includes/class-leiho-newsletter.php:1865
 msgid "Ask new subscribers to confirm their address"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1853
+#: includes/class-leiho-newsletter.php:1865
 msgid "Recommended. Only confirmed addresses receive the newsletter; the others are deleted after 7 days."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1862
+#: includes/class-leiho-newsletter.php:1874
 msgid "Subscription form"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1862
+#: includes/class-leiho-newsletter.php:1874
 msgid "The form on your site where people enter their e-mail address."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1871
+#: includes/class-leiho-newsletter.php:1883
 msgid "Content to share"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1871
+#: includes/class-leiho-newsletter.php:1883
 msgid "These get a \"Send to subscribers\" switch when you edit them, and appear in the weekly recap."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1872
+#: includes/class-leiho-newsletter.php:1884
 msgid "Leaves time for the site to update before the e-mail goes out, so links work."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1872
+#: includes/class-leiho-newsletter.php:1884
 msgid "Wait after publishing"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1878
+#: includes/class-leiho-newsletter.php:1890
 msgid "One e-mail a week with the new articles, the upcoming events and your news. Skipped when there is nothing new."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1880
+#: includes/class-leiho-newsletter.php:1892
 msgid "Day"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1889
+#: includes/class-leiho-newsletter.php:1901
 msgid "Send the weekly recap"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1890
+#: includes/class-leiho-newsletter.php:1902
 msgid "Day and time"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1891
+#: includes/class-leiho-newsletter.php:1903
 msgid "Opening words"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1891
+#: includes/class-leiho-newsletter.php:1903
 msgid "The short text at the top of every recap."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1896
+#: includes/class-leiho-newsletter.php:1908
 msgid "News in the next recap"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1897
+#: includes/class-leiho-newsletter.php:1909
 msgid "Optional. A highlighted block shown once, in the next recap only, then cleared. Leave the title empty to show nothing."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1899
+#: includes/class-leiho-newsletter.php:1911
 msgid "e.g. Registrations are open"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1901
+#: includes/class-leiho-newsletter.php:1913
 msgid "Optional: the page the button leads to."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1902
+#: includes/class-leiho-newsletter.php:1914
 msgid "Button text"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1902
+#: includes/class-leiho-newsletter.php:1914
 msgid "Read more"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1907
+#: includes/class-leiho-newsletter.php:1919
 msgid "Look of the e-mails"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1907
+#: includes/class-leiho-newsletter.php:1919
 msgid "Name, signature, logo, colors, fonts"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1910
+#: includes/class-leiho-newsletter.php:1922
 msgid "A short name, as in \"This week at …\". Empty: the site name."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1910
+#: includes/class-leiho-newsletter.php:1922
 msgid "Name in the e-mails"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1911
+#: includes/class-leiho-newsletter.php:1923
 msgid "Shown at the end of each e-mail."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1911
+#: includes/class-leiho-newsletter.php:1923
 msgid "Signature"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1911
+#: includes/class-leiho-newsletter.php:1923
 msgid "The team"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1912
+#: includes/class-leiho-newsletter.php:1924
 msgid "Your name and postal address: the law asks for them in every newsletter."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1913
+#: includes/class-leiho-newsletter.php:1925
 msgid "Address of the image, on a light background (top of the e-mail)."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1913
+#: includes/class-leiho-newsletter.php:1925
 msgid "Logo"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1914
+#: includes/class-leiho-newsletter.php:1926
 msgid "Light logo"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1914
+#: includes/class-leiho-newsletter.php:1926
 msgid "Optional: a white version, for the dark footer."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1916
+#: includes/class-leiho-newsletter.php:1928
 msgid "Colors"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1917
+#: includes/class-leiho-newsletter.php:1929
 msgid "Background"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1917
+#: includes/class-leiho-newsletter.php:1929
 msgid "Buttons and links"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1917
+#: includes/class-leiho-newsletter.php:1929
 msgid "E-mail card"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1919
+#: includes/class-leiho-newsletter.php:1931
 msgid "Font name, then fallbacks, separated by commas."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1919
+#: includes/class-leiho-newsletter.php:1931
 msgid "Title font"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1920
+#: includes/class-leiho-newsletter.php:1932
 msgid "Optional .woff2 file. Only some mail apps (Apple Mail) use it; the others show the fallback."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1920
+#: includes/class-leiho-newsletter.php:1932
 msgid "Title font file"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1921
+#: includes/class-leiho-newsletter.php:1933
 msgid "Text font"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1927
+#: includes/class-leiho-newsletter.php:1939
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1927
+#: includes/class-leiho-newsletter.php:1939
 msgid "Sending pace"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1929
+#: includes/class-leiho-newsletter.php:1941
 msgid "E-mails leave in small batches, one a minute, so the sending account (Gmail, for instance) does not block them."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1929
+#: includes/class-leiho-newsletter.php:1941
 msgid "E-mails per minute"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1934
+#: includes/class-leiho-newsletter.php:1946
 msgid "Changes apply to the next e-mails."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1949
+#: includes/class-leiho-newsletter.php:1961
 msgid "Export (CSV)"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1954
+#: includes/class-leiho-newsletter.php:1966
 msgid "Add subscribers"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1954
+#: includes/class-leiho-newsletter.php:1966
 msgid "From a file or by pasting addresses"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1963
+#: includes/class-leiho-newsletter.php:1975
 msgid "A CSV from Excel, Google Sheets or another newsletter tool. The e-mail address is found on each line, whatever the column. 2 MB at most."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1967
+#: includes/class-leiho-newsletter.php:1979
 msgid "Or paste addresses"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1970
+#: includes/class-leiho-newsletter.php:1982
 msgid "One per line."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1974
+#: includes/class-leiho-newsletter.php:1986
 msgid "Consent"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1976
+#: includes/class-leiho-newsletter.php:1988
 msgid "These people agreed to receive this newsletter"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1977
+#: includes/class-leiho-newsletter.php:1989
 msgid "Required by the GDPR. Added addresses count as confirmed; every e-mail has an unsubscribe link."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1980
+#: includes/class-leiho-newsletter.php:1992
 msgid "Add these subscribers"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1989
+#: includes/class-leiho-newsletter.php:2001
 msgid "No subscribers yet"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1990
+#: includes/class-leiho-newsletter.php:2002
 msgid "People who sign up on your site appear here. You can also add a list you already have."
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1996
+#: includes/class-leiho-newsletter.php:2008
 msgid "E-mail address"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:1998
+#: includes/class-leiho-newsletter.php:2010
 msgid "Since"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:2008
+#: includes/class-leiho-newsletter.php:2020
 msgid "Not confirmed yet"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:2010
+#: includes/class-leiho-newsletter.php:2022
 msgid "Subscribed"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:2016
+#: includes/class-leiho-newsletter.php:2028
 msgid "Remove this address from the list?"
 msgstr ""
 
-#: includes/class-leiho-newsletter.php:2040
-#: includes/class-leiho-newsletter.php:2048
+#: includes/class-leiho-newsletter.php:2052
 #: includes/class-leiho-newsletter.php:2060
+#: includes/class-leiho-newsletter.php:2072
 msgid "Newsletter subscription"
 msgstr ""
 

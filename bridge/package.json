@@ -1,6 +1,6 @@
 {
 	"name": "leiho",
-	"version": "1.1.6",
+	"version": "1.1.7",
 	"description": "Pont postMessage de l'éditeur visuel Leiho : rend n'importe quel site (React, Next.js, Remix, Vite, Nuxt, SvelteKit, Astro, HTML) éditable depuis WordPress. Zéro dépendance, inactif hors de l'éditeur.",
 	"keywords": [
 		"wordpress",
@@ -16,7 +16,8 @@
 		"sveltekit",
 		"llms.txt",
 		"json-ld",
-		"seo"
+		"seo",
+		"astro-integration"
 	],
 	"license": "GPL-2.0-or-later",
 	"author": "Pixelers (https://pixelers.fr)",
@@ -65,7 +66,7 @@
 		"url": "git+https://github.com/pixelersagency/leiho.git",
 		"directory": "bridge"
 	},
-	"homepage": "https://github.com/pixelersagency/leiho#readme",
+	"homepage": "https://leiho.dev",
 	"peerDependencies": {
 		"react": ">=17"
 	},

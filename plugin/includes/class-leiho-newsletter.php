@@ -299,6 +299,18 @@ class Leiho_Newsletter {
 	}
 
 	/**
+	 * Adresse d'un inscrit : le titre brut. get_the_title() ajouterait
+	 * « Privé : » devant (inscrits confirmés en statut privé), et l'adresse ne
+	 * serait plus valide.
+	 *
+	 * @param int $id Inscrit.
+	 * @return string
+	 */
+	public static function address( $id ) {
+		return trim( (string) get_post_field( 'post_title', (int) $id, 'raw' ) );
+	}
+
+	/**
 	 * E-mail « Confirmez votre inscription ».
 	 *
 	 * @param int $id Inscrit.
@@ -306,7 +318,7 @@ class Leiho_Newsletter {
 	 */
 	public static function send_optin( $id ) {
 		$token = (string) get_post_meta( $id, '_leiho_token', true );
-		$to    = (string) get_the_title( $id );
+		$to    = (string) self::address( $id );
 		if ( '' === $token || ! is_email( $to ) ) {
 			return false;
 		}
@@ -571,7 +583,7 @@ class Leiho_Newsletter {
 			$body  = '<p>' . esc_html__( 'This address is no longer on the list, or the link has expired.', 'leiho' ) . '</p>';
 		} else {
 			$title = __( 'Unsubscribe from the newsletter', 'leiho' );
-			$body  = '<p>' . esc_html( sprintf( /* translators: 1: e-mail address, 2: site name. */ __( 'Stop sending the newsletter of %2$s to %1$s?', 'leiho' ), get_the_title( $id ), $site ) ) . '</p>'
+			$body  = '<p>' . esc_html( sprintf( /* translators: 1: e-mail address, 2: site name. */ __( 'Stop sending the newsletter of %2$s to %1$s?', 'leiho' ), self::address( $id ), $site ) ) . '</p>'
 				. '<form method="post" action="' . esc_url( self::unsubscribe_url( $token ) ) . '"><button type="submit">' . esc_html__( 'Unsubscribe', 'leiho' ) . '</button></form>';
 		}
 		self::page( $title, $body );
@@ -600,7 +612,7 @@ class Leiho_Newsletter {
 		}
 		self::page(
 			__( 'Confirm your subscription', 'leiho' ),
-			'<form id="leiho-confirm" method="post" action="' . esc_url( self::confirm_url( $token ) ) . '"><p>' . esc_html( get_the_title( $id ) ) . '</p><button type="submit">' . esc_html__( 'I confirm my subscription', 'leiho' ) . '</button></form>'
+			'<form id="leiho-confirm" method="post" action="' . esc_url( self::confirm_url( $token ) ) . '"><p>' . esc_html( self::address( $id ) ) . '</p><button type="submit">' . esc_html__( 'I confirm my subscription', 'leiho' ) . '</button></form>'
 			. '<script>document.getElementById("leiho-confirm").submit();</script>'
 		);
 	}
@@ -1352,7 +1364,7 @@ class Leiho_Newsletter {
 			if ( self::POST_TYPE !== get_post_type( $id ) || 'private' !== get_post_status( $id ) ) {
 				return true; // Désinscrit entre-temps : rien à envoyer, pas un échec.
 			}
-			$to    = (string) get_the_title( $id );
+			$to    = (string) self::address( $id );
 			$token = (string) get_post_meta( $id, '_leiho_token', true );
 			$unsub = '' !== $token ? self::unsubscribe_url( $token ) : '';
 		} else {
@@ -2062,7 +2074,7 @@ class Leiho_Newsletter {
 				'data'        => array(
 					array(
 						'name'  => __( 'E-mail', 'leiho' ),
-						'value' => get_the_title( $id ),
+						'value' => self::address( $id ),
 					),
 					array(
 						'name'  => __( 'Date', 'leiho' ),
