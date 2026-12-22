@@ -4,6 +4,13 @@ All notable changes to Leiho (called Okno until 1.0.0-beta.11) are documented he
 
 ## [Unreleased]
 
+## [1.1.8] — 2026-12-23
+
+### Fixed
+
+- **"Add Media" and "Add a gallery" missing in simplified mode.** Simplified mode turned the Code tab off by disabling quicktags, but `wp.editor.initialize()` only builds the media bar when both TinyMCE and quicktags are on. Editors and authors could only set the featured image. Quicktags stay on when the field takes media, and the Visual / Code tabs are removed instead.
+- **Newsletter titles.** Characters that WordPress texturizes ("…", "’") were shown as codes (`&#8230;`) in the subject and title of article e-mails.
+
 ## [1.1.7] — 2026-12-08
 
 ### Fixed

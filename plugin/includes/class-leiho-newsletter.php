@@ -896,7 +896,7 @@ class Leiho_Newsletter {
 		}
 		$item = array(
 			'id'      => (int) $post->ID,
-			'title'   => wp_specialchars_decode( get_the_title( $post ), ENT_QUOTES ),
+			'title'   => html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
 			'url'     => '' !== $url ? $url : (string) get_permalink( $post ),
 			'image'   => $image ? (string) $image : '',
 			'excerpt' => self::cut( $excerpt, 200 ),

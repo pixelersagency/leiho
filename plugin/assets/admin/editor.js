@@ -3509,10 +3509,18 @@
 							} );
 						},
 					},
-					// Mode simplifié : pas d'onglet Code (HTML).
-					quicktags: cfg.simple ? false : { buttons: full ? 'strong,em,link,block,ul,ol,li,code' : 'strong,em,link,ul,ol,li' },
-					mediaButtons: !! ( full && ctx.def.media ),
+					// Mode simplifié : pas d'onglet Code (HTML). WordPress ne crée
+					// la barre « Ajouter un média » que si les quicktags sont là :
+					// on les garde alors, et les onglets sont retirés plus bas.
+					quicktags: cfg.simple && ! galleries ? false : { buttons: full ? 'strong,em,link,block,ul,ol,li,code' : 'strong,em,link,ul,ol,li' },
+					mediaButtons: galleries,
 				} );
+				if ( cfg.simple ) {
+					var tabs = document.querySelector( '#wp-' + editorId + '-wrap .wp-editor-tabs' );
+					if ( tabs ) {
+						tabs.remove();
+					}
+				}
 				state.tinymceIds.push( editorId );
 			}, 0 );
 		} else {
